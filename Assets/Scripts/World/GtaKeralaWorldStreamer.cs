@@ -59,10 +59,11 @@ public class GtaKeralaWorldStreamer : MonoBehaviour
         if (target.IsValid() && target.isLoaded)
             SceneManager.SetActiveScene(target);
 
-        CharacterController controller = player.GetComponent<CharacterController>();
-        if (controller) controller.enabled = false;
-        player.position = destination;
-        if (controller) controller.enabled = true;
+        GtaKeralaPlayerController playerController = player.GetComponent<GtaKeralaPlayerController>();
+        if (playerController)
+            playerController.TeleportTo(destination, player.rotation);
+        else
+            player.position = destination;
 
         string previous = loadedRegionScene;
         loadedRegionScene = sceneName;
