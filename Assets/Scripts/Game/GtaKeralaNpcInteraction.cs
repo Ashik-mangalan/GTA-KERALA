@@ -12,12 +12,14 @@ public class GtaKeralaNpcInteraction : MonoBehaviour
         "The harbour road gets busy in the evening. Keep an eye on the signs."
     };
 
-    public void Configure(string name, string[] lines)
+    public void Configure(string name, string[] lines, string missionToComplete = "")
     {
         npcName = name;
         if (lines != null && lines.Length > 0) dialogue = (string[])lines.Clone();
+        missionIdToComplete = missionToComplete;
     }
 
+    [SerializeField] string missionIdToComplete = "";
     GtaKeralaPlayerController nearbyPlayer;
     Canvas dialogueCanvas;
     Text dialogueText;
@@ -62,6 +64,13 @@ public class GtaKeralaNpcInteraction : MonoBehaviour
             dialogueIndex++;
             if (dialogueIndex >= dialogue.Length)
             {
+                if (!string.IsNullOrEmpty(missionIdToComplete))
+                {
+                    GtaKeralaMissionManager missions = FindObjectOfType<GtaKeralaMissionManager>();
+                    if (missions && missions.CompleteActiveMission(missionIdToComplete) &&
+                        GtaKeralaGameManager.Instance)
+                        GtaKeralaGameManager.Instance.ShowLocationMessage("MISSION COMPLETE  •  " + npcName);
+                }
                 CloseDialogue();
                 return;
             }
