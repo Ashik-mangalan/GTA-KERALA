@@ -1,16 +1,26 @@
 using UnityEngine;
 
+public enum GtaKeralaServiceType
+{
+    Information,
+    Market,
+    Fuel,
+    Workshop
+}
+
 [RequireComponent(typeof(SphereCollider), typeof(Rigidbody))]
 public class GtaKeralaServiceLocation : MonoBehaviour
 {
     [SerializeField] string serviceName = "Local Service";
     [TextArea, SerializeField] string interactionMessage = "Welcome.";
+    [SerializeField] GtaKeralaServiceType serviceType;
     GtaKeralaPlayerController nearbyPlayer;
 
-    public void Configure(string title, string message)
+    public void Configure(string title, string message, GtaKeralaServiceType type)
     {
         serviceName = title;
         interactionMessage = message;
+        serviceType = type;
     }
 
     void Awake()
@@ -26,6 +36,12 @@ public class GtaKeralaServiceLocation : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         GtaKeralaPlayerController player = other.GetComponentInParent<GtaKeralaPlayerController>();
+        if (!player)
+        {
+            GtaKeralaPlayerController candidate = FindObjectOfType<GtaKeralaPlayerController>();
+            if (candidate && candidate.IsInVehicle && candidate.transform.root == other.transform.root)
+                player = candidate;
+        }
         if (!player) return;
         nearbyPlayer = player;
         player.SetNearbyService(this);
@@ -42,10 +58,52 @@ public class GtaKeralaServiceLocation : MonoBehaviour
     public void Interact()
     {
         if (!nearbyPlayer) return;
+        GtaKeralaGameManager manager = GtaKeralaGameManager.Instance;
+        switch (serviceType)
+        {
+            case GtaKeralaServiceType.Market:
+                if (manager) manager.TryBuySnack(25);
+                break;
+
+            case GtaKeralaServiceType.Fuel:
+            {
+                GtaKeralaVehicle vehicle = nearbyPlayer.FindNearbyServiceVehicle();
+                if (!vehicle)
+                {
+                    ShowMessage("Park a vehicle beside the fuel pump to refuel.");
+                    return;
+                }
+                vehicle.Refuel();
+                ShowMessage("Vehicle refuelled. Fuel: 100%.");
+                break;
+            }
+
+            case GtaKeralaServiceType.Workshop:
+            {
+                GtaKeralaVehicle vehicle = nearbyPlayer.FindNearbyServiceVehicle();
+                if (!vehicle)
+                {
+                    ShowMessage("Bring a vehicle to the workshop service bay.");
+                    return;
+                }
+                vehicle.Repair();
+                ShowMessage("Vehicle serviced. Condition: 100%.");
+                break;
+            }
+
+            default:
+                ShowMessage(interactionMessage);
+                break;
+        }
+    }
+
+    void ShowMessage(string message)
+    {
+        string fullMessage = serviceName.ToUpperInvariant() + " — " + message;
         if (GtaKeralaGameManager.Instance)
-            GtaKeralaGameManager.Instance.ShowLocationMessage(serviceName.ToUpperInvariant() + " — " + interactionMessage);
+            GtaKeralaGameManager.Instance.ShowLocationMessage(fullMessage);
         else
-            Debug.Log(serviceName + ": " + interactionMessage);
+            Debug.Log(fullMessage);
     }
 
     void OnDisable()
