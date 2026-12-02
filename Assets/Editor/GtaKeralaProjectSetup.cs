@@ -38,12 +38,12 @@ public static class GtaKeralaProjectSetup
         controller.radius = 0.38f;
         controller.center = Vector3.zero;
         player.AddComponent<GtaKeralaPlayerController>();
-        player.AddComponent<GtaKeralaMobileHud>();
+        player.AddComponent<GtaKeralaMobileHud>();\n        systemsPlaceholder();
 
         GtaKeralaFollowCamera follow = camera.gameObject.AddComponent<GtaKeralaFollowCamera>();
         follow.target = player.transform;
 
-        GameObject systems = new GameObject("GTA KERALA Game Systems");
+        GameObject systems = new GameObject("GTA KERALA Game Systems");\n        systems.AddComponent<GtaKeralaNavigationHud>();
         GtaKeralaMissionManager missions = systems.AddComponent<GtaKeralaMissionManager>();
         missions.ConfigureMissionSequence(
             new[] { "veyrapuram_first_visit", "veyrapuram_harbour_visit", "veyrapuram_downtown_visit" },
@@ -70,6 +70,16 @@ public static class GtaKeralaProjectSetup
         if (sun) RenderSettings.sun = sun;
 
         CreateCar(new Vector3(2f, -0.05f, -1f), "Malavara Starter Car", true);
+
+        GameObject localNpc = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        localNpc.name = "Old Town Resident - Ravi";
+        localNpc.transform.position = new Vector3(-6f, 1f, 3f);
+        Collider npcVisualCollider = localNpc.GetComponent<Collider>();
+        if (npcVisualCollider) Object.DestroyImmediate(npcVisualCollider);
+        SphereCollider npcRange = localNpc.AddComponent<SphereCollider>();
+        npcRange.isTrigger = true;
+        npcRange.radius = 3.2f;
+        localNpc.AddComponent<GtaKeralaNpcInteraction>();
 
         GameObject pedestrian = GameObject.CreatePrimitive(PrimitiveType.Capsule);
         pedestrian.name = "Ambient Pedestrian";
