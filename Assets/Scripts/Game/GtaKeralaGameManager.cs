@@ -256,17 +256,16 @@ public class GtaKeralaGameManager : MonoBehaviour
                 if (data.version >= 6 && !string.IsNullOrEmpty(data.regionScene))
                 {
                     if (!worldStreamer) worldStreamer = FindObjectOfType<GtaKeralaWorldStreamer>();
-                    if (worldStreamer) worldStreamer.TravelTo(data.regionScene, savedPosition);
+                    if (worldStreamer) worldStreamer.TravelTo(data.regionScene, savedPosition, savedRotation);
                     else player.TeleportTo(savedPosition, savedRotation);
                 }
                 else
                 {
                     if (worldStreamer && worldStreamer.CurrentRegionScene != "GTAKerala_Prototype")
-                        worldStreamer.TravelTo("GTAKerala_Prototype", savedPosition);
+                        worldStreamer.TravelTo("GTAKerala_Prototype", savedPosition, savedRotation);
                     else
                         player.TeleportTo(savedPosition, savedRotation);
                 }
-                player.transform.rotation = savedRotation;
                 if (data.version >= 4 && data.vehicleStateSaved)
                     player.RestoreNearbyVehicleState(data.vehicleFuel, data.vehicleCondition);
             }
