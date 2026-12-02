@@ -534,7 +534,7 @@ public static class GtaKeralaProjectSetup
         if (errors == 0)
         {
             Debug.Log("GTA KERALA validation passed: core prototype components are present. This does not replace Play Mode or Android testing.");
-            EditorUtility.DisplayDialog("GTA KERALA Validation", "Core prototype systems found, including six drivable vehicle types, six traffic agents, nine timed junction signals, six mission objectives, four service locations, four resident dialogue characters and the wanted system. Now test Play Mode and an Android build.", "OK");
+            EditorUtility.DisplayDialog("GTA KERALA Validation", "Core prototype systems found, including six drivable vehicle types, six traffic agents, nine timed junction signals, the twelve-stage campaign configuration, four service locations, four resident dialogue characters, the wanted system and the regional world streamer. Now test Play Mode and an Android build.", "OK");
         }
         else
         {
