@@ -21,9 +21,12 @@ public class GtaKeralaMissionTrigger : MonoBehaviour
     public void RefreshState()
     {
         if (!missionManager) missionManager = FindObjectOfType<GtaKeralaMissionManager>();
-        if (missionManager && missionManager.IsMissionCompleted &&
-            missionManager.ActiveMissionId == missionId)
-            gameObject.SetActive(false);
+        if (!missionManager) return;
+
+        bool isCurrentObjective = !missionManager.IsMissionCompleted &&
+            missionManager.ActiveMissionId == missionId;
+        if (gameObject.activeSelf != isCurrentObjective)
+            gameObject.SetActive(isCurrentObjective);
     }
 
     void OnTriggerEnter(Collider other)
@@ -31,7 +34,6 @@ public class GtaKeralaMissionTrigger : MonoBehaviour
         GtaKeralaPlayerController player = other.GetComponentInParent<GtaKeralaPlayerController>();
         if (!player || !missionManager) return;
 
-        if (missionManager.CompleteActiveMission(missionId))
-            gameObject.SetActive(false);
+        missionManager.CompleteActiveMission(missionId);
     }
 }
