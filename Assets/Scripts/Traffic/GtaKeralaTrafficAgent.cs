@@ -27,6 +27,13 @@ public class GtaKeralaTrafficAgent : MonoBehaviour
         waypointIndex = 0;
     }
 
+    public void ConfigureDrivingProfile(float speed, float accelerationRate, float brakingRate)
+    {
+        cruiseSpeed = Mathf.Max(1f, speed);
+        acceleration = Mathf.Max(0.1f, accelerationRate);
+        braking = Mathf.Max(0.1f, brakingRate);
+    }
+
     void Awake()
     {
         body = GetComponent<Rigidbody>();
