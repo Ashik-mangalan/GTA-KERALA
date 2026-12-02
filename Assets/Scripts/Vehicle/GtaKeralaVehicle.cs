@@ -10,6 +10,9 @@ public class GtaKeralaVehicle : MonoBehaviour
     [SerializeField] float steeringStrength = 82f;
     [SerializeField] float lateralGrip = 5.5f;
     [SerializeField] float brakeStrength = 2.5f;
+    [Header("Vehicle condition")]
+    [SerializeField, Range(0f, 100f)] float fuel = 100f;
+    [SerializeField, Range(0f, 100f)] float condition = 100f;
     [Header("Seat and exit")]
     [SerializeField] Transform seatTransform;
     [SerializeField] Transform exitTransform;
@@ -23,6 +26,8 @@ public class GtaKeralaVehicle : MonoBehaviour
 
     public Transform SeatTransform => seatTransform ? seatTransform : transform;
     public Vector3 ExitPosition => exitTransform ? exitTransform.position : transform.position - transform.right * 2f + Vector3.up * 0.5f;
+    public float FuelPercent => fuel;
+    public float ConditionPercent => condition;
 
     void Awake()
     {
@@ -88,8 +93,17 @@ public class GtaKeralaVehicle : MonoBehaviour
         if (!driver) return;
         float forwardSpeed = Vector3.Dot(body.velocity, transform.forward);
         float accelerationNow = boostHeld ? boostAcceleration : acceleration;
-        if (Mathf.Abs(forwardSpeed) < maxSpeed || Mathf.Sign(driveInput.y) != Mathf.Sign(forwardSpeed))
+        float conditionSpeedLimit = maxSpeed * Mathf.Lerp(0.35f, 1f, condition / 100f);
+        if (fuel > 0f && condition > 0f &&
+            (Mathf.Abs(forwardSpeed) < conditionSpeedLimit || Mathf.Sign(driveInput.y) != Mathf.Sign(forwardSpeed)))
             body.AddForce(transform.forward * (driveInput.y * accelerationNow), ForceMode.Acceleration);
+
+        if (Mathf.Abs(driveInput.y) > 0.05f && fuel > 0f)
+        {
+            float consumption = Mathf.Abs(driveInput.y) *
+                (0.012f + Mathf.Abs(forwardSpeed) * 0.0012f) * Time.fixedDeltaTime;
+            fuel = Mathf.Max(0f, fuel - consumption);
+        }
 
         float steeringScale = Mathf.Clamp01(Mathf.Abs(forwardSpeed) / 3f);
         float directionSign = forwardSpeed >= 0f ? 1f : -1f;
@@ -114,6 +128,23 @@ public class GtaKeralaVehicle : MonoBehaviour
         driver = null;
         driveInput = Vector2.zero;
         boostHeld = false;
+    }
+
+    public void Refuel()
+    {
+        fuel = 100f;
+    }
+
+    public void Repair()
+    {
+        condition = 100f;
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        float impactSpeed = collision.relativeVelocity.magnitude;
+        if (impactSpeed > 12f)
+            condition = Mathf.Clamp(condition - (impactSpeed - 12f) * 1.1f, 0f, 100f);
     }
 
 #if UNITY_EDITOR
