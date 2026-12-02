@@ -9,6 +9,12 @@ public class GtaKeralaMissionTrigger : MonoBehaviour
     public bool IsCurrentObjective => missionManager && !missionManager.IsMissionCompleted &&
         missionManager.ActiveMissionId == missionId;
 
+    public void Configure(string id, GtaKeralaMissionManager manager)
+    {
+        missionId = id;
+        missionManager = manager;
+    }
+
     void Awake()
     {
         if (!missionManager) missionManager = FindObjectOfType<GtaKeralaMissionManager>();
