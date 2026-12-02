@@ -40,6 +40,7 @@
 - [x] Five separate region greybox scene generators for Thirumala Coast, Nalloor, Karthan Industrial Belt, Meghavan Hills and Aranyam.
 - [x] Region transition gates and additive scene streaming source; prototype and region scenes are registered in Build Settings.
 - [x] Region-specific resident dialogue and sequential regional story objective markers.
+- [x] Two basic traffic waypoint agents and two pedestrian waypoint walkers generated in each regional blockout.
 - [x] Version 6 save data records the active streamed region for scene-aware restore.
 
 ## Next production milestones
