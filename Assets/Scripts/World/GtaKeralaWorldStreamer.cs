@@ -61,10 +61,20 @@ public class GtaKeralaWorldStreamer : MonoBehaviour
             SceneManager.SetActiveScene(target);
 
         GtaKeralaPlayerController playerController = player.GetComponent<GtaKeralaPlayerController>();
-        if (playerController)
+        GtaKeralaVehicle drivenVehicle = playerController ? playerController.CurrentVehicle : null;
+        if (drivenVehicle)
+        {
+            drivenVehicle.transform.SetPositionAndRotation(destination, drivenVehicle.transform.rotation);
+            SceneManager.MoveGameObjectToScene(drivenVehicle.gameObject, target);
+        }
+        else if (playerController)
+        {
             playerController.TeleportTo(destination, player.rotation);
+        }
         else
+        {
             player.position = destination;
+        }
 
         string previous = loadedRegionScene;
         loadedRegionScene = sceneName == "GTAKerala_Prototype" ? "" : sceneName;
