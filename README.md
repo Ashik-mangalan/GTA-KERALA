@@ -1,11 +1,15 @@
 # GTA KERALA — Unity 6 Starter
-A clean Unity 6 URP source foundation for the fictional Kerala-inspired state of Malavara.
+A Unity 6 URP source foundation for the fictional Kerala-inspired state of Malavara.
 
 ## Setup
 1. Install Unity Hub and Unity 6 LTS with Android Build Support.
-2. Create a **3D (URP)** project.
-3. Copy this repository's `Assets` folder into the project.
-4. Create a scene, add a Plane, add a Capsule with CharacterController, attach `GtaKeralaPlayerController`, and assign the player to the camera's `target` field on `GtaKeralaFollowCamera`.
-5. Press Play in the Editor. Keyboard movement is supported for initial testing.
+2. Create a **3D (URP)** project and ensure the **Unity UI (uGUI)** package is installed.
+3. In **Project Settings → Player → Other Settings → Active Input Handling**, select **Both** (or Input Manager (Old)) so the included uGUI Standalone Input Module receives touch events.
+4. Copy this repository's `Assets` folder into the Unity project.
+5. Create a scene, add a Plane, add a Capsule with CharacterController, attach `GtaKeralaPlayerController` and `GtaKeralaMobileHud` to the player.
+6. Add a Camera, attach `GtaKeralaFollowCamera`, and assign the player to its `target` field. Ensure the camera is tagged MainCamera.
+7. Press Play. In the Editor, the HUD is shown by default; disable `Show In Editor` on the HUD if you prefer keyboard-only testing.
 
-This is source code, not a finished game or APK. It has not yet been compiled or device-tested. Keep the original `main` branch as a backup while this Unity branch is validated.
+The runtime HUD creates a left movement joystick, right-side camera-look zone, hold-to-run button, and jump button. It uses Unity UI pointer interfaces and supports multitouch when a valid EventSystem input module is configured.
+
+This is source code, not a finished game or APK. It has not yet been compiled or device-tested. Validate in Unity and on target Android hardware before treating controls as complete.

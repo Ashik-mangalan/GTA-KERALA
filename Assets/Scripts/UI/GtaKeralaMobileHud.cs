@@ -1,0 +1,125 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+[DisallowMultipleComponent]
+public class GtaKeralaMobileHud : MonoBehaviour
+{
+    [SerializeField] GtaKeralaPlayerController player;
+    [SerializeField] GtaKeralaFollowCamera followCamera;
+    [SerializeField] bool showInEditor = true;
+
+    void Awake()
+    {
+        if (!player) player = GetComponent<GtaKeralaPlayerController>();
+        if (!followCamera && Camera.main) followCamera = Camera.main.GetComponent<GtaKeralaFollowCamera>();
+        if (!player || !followCamera)
+        {
+            Debug.LogWarning("GTA KERALA Mobile HUD needs a player controller and follow camera.");
+            enabled = false;
+            return;
+        }
+
+#if !UNITY_EDITOR
+        BuildHud();
+#else
+        if (showInEditor) BuildHud();
+#endif
+    }
+
+    void BuildHud()
+    {
+        if (FindObjectOfType<GtaKeralaMobileHudCanvas>()) return;
+
+        GameObject canvasObject = new GameObject("GTA KERALA Mobile HUD");
+        canvasObject.AddComponent<GtaKeralaMobileHudCanvas>();
+        Canvas canvas = canvasObject.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 20;
+        CanvasScaler scaler = canvasObject.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920, 1080);
+        scaler.matchWidthOrHeight = 0.5f;
+        canvasObject.AddComponent<GraphicRaycaster>();
+
+        EventSystem eventSystem = FindObjectOfType<EventSystem>();
+        if (!eventSystem)
+        {
+            GameObject eventObject = new GameObject("EventSystem");
+            eventSystem = eventObject.AddComponent<EventSystem>();
+        }
+        if (!eventSystem.GetComponent<StandaloneInputModule>())
+            eventSystem.gameObject.AddComponent<StandaloneInputModule>();
+
+        RectTransform root = canvasObject.GetComponent<RectTransform>();
+        CreateLookArea(root);
+        CreateJoystick(root);
+        CreateActionButton(root, "RUN", new Vector2(1f, 0f), new Vector2(-245f, 175f), new Vector2(132f, 132f), false);
+        CreateActionButton(root, "JUMP", new Vector2(1f, 0f), new Vector2(-105f, 95f), new Vector2(112f, 112f), true);
+    }
+
+    void CreateLookArea(RectTransform root)
+    {
+        GameObject go = new GameObject("Right Side Camera Look");
+        go.transform.SetParent(root, false);
+        RectTransform rt = go.AddComponent<RectTransform>();
+        rt.anchorMin = new Vector2(0.52f, 0.2f);
+        rt.anchorMax = new Vector2(1f, 1f);
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+        Image image = go.AddComponent<Image>();
+        image.color = new Color(1f, 1f, 1f, 0.015f);
+        image.raycastTarget = true;
+        go.AddComponent<GtaKeralaTouchLookArea>().Initialize(followCamera);
+    }
+
+    void CreateJoystick(RectTransform root)
+    {
+        GameObject baseObject = CreatePanel("Movement Joystick", root, new Vector2(0f, 0f),
+            new Vector2(175f, 175f), new Vector2(300f, 300f), new Color(0.03f, 0.06f, 0.09f, 0.48f));
+        GameObject knob = CreatePanel("Joystick Knob", baseObject.transform as RectTransform,
+            new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(126f, 126f), new Color(0.3f, 0.78f, 0.95f, 0.72f));
+        baseObject.GetComponent<GtaKeralaVirtualJoystick>().Initialize(player, knob.GetComponent<RectTransform>());
+    }
+
+    void CreateActionButton(RectTransform root, string label, Vector2 anchor, Vector2 position,
+        Vector2 size, bool jump)
+    {
+        GameObject go = CreatePanel(label + " Button", root, anchor, position, size,
+            new Color(0.04f, 0.12f, 0.17f, 0.72f));
+        Text text = new GameObject("Label").AddComponent<Text>();
+        text.transform.SetParent(go.transform, false);
+        text.rectTransform.anchorMin = Vector2.zero;
+        text.rectTransform.anchorMax = Vector2.one;
+        text.rectTransform.offsetMin = Vector2.zero;
+        text.rectTransform.offsetMax = Vector2.zero;
+        text.text = label;
+        text.alignment = TextAnchor.MiddleCenter;
+        text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        text.fontSize = jump ? 25 : 23;
+        text.fontStyle = FontStyle.Bold;
+        text.color = Color.white;
+        text.raycastTarget = false;
+        GtaKeralaHoldButton handler = go.AddComponent<GtaKeralaHoldButton>();
+        handler.Initialize(player, jump);
+    }
+
+    GameObject CreatePanel(string name, RectTransform parent, Vector2 anchor, Vector2 position,
+        Vector2 size, Color color)
+    {
+        GameObject go = new GameObject(name);
+        go.transform.SetParent(parent, false);
+        RectTransform rt = go.AddComponent<RectTransform>();
+        rt.anchorMin = anchor;
+        rt.anchorMax = anchor;
+        rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.anchoredPosition = position;
+        rt.sizeDelta = size;
+        Image image = go.AddComponent<Image>();
+        image.color = color;
+        image.raycastTarget = true;
+        return go;
+    }
+}
+
+public class GtaKeralaMobileHudCanvas : MonoBehaviour { }
