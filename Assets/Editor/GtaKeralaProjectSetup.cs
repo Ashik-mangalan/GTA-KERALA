@@ -58,10 +58,15 @@ public static class GtaKeralaProjectSetup
             new[] { "veyrapuram_first_visit", "veyrapuram_harbour_visit", "veyrapuram_downtown_visit",
                 "malavara_market_visit", "veyra_fuel_stop", "veyra_workshop_check" },
             new[] { "A NEW START", "THE HARBOUR CALL", "CITY CONNECTIONS",
-                "MARKET CONNECTION", "KEEP MOVING", "THE CITY GARAGE" },
+                "MARKET CONNECTION", "KEEP MOVING", "THE CITY GARAGE", "THE COASTAL ROUTE",
+                "THE FISHERMAN'S REQUEST", "FIELDS OF NALLOOR", "THE FREIGHT CONNECTION",
+                "UP THE HILL ROAD", "FOREST WATCH" },
             new[] { "Reach the Old Town meeting point.", "Visit the Harbour entrance.", "Check in at Downtown square.",
                 "Visit the Malavara Market and meet the local traders.", "Stop at Veyra Fuels and check the city route.",
-                "Visit Veyra Auto Works to complete the city introduction." });
+                "Visit Veyra Auto Works to complete the city introduction.",
+                "Reach the Thirumala Coast highway gate.", "Meet the harbour elder at the lighthouse.",
+                "Meet the Nalloor cooperative manager.", "Check in with the Karthan freight supervisor.",
+                "Meet the Meghavan plantation guide.", "Visit the Aranyam ranger station." });
         GtaKeralaEnvironmentController environment = systems.AddComponent<GtaKeralaEnvironmentController>();
         systems.AddComponent<GtaKeralaGameManager>();
         systems.AddComponent<GtaKeralaWantedSystem>();
@@ -230,6 +235,8 @@ public static class GtaKeralaProjectSetup
             new Vector3(-24f, 0.12f, 17f), missions);
         CreateMissionMarker("Veyra Auto Works Mission Marker", "veyra_workshop_check",
             new Vector3(72f, 0.12f, 16f), missions);
+        CreateMissionMarker("Thirumala Coast Gate Mission Marker", "veyrapuram_coast_gate",
+            new Vector3(0f, 0.12f, 110f), missions);
 
         GameObject cashPickup = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         cashPickup.name = "Cash Pickup";
