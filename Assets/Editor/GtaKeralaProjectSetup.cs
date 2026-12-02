@@ -94,6 +94,24 @@ public static class GtaKeralaProjectSetup
         npcRange.isTrigger = true;
         npcRange.radius = 3.2f;
         localNpc.AddComponent<GtaKeralaNpcInteraction>();
+        CreateResidentNpc("Harbour Worker - Niyas", new Vector3(5f, 1f, 52f), new[]
+        {
+            "Welcome to Veyrapuram Harbour. The boats leave early in the morning.",
+            "The lighthouse marks the old coastal route. Follow the road signs to reach the beach.",
+            "The harbour gets busy when the delivery trucks arrive. Keep the junction clear."
+        });
+        CreateResidentNpc("Downtown Guide - Meera", new Vector3(-52f, 1f, -5f), new[]
+        {
+            "Welcome to Downtown. This is the business centre of Veyrapuram.",
+            "The Civic Plaza is a good landmark if you are exploring the city.",
+            "You can use the map button to check your next objective."
+        });
+        CreateResidentNpc("Market Trader - Basheer", new Vector3(66f, 1f, -25f), new[]
+        {
+            "Welcome to Malavara Market. Local shops are open through most of the day.",
+            "You can buy a snack here and keep it for later.",
+            "The fuel station and workshop are marked on your city map."
+        });
 
         GameObject pedestrian = GameObject.CreatePrimitive(PrimitiveType.Capsule);
         pedestrian.name = "Ambient Pedestrian";
@@ -383,6 +401,23 @@ public static class GtaKeralaProjectSetup
         body.isKinematic = true;
         body.useGravity = false;
         body.interpolation = RigidbodyInterpolation.Interpolate;
+    }
+
+    static GameObject CreateResidentNpc(string npcName, Vector3 position, string[] dialogue)
+    {
+        GameObject resident = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        resident.name = npcName;
+        resident.transform.position = position;
+        Collider visualCollider = resident.GetComponent<Collider>();
+        if (visualCollider) Object.DestroyImmediate(visualCollider);
+        SphereCollider range = resident.AddComponent<SphereCollider>();
+        range.isTrigger = true;
+        range.radius = 3.2f;
+        Rigidbody body = resident.AddComponent<Rigidbody>();
+        body.isKinematic = true;
+        body.useGravity = false;
+        resident.AddComponent<GtaKeralaNpcInteraction>().Configure(npcName, dialogue);
+        return resident;
     }
 
     static GameObject CreatePedestrian(string pedestrianName, Vector3 spawn, Vector3[] route)
