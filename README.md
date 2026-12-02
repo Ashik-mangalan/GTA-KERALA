@@ -3,11 +3,12 @@
 An original open-world 3D action-adventure that runs in the browser (desktop and Android). Fictional Kerala-inspired city, fictional police, arcade non-graphic action. Built with plain ES modules + [three.js](https://threejs.org) — no build step, works on GitHub Pages.
 
 ## Play
-1. Upload all files in this repo (keep them in the **same folder**), then enable **Settings → Pages → Deploy from branch → main / root**.
-2. Open `https://<your-username>.github.io/GTA-KERALA/` in Chrome (Android or desktop).
-3. three.js is loaded from a CDN automatically. To work offline, put a copy of `three.module.js` (r160) at `vendor/three.module.js`.
+1. Enable **Settings → Pages → Deploy from branch → main / root**.
+2. Open `https://<your-username>.github.io/GTA-KERALA/` in Chrome (Android or desktop). The game starts in a normal browser tab; installing it is optional.
+3. On Android, use Chrome's **Install app** / **Add to Home screen** option for a PWA-style app experience.
+4. three.js is loaded from a CDN automatically. To work offline, put a copy of `three.module.js` (r160) at `vendor/three.module.js`.
 
-Local testing: `python3 -m http.server` in this folder, then open `http://localhost:8000`.
+**Android APK status:** this repository currently contains a web/PWA game, not a verified native APK. The Android-first path is to stabilise and test the Three.js game on real phones first, then package it with a native Android wrapper and validate the resulting APK separately.
 
 ## Controls
 | | Desktop | Phone |
