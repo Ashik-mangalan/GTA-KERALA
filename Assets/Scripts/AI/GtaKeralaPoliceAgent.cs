@@ -10,12 +10,18 @@ public class GtaKeralaPoliceAgent : MonoBehaviour
 
     Rigidbody body;
     Transform target;
+    Renderer blueLight;
+    Renderer redLight;
 
     void Awake()
     {
         body = GetComponent<Rigidbody>();
         body.interpolation = RigidbodyInterpolation.Interpolate;
         body.constraints |= RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+        Transform blue = transform.Find("Blue Emergency Light");
+        Transform red = transform.Find("Red Emergency Light");
+        blueLight = blue ? blue.GetComponent<Renderer>() : null;
+        redLight = red ? red.GetComponent<Renderer>() : null;
     }
 
     public void Initialize(Transform chaseTarget)
@@ -26,6 +32,13 @@ public class GtaKeralaPoliceAgent : MonoBehaviour
     public void SetTarget(Transform chaseTarget)
     {
         target = chaseTarget;
+    }
+
+    void Update()
+    {
+        bool blueOn = Mathf.Repeat(Time.time * 4f, 1f) < 0.5f;
+        if (blueLight) blueLight.enabled = blueOn;
+        if (redLight) redLight.enabled = !blueOn;
     }
 
     void FixedUpdate()
