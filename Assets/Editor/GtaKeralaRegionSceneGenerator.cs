@@ -264,6 +264,48 @@ public static class GtaKeralaRegionSceneGenerator
         return points;
     }
 
+
+    [MenuItem("Tools/GTA KERALA/World/Validate Region Scene Setup")]
+    public static void ValidateRegionSceneSetup()
+    {
+        string[] required =
+        {
+            "Assets/Scenes/GTAKerala_Prototype.unity",
+            SceneFolder + "/Region_ThirumalaCoast.unity",
+            SceneFolder + "/Region_Nalloor.unity",
+            SceneFolder + "/Region_KarthanIndustrial.unity",
+            SceneFolder + "/Region_MeghavanHills.unity",
+            SceneFolder + "/Region_Aranyam.unity"
+        };
+        var buildScenes = new System.Collections.Generic.List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
+        int errors = 0;
+        foreach (string path in required)
+        {
+            if (!AssetDatabase.LoadAssetAtPath<SceneAsset>(path))
+            {
+                Debug.LogError("GTA KERALA: Missing generated scene asset: " + path);
+                errors++;
+            }
+            if (!buildScenes.Exists(item => item.path == path && item.enabled))
+            {
+                Debug.LogError("GTA KERALA: Scene is missing or disabled in Build Settings: " + path);
+                errors++;
+            }
+        }
+
+        if (errors == 0)
+        {
+            Debug.Log("GTA KERALA: Prototype and all five region scenes are present and enabled in Build Settings.");
+            EditorUtility.DisplayDialog("GTA KERALA Region Validation",
+                "Prototype scene and all five region scenes are present and enabled in Build Settings. This checks scene setup only; it does not compile or test streaming behaviour.", "OK");
+        }
+        else
+        {
+            EditorUtility.DisplayDialog("GTA KERALA Region Validation",
+                errors + " setup issue(s) found. Check the Console and regenerate missing scenes.", "OK");
+        }
+    }
+
     private static string GetRegionMissionId(string scene)
     {
         switch (scene)
