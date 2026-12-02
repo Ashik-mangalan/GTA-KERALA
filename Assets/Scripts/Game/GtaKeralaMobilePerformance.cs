@@ -15,8 +15,8 @@ public class GtaKeralaMobilePerformance : MonoBehaviour
         QualitySettings.lodBias = lodBias;
         QualitySettings.maximumLODLevel = 0;
         QualitySettings.streamingMipmapsActive = true;
-        if (disableRealtimeShadows)
-            QualitySettings.shadows = ShadowQuality.Disable;
+        bool savedShadows = PlayerPrefs.GetInt("GTAK_Shadows", 0) == 1;
+        QualitySettings.shadows = savedShadows ? ShadowQuality.HardOnly : ShadowQuality.Disable;
         Application.backgroundLoadingPriority = ThreadPriority.BelowNormal;
     }
 }
