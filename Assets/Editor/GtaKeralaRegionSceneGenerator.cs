@@ -123,7 +123,11 @@ public static class GtaKeralaRegionSceneGenerator
 
         string missionId = GetRegionMissionId(region.scene);
         CreateRegionMissionMarker(root.transform, missionId,
-            new Vector3(16.5f,.12f,region.roadLength*.28f));
+            new Vector3(16.5f,.12f,region.roadLength*.28f), false);
+        string exitMissionId = GetRegionExitMissionId(region.scene);
+        if (!string.IsNullOrEmpty(exitMissionId))
+            CreateRegionMissionMarker(root.transform, exitMissionId,
+                new Vector3(0f,.12f,-region.roadLength*.44f), true);
         CreateRegionResident(root.transform, GetResidentName(region.scene),
             new Vector3(18f,1f,region.roadLength*.28f), GetResidentDialogue(region.scene), missionId);
         CreateRegionTraffic(root.transform, region, road, accent);
@@ -311,7 +315,20 @@ public static class GtaKeralaRegionSceneGenerator
         }
     }
 
-    private static void CreateRegionMissionMarker(Transform parent, string missionId, Vector3 position)
+    private static string GetRegionExitMissionId(string scene)
+    {
+        switch (scene)
+        {
+            case "Region_ThirumalaCoast": return "thirumala_nalloor_gate";
+            case "Region_Nalloor": return "nalloor_karthan_gate";
+            case "Region_KarthanIndustrial": return "karthan_meghavan_gate";
+            case "Region_MeghavanHills": return "meghavan_aranyam_gate";
+            default: return "";
+        }
+    }
+
+    private static void CreateRegionMissionMarker(Transform parent, string missionId,
+        Vector3 position, bool completeOnArrival)
     {
         GameObject marker = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
         marker.name = "Mission Marker - " + missionId;
@@ -323,7 +340,7 @@ public static class GtaKeralaRegionSceneGenerator
         Rigidbody body = marker.AddComponent<Rigidbody>();
         body.isKinematic = true;
         body.useGravity = false;
-        marker.AddComponent<GtaKeralaMissionTrigger>().Configure(missionId, null, false);
+        marker.AddComponent<GtaKeralaMissionTrigger>().Configure(missionId, null, completeOnArrival);
     }
 
     private static void CreateRegionResident(Transform parent, string npcName, Vector3 position, string[] dialogue, string missionId)
