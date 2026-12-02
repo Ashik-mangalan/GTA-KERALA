@@ -16,7 +16,7 @@
 - [x] Timed horizontal/vertical junction signals with amber and all-red phases; traffic agents stop for red and amber.
 - [x] Pedestrian obstacle probes with simple left/right sidestep steering and stop behaviour when both sides are blocked.
 - [x] Unity Editor scene generator.
-- [x] Twelve-stage introductory campaign: six Veyrapuram objectives, a Coast gateway, and one location objective in each of five additional regions.
+- [x] Sixteen-stage introductory campaign: six Veyrapuram objectives, a Coast gateway, and one location objective in each of five additional regions.
 - [x] Police wanted-level HUD, traffic-collision incident reporting, one/two patrol dispatch, flashing emergency lights, spatial siren audio and timed wanted-level decay.
 - [x] Procedural spatial engine loop for player-driven vehicles with speed-linked pitch.
 - [x] Four resident NPCs with proximity interaction and district-specific dialogue UI.
@@ -39,7 +39,7 @@
 
 - [x] Five separate region greybox scene generators for Thirumala Coast, Nalloor, Karthan Industrial Belt, Meghavan Hills and Aranyam.
 - [x] Region transition gates and additive scene streaming source; prototype and region scenes are registered in Build Settings.
-- [x] Region-specific resident dialogue and sequential regional story objective markers.
+- [x] Region-specific resident dialogue, sequential regional story objectives and four inter-region travel objectives.
 - [x] Two basic traffic waypoint agents and two pedestrian waypoint walkers generated in each regional blockout.
 - [x] Version 6 save data records the active streamed region for scene-aware restore.
 
