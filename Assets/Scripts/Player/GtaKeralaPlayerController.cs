@@ -7,26 +7,35 @@ public class GtaKeralaPlayerController : MonoBehaviour
     [SerializeField] float runMultiplier = 1.6f;
     [SerializeField] float gravity = -20f;
     [SerializeField] Transform cameraTransform;
+    [SerializeField] float vehicleSearchRadius = 3.2f;
 
     CharacterController controller;
     Vector2 moveInput;
     float verticalVelocity;
     bool runHeld;
+    GtaKeralaVehicle currentVehicle;
+    GtaKeralaFollowCamera followCamera;
+
+    public bool IsInVehicle => currentVehicle != null;
 
     void Awake()
     {
         controller = GetComponent<CharacterController>();
-        if (cameraTransform == null && Camera.main != null)
-            cameraTransform = Camera.main.transform;
+        if (Camera.main)
+        {
+            if (!cameraTransform) cameraTransform = Camera.main.transform;
+            followCamera = Camera.main.GetComponent<GtaKeralaFollowCamera>();
+        }
     }
 
     void Update()
     {
+        if (currentVehicle) return;
+
 #if UNITY_EDITOR || UNITY_STANDALONE
-        Vector2 keyboard = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
-        if (keyboard.sqrMagnitude > 0.01f) moveInput = Vector2.ClampMagnitude(keyboard, 1f);
-        else if (moveInput == Vector2.zero) moveInput = Vector2.zero;
+        moveInput = Vector2.ClampMagnitude(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")), 1f);
         bool keyboardRun = Input.GetKey(KeyCode.LeftShift);
+        if (Input.GetKeyDown(KeyCode.E)) InteractVehicle();
 #else
         bool keyboardRun = false;
 #endif
@@ -45,10 +54,75 @@ public class GtaKeralaPlayerController : MonoBehaviour
             transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(direction), 12f * Time.deltaTime);
     }
 
-    public void SetMoveInput(Vector2 value) => moveInput = Vector2.ClampMagnitude(value, 1f);
-    public void SetRunHeld(bool value) => runHeld = value;
+    public void SetMoveInput(Vector2 value)
+    {
+        moveInput = Vector2.ClampMagnitude(value, 1f);
+        if (currentVehicle) currentVehicle.SetDriveInput(moveInput);
+    }
+
+    public void SetRunHeld(bool value)
+    {
+        runHeld = value;
+        if (currentVehicle) currentVehicle.SetBoostHeld(value);
+    }
+
     public void RequestJump(float jumpHeight = 1.2f)
     {
+        if (currentVehicle)
+        {
+            ExitVehicle();
+            return;
+        }
         if (controller.isGrounded) verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+    }
+
+    public void InteractVehicle()
+    {
+        if (currentVehicle)
+        {
+            ExitVehicle();
+            return;
+        }
+
+        GtaKeralaVehicle nearest = null;
+        float nearestDistance = vehicleSearchRadius;
+        foreach (GtaKeralaVehicle vehicle in FindObjectsOfType<GtaKeralaVehicle>())
+        {
+            float distance = Vector3.Distance(transform.position, vehicle.transform.position);
+            if (distance <= nearestDistance)
+            {
+                nearest = vehicle;
+                nearestDistance = distance;
+            }
+        }
+        if (nearest) EnterVehicle(nearest);
+    }
+
+    void EnterVehicle(GtaKeralaVehicle vehicle)
+    {
+        if (!vehicle || currentVehicle) return;
+        currentVehicle = vehicle;
+        controller.enabled = false;
+        transform.SetParent(vehicle.SeatTransform, false);
+        transform.localPosition = Vector3.zero;
+        transform.localRotation = Quaternion.identity;
+        vehicle.SetDriver(this);
+        if (followCamera) followCamera.target = vehicle.transform;
+        moveInput = Vector2.zero;
+    }
+
+    void ExitVehicle()
+    {
+        if (!currentVehicle) return;
+        GtaKeralaVehicle oldVehicle = currentVehicle;
+        currentVehicle = null;
+        oldVehicle.ClearDriver();
+        transform.SetParent(null, true);
+        transform.position = oldVehicle.ExitPosition;
+        controller.enabled = true;
+        verticalVelocity = -2f;
+        if (followCamera) followCamera.target = transform;
+        moveInput = Vector2.zero;
+        oldVehicle.SetDriveInput(Vector2.zero);
     }
 }

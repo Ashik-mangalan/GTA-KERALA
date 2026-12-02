@@ -7,31 +7,34 @@ public class GtaKeralaHoldButton : MonoBehaviour, IPointerDownHandler, IPointerU
 {
     GtaKeralaPlayerController player;
     bool jumpButton;
+    bool interactButton;
     bool pressed;
 
-    public void Initialize(GtaKeralaPlayerController target, bool isJumpButton)
+    public void Initialize(GtaKeralaPlayerController target, bool isJumpButton, bool isInteractButton = false)
     {
         player = target;
         jumpButton = isJumpButton;
+        interactButton = isInteractButton;
     }
 
     public void OnPointerDown(PointerEventData eventData)
     {
+        if (pressed) return;
         pressed = true;
         if (!player) return;
-        if (jumpButton) player.RequestJump();
+        if (interactButton) player.InteractVehicle();
+        else if (jumpButton) player.RequestJump();
         else player.SetRunHeld(true);
     }
 
     public void OnPointerUp(PointerEventData eventData) => Release();
     public void OnPointerExit(PointerEventData eventData) => Release();
-
     void OnDisable() => Release();
 
     void Release()
     {
         if (!pressed) return;
         pressed = false;
-        if (player && !jumpButton) player.SetRunHeld(false);
+        if (player && !jumpButton && !interactButton) player.SetRunHeld(false);
     }
 }

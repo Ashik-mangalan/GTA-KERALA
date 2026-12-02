@@ -8,6 +8,7 @@ public class GtaKeralaMobileHud : MonoBehaviour
     [SerializeField] GtaKeralaPlayerController player;
     [SerializeField] GtaKeralaFollowCamera followCamera;
     [SerializeField] bool showInEditor = true;
+    Text interactLabel;
 
     void Awake()
     {
@@ -19,7 +20,6 @@ public class GtaKeralaMobileHud : MonoBehaviour
             enabled = false;
             return;
         }
-
 #if !UNITY_EDITOR
         BuildHud();
 #else
@@ -27,10 +27,15 @@ public class GtaKeralaMobileHud : MonoBehaviour
 #endif
     }
 
+    void Update()
+    {
+        if (interactLabel && player)
+            interactLabel.text = player.IsInVehicle ? "EXIT" : "ENTER";
+    }
+
     void BuildHud()
     {
         if (FindObjectOfType<GtaKeralaMobileHudCanvas>()) return;
-
         GameObject canvasObject = new GameObject("GTA KERALA Mobile HUD");
         canvasObject.AddComponent<GtaKeralaMobileHudCanvas>();
         Canvas canvas = canvasObject.AddComponent<Canvas>();
@@ -54,8 +59,9 @@ public class GtaKeralaMobileHud : MonoBehaviour
         RectTransform root = canvasObject.GetComponent<RectTransform>();
         CreateLookArea(root);
         CreateJoystick(root);
-        CreateActionButton(root, "RUN", new Vector2(1f, 0f), new Vector2(-245f, 175f), new Vector2(132f, 132f), false);
-        CreateActionButton(root, "JUMP", new Vector2(1f, 0f), new Vector2(-105f, 95f), new Vector2(112f, 112f), true);
+        CreateActionButton(root, "RUN", new Vector2(1f, 0f), new Vector2(-245f, 175f), new Vector2(132f, 132f), false, false);
+        CreateActionButton(root, "JUMP", new Vector2(1f, 0f), new Vector2(-105f, 95f), new Vector2(112f, 112f), true, false);
+        CreateActionButton(root, "ENTER", new Vector2(1f, 0f), new Vector2(-105f, 245f), new Vector2(112f, 92f), false, true);
     }
 
     void CreateLookArea(RectTransform root)
@@ -83,7 +89,7 @@ public class GtaKeralaMobileHud : MonoBehaviour
     }
 
     void CreateActionButton(RectTransform root, string label, Vector2 anchor, Vector2 position,
-        Vector2 size, bool jump)
+        Vector2 size, bool jump, bool interact)
     {
         GameObject go = CreatePanel(label + " Button", root, anchor, position, size,
             new Color(0.04f, 0.12f, 0.17f, 0.72f));
@@ -100,8 +106,8 @@ public class GtaKeralaMobileHud : MonoBehaviour
         text.fontStyle = FontStyle.Bold;
         text.color = Color.white;
         text.raycastTarget = false;
-        GtaKeralaHoldButton handler = go.AddComponent<GtaKeralaHoldButton>();
-        handler.Initialize(player, jump);
+        if (interact) interactLabel = text;
+        go.AddComponent<GtaKeralaHoldButton>().Initialize(player, jump, interact);
     }
 
     GameObject CreatePanel(string name, RectTransform parent, Vector2 anchor, Vector2 position,
