@@ -11,6 +11,13 @@ public class GtaKeralaPedestrianWalker : MonoBehaviour
     int waypointIndex;
     float pauseTimer;
 
+    public void SetWaypoints(Transform[] points)
+    {
+        waypoints = points;
+        waypointIndex = 0;
+        pauseTimer = 0f;
+    }
+
     void Update()
     {
         if (waypoints == null || waypoints.Length == 0) return;

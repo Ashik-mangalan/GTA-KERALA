@@ -12,6 +12,12 @@ public class GtaKeralaTrafficAgent : MonoBehaviour
     Rigidbody body;
     int waypointIndex;
 
+    public void SetRoute(Transform[] points)
+    {
+        route = points;
+        waypointIndex = 0;
+    }
+
     void Awake()
     {
         body = GetComponent<Rigidbody>();

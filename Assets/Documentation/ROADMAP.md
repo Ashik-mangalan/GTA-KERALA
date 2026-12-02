@@ -1,19 +1,20 @@
 # Development Roadmap
 
 ## Source prototypes added
-- [x] Unity C# player controller and third-person follow camera.
+- [x] Player movement and third-person follow camera.
 - [x] Runtime Android HUD: movement joystick, camera-look zone, run, jump, and enter/exit controls.
-- [x] Arcade Rigidbody vehicle prototype with automatic placeholder vehicle visuals.
+- [x] Arcade Rigidbody vehicle prototype with placeholder vehicle visuals.
 - [x] Veyrapuram grid-city greybox generator.
-- [x] Waypoint-based pedestrian walker and traffic agent scripts.
+- [x] Waypoint pedestrian and traffic agent scripts.
+- [x] Unity Editor menu tool to generate a first prototype scene.
 
 ## Remaining work
-1. Create and commit a real Unity 6 URP project shell, scene, prefabs and sample routes.
-2. Compile all scripts in Unity and fix any compiler/runtime issues.
-3. Build a first playable Veyrapuram district with player, vehicle and ambient NPC/traffic routes.
-4. Add proper vehicle models, animations, collision-safe camera, pedestrian avoidance and traffic signals.
-5. Add mission framework, save/load, audio, day/night and weather.
-6. Expand to the six Malavara regions only after the first district meets performance targets.
+1. Run the scene generator in Unity 6 URP and resolve all compile/runtime errors.
+2. Validate touch controls and vehicle enter/exit on an Android device.
+3. Improve vehicle handling, pedestrian collision/avoidance, traffic spacing and traffic signals.
+4. Replace primitive buildings and vehicles with optimized modular art assets.
+5. Add missions, save/load, audio, day/night, weather and more districts.
+6. Expand to all six Malavara regions only after Veyrapuram meets performance targets.
 
 ## Quality gates
 - No feature is complete until it compiles and works in Unity.
