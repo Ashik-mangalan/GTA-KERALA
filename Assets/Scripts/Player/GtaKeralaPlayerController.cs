@@ -22,6 +22,7 @@ public class GtaKeralaPlayerController : MonoBehaviour
     public bool IsInVehicle => currentVehicle != null;
     public bool HasNearbyNpc => nearbyNpc != null;
     public bool HasNearbyService => nearbyService != null;
+    public GtaKeralaVehicle CurrentVehicle => currentVehicle;
     public Vector3 SavePosition => currentVehicle ? currentVehicle.transform.position : transform.position;
     public Quaternion SaveRotation => currentVehicle ? currentVehicle.transform.rotation : transform.rotation;
 
@@ -102,6 +103,26 @@ public class GtaKeralaPlayerController : MonoBehaviour
         if (nearbyNpc) nearbyNpc.Interact();
         else if (nearbyService) nearbyService.Interact();
         else InteractVehicle();
+    }
+
+    public GtaKeralaVehicle FindNearbyServiceVehicle(float radius = 6f)
+    {
+        if (currentVehicle) return currentVehicle;
+        GtaKeralaVehicle nearest = null;
+        float nearestDistance = radius;
+        GtaKeralaVehicle[] vehicles = FindObjectsOfType<GtaKeralaVehicle>();
+        for (int i = 0; i < vehicles.Length; i++)
+        {
+            GtaKeralaVehicle vehicle = vehicles[i];
+            if (!vehicle || !vehicle.isActiveAndEnabled) continue;
+            float distance = Vector3.Distance(transform.position, vehicle.transform.position);
+            if (distance <= nearestDistance)
+            {
+                nearest = vehicle;
+                nearestDistance = distance;
+            }
+        }
+        return nearest;
     }
 
     public void InteractVehicle()
