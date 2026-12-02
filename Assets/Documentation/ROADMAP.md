@@ -37,8 +37,11 @@
 - [x] Vehicle fuel consumption, refuelling at Veyra Fuels, collision-based condition loss and repairs at Veyra Auto Works.
 - [x] Community Clinic proximity interaction with local service information.
 
+- [x] Five separate region greybox scene generators for Thirumala Coast, Nalloor, Karthan Industrial Belt, Meghavan Hills and Aranyam.
+- [x] Region transition gate and additive scene streaming source; region scenes are registered in Build Settings by the editor generator.
+
 ## Next production milestones
-1. Open in Unity 6 URP, resolve package and compile errors, generate the scene and run Play Mode.
+1. Open in Unity 6 URP, resolve package and compile errors, generate the Veyrapuram prototype and five region scenes, then run Play Mode. Validate region gates and unload/reload behaviour before treating streaming as production-ready.
 2. Test touch input, camera, vehicle entry/exit, save/load and mission trigger on Android.
 3. Replace primitive placeholder art with original optimized Malavara assets and animations.
 4. Expand district blockout with detailed storefront signs, lane-specific markings, junction turn lanes and a more varied road hierarchy.
