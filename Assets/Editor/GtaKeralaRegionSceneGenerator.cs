@@ -123,9 +123,9 @@ public static class GtaKeralaRegionSceneGenerator
 
         string missionId = GetRegionMissionId(region.scene);
         CreateRegionMissionMarker(root.transform, missionId,
-            new Vector3(14f,.12f,region.roadLength*.28f));
+            new Vector3(16.5f,.12f,region.roadLength*.28f));
         CreateRegionResident(root.transform, GetResidentName(region.scene),
-            new Vector3(18f,1f,region.roadLength*.28f), GetResidentDialogue(region.scene));
+            new Vector3(18f,1f,region.roadLength*.28f), GetResidentDialogue(region.scene), missionId);
         CreateRegionTraffic(root.transform, region, road, accent);
         CreateRegionPedestrian(root.transform, "Regional Pedestrian A",
             new Vector3(10.5f,1f,region.roadLength*.28f-8f), region.roadLength*.28f);
@@ -323,10 +323,10 @@ public static class GtaKeralaRegionSceneGenerator
         Rigidbody body = marker.AddComponent<Rigidbody>();
         body.isKinematic = true;
         body.useGravity = false;
-        marker.AddComponent<GtaKeralaMissionTrigger>().Configure(missionId, null);
+        marker.AddComponent<GtaKeralaMissionTrigger>().Configure(missionId, null, false);
     }
 
-    private static void CreateRegionResident(Transform parent, string npcName, Vector3 position, string[] dialogue)
+    private static void CreateRegionResident(Transform parent, string npcName, Vector3 position, string[] dialogue, string missionId)
     {
         GameObject resident = GameObject.CreatePrimitive(PrimitiveType.Capsule);
         resident.name = npcName;
@@ -340,7 +340,7 @@ public static class GtaKeralaRegionSceneGenerator
         Rigidbody body = resident.AddComponent<Rigidbody>();
         body.isKinematic = true;
         body.useGravity = false;
-        resident.AddComponent<GtaKeralaNpcInteraction>().Configure(npcName, dialogue);
+        resident.AddComponent<GtaKeralaNpcInteraction>().Configure(npcName, dialogue, missionId);
     }
 
     private static string GetNorthRegion(string scene)
