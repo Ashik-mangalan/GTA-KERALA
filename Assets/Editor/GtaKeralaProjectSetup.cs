@@ -56,7 +56,9 @@ public static class GtaKeralaProjectSetup
         GtaKeralaMissionManager missions = systems.AddComponent<GtaKeralaMissionManager>();
         missions.ConfigureMissionSequence(
             new[] { "veyrapuram_first_visit", "veyrapuram_harbour_visit", "veyrapuram_downtown_visit",
-                "malavara_market_visit", "veyra_fuel_stop", "veyra_workshop_check" },
+                "malavara_market_visit", "veyra_fuel_stop", "veyra_workshop_check",
+                "veyrapuram_coast_gate", "thirumala_coast_story", "nalloor_paddy_story",
+                "karthan_freight_story", "meghavan_hills_story", "aranyam_ranger_story" },
             new[] { "A NEW START", "THE HARBOUR CALL", "CITY CONNECTIONS",
                 "MARKET CONNECTION", "KEEP MOVING", "THE CITY GARAGE", "THE COASTAL ROUTE",
                 "THE FISHERMAN'S REQUEST", "FIELDS OF NALLOOR", "THE FREIGHT CONNECTION",
