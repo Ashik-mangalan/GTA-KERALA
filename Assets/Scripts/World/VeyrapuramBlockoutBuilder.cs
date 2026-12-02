@@ -48,6 +48,8 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
             if (createRoadMarkings) CreateLaneMarks(false, roadX, depth);
         }
 
+        CreateRoadInfrastructure(startX, startZ, width, depth);
+
         for (int x = 0; x < blocksX - 1; x++)
         for (int z = 0; z < blocksZ - 1; z++)
         {
@@ -144,6 +146,112 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
             new Vector3(0.35f, 2f, 0.35f), new Color(0.3f, 0.2f, 0.12f));
         CreatePart("Tropical Tree Canopy", PrimitiveType.Sphere, position + Vector3.up * 4.2f,
             new Vector3(3.1f, 2.5f, 3.1f), new Color(0.12f, 0.34f, 0.18f), false);
+    }
+
+    void CreateRoadInfrastructure(float startX, float startZ, float width, float depth)
+    {
+        Color sidewalk = new Color(0.48f, 0.48f, 0.44f);
+        Color curb = new Color(0.68f, 0.66f, 0.59f);
+        Color roadEdge = new Color(0.78f, 0.76f, 0.65f);
+
+        // Continuous footpaths and raised kerbs on both sides of every road.
+        for (int z = 0; z < blocksZ; z++)
+        {
+            float roadZ = startZ + z * blockSpacing;
+            for (int side = -1; side <= 1; side += 2)
+            {
+                float sideZ = roadZ + side * (roadWidth * 0.5f + 1.35f);
+                CreatePart("East West Sidewalk", PrimitiveType.Cube,
+                    new Vector3(0f, 0.015f, sideZ), new Vector3(width, 0.16f, 2.2f), sidewalk);
+                CreatePart("East West Kerb", PrimitiveType.Cube,
+                    new Vector3(0f, 0.11f, roadZ + side * (roadWidth * 0.5f + 0.12f)),
+                    new Vector3(width, 0.22f, 0.24f), curb);
+                CreatePart("East West Road Edge Line", PrimitiveType.Cube,
+                    new Vector3(0f, 0.045f, roadZ + side * (roadWidth * 0.5f - 0.55f)),
+                    new Vector3(width, 0.025f, 0.12f), roadEdge, false);
+            }
+        }
+
+        for (int x = 0; x < blocksX; x++)
+        {
+            float roadX = startX + x * blockSpacing;
+            for (int side = -1; side <= 1; side += 2)
+            {
+                float sideX = roadX + side * (roadWidth * 0.5f + 1.35f);
+                CreatePart("North South Sidewalk", PrimitiveType.Cube,
+                    new Vector3(sideX, 0.015f, 0f), new Vector3(2.2f, 0.16f, depth), sidewalk);
+                CreatePart("North South Kerb", PrimitiveType.Cube,
+                    new Vector3(roadX + side * (roadWidth * 0.5f + 0.12f), 0.11f, 0f),
+                    new Vector3(0.24f, 0.22f, depth), curb);
+                CreatePart("North South Road Edge Line", PrimitiveType.Cube,
+                    new Vector3(roadX + side * (roadWidth * 0.5f - 0.55f), 0.055f, 0f),
+                    new Vector3(0.12f, 0.025f, depth), roadEdge, false);
+            }
+        }
+
+        // Zebra crossings at each major junction.
+        for (int x = 0; x < blocksX; x++)
+        for (int z = 0; z < blocksZ; z++)
+        {
+            float roadX = startX + x * blockSpacing;
+            float roadZ = startZ + z * blockSpacing;
+            CreateCrosswalk(new Vector3(roadX, 0.06f, roadZ), true);
+            CreateCrosswalk(new Vector3(roadX, 0.06f, roadZ), false);
+        }
+
+        // Two simple, low-cost bus shelters on the main east-west corridor.
+        if (blocksX >= 3 && blocksZ >= 3)
+        {
+            float mainRoadZ = startZ + (blocksZ / 2) * blockSpacing;
+            CreateBusStop(new Vector3(-blockSpacing * 0.5f, 0f,
+                mainRoadZ + roadWidth * 0.5f + 1.45f), "VEYRA CENTRAL");
+            CreateBusStop(new Vector3(blockSpacing * 0.5f, 0f,
+                mainRoadZ - roadWidth * 0.5f - 1.45f), "OLD TOWN LINK");
+        }
+    }
+
+    void CreateCrosswalk(Vector3 center, bool horizontalRoad)
+    {
+        Color paint = new Color(0.88f, 0.87f, 0.78f);
+        for (int i = -3; i <= 3; i++)
+        {
+            Vector3 position = horizontalRoad
+                ? center + new Vector3(i * 1.25f, 0f, 0f)
+                : center + new Vector3(0f, 0f, i * 1.25f);
+            Vector3 scale = horizontalRoad
+                ? new Vector3(0.72f, 0.035f, roadWidth * 0.68f)
+                : new Vector3(roadWidth * 0.68f, 0.035f, 0.72f);
+            CreatePart("Zebra Crossing Stripe", PrimitiveType.Cube, position, scale, paint, false);
+        }
+    }
+
+    void CreateBusStop(Vector3 position, string stopName)
+    {
+        Color metal = new Color(0.18f, 0.24f, 0.27f);
+        Color roof = new Color(0.16f, 0.34f, 0.38f);
+        Color glass = new Color(0.36f, 0.57f, 0.61f);
+        CreatePart("Bus Shelter Bench", PrimitiveType.Cube, position + new Vector3(0f, 0.55f, 0f),
+            new Vector3(2.8f, 0.18f, 0.55f), new Color(0.34f, 0.25f, 0.16f));
+        CreatePart("Bus Shelter Roof", PrimitiveType.Cube, position + new Vector3(0f, 2.65f, 0f),
+            new Vector3(3.8f, 0.22f, 2.1f), roof);
+        for (int side = -1; side <= 1; side += 2)
+        {
+            CreatePart("Bus Shelter Support", PrimitiveType.Cylinder,
+                position + new Vector3(side * 1.65f, 1.35f, 0f),
+                new Vector3(0.09f, 1.35f, 0.09f), metal, false);
+            CreatePart("Bus Shelter Glass Panel", PrimitiveType.Cube,
+                position + new Vector3(side * 1.45f, 1.45f, -0.72f),
+                new Vector3(0.12f, 1.8f, 0.9f), glass, false);
+        }
+        CreatePart("Bus Stop Sign Post", PrimitiveType.Cylinder,
+            position + new Vector3(2.35f, 1.25f, 0.25f),
+            new Vector3(0.08f, 1.25f, 0.08f), metal, false);
+        CreatePart("Bus Stop Sign Board", PrimitiveType.Cube,
+            position + new Vector3(2.35f, 2.55f, 0.25f),
+            new Vector3(0.9f, 0.9f, 0.12f), roof, false);
+        CreatePart("Bus Stop Name Plate", PrimitiveType.Cube,
+            position + new Vector3(0f, 2.95f, -0.94f),
+            new Vector3(2.8f, 0.42f, 0.12f), new Color(0.86f, 0.78f, 0.48f), false);
     }
 
     void CreateLaneMarks(bool horizontal, float roadCenter, float length)
