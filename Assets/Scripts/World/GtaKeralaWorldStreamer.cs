@@ -67,7 +67,7 @@ public class GtaKeralaWorldStreamer : MonoBehaviour
             player.position = destination;
 
         string previous = loadedRegionScene;
-        loadedRegionScene = sceneName;
+        loadedRegionScene = sceneName == "GTAKerala_Prototype" ? "" : sceneName;
         if (!string.IsNullOrEmpty(previous) && previous != sceneName)
         {
             Scene oldScene = SceneManager.GetSceneByName(previous);
