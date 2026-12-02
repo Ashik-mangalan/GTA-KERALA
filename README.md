@@ -22,7 +22,7 @@ A mobile-first 3D open-world game prototype set in Malavara, a fictional Kerala-
 - District landmarks: Veyrapuram Civic Plaza clock tower, Old Town Market Gateway, Harbour Beacon Tower and Residential Green Park.
 - City services and businesses: Community Clinic, Malavara Market, Veyra Fuels and Veyra Auto Works, with proximity interaction zones. Malavara Market sells snacks for in-game cash; snack inventory is saved. Vehicles consume fuel while driven, can refuel at Veyra Fuels, and lose condition from hard collisions; Veyra Auto Works repairs vehicle condition. The clinic currently provides location information only.
 - Five ambient pedestrian characters across the prototype city (one interaction NPC plus four waypoint walkers). Ambient walkers have basic obstacle sensing, left/right sidestep steering and stop behaviour when blocked. Six traffic vehicle silhouettes (sedan, taxi, delivery van, auto-rickshaw, city bus and motorcycle) follow separate directional lane loops with vehicle-specific speed profiles. Traffic agents use adaptive obstacle-following speed, braking distance and corner-speed reduction. Timed junction signals cycle through green, amber and all-red phases, and traffic agents stop when their approach has no green phase. Full lane-changing, junction reservation and pedestrian-crossing priority are still future work.
-- Twelve-stage introductory campaign: six Veyrapuram city objectives, a Coast gateway objective, and one story objective in each of five additional regions.
+- Sixteen-stage introductory campaign: six Veyrapuram city objectives, a Coast gateway objective, and one story objective in each of five additional regions.
 - Resident NPC interaction with a short branching-through-lines dialogue sequence.
 - Objective navigation HUD showing direction and approximate distance.
 - Schematic Veyrapuram world map with live player and active-objective markers; open it using MAP on the mobile HUD.
@@ -55,9 +55,9 @@ The Editor menus create the prototype and region scenes locally; generated scene
 - Completing each story objective awards ₹150. Player health is stored in save version 6; older save versions remain supported.
 - Monsoon weather includes a lightweight rain-particle effect that follows the player; clear and mist presets remain available.
 
-- The introductory campaign now has twelve sequential location objectives across Veyrapuram, Thirumala Coast, Nalloor, Karthan Industrial Belt, Meghavan Hills and Aranyam.
+- The introductory campaign now has sixteen sequential objectives across Veyrapuram, Thirumala Coast, Nalloor, Karthan Industrial Belt, Meghavan Hills and Aranyam.
 - Five separate region greybox scenes are generated with additive scene streaming gates, resident dialogue, two basic traffic agents and two pedestrian walkers per region. Driven vehicles can travel through region gates with the player.
-- Each of the five regional story missions is completed by talking through the resident's full dialogue sequence; the mission marker remains active until the conversation is finished.
+- Each regional story mission is completed by talking through the resident's full dialogue sequence; travel objectives between regions point to the next highway gate.
 - A wanted-level system responds to traffic collisions, dispatches one or two pursuing police patrol cars, flashes emergency lights and gradually clears after the player avoids further incidents.
 - Player-driven vehicles now have a spatial engine loop whose pitch responds to speed; dispatched police vehicles use flashing lights and a spatial siren.
 - Four named resident characters provide district-specific dialogue in Old Town, Harbour, Downtown and Malavara Market.
