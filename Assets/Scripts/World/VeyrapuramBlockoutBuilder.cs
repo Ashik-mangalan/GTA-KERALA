@@ -403,7 +403,11 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
         lamp.transform.localPosition = localPosition;
         lamp.transform.localScale = Vector3.one * 0.27f;
         Collider collider = lamp.GetComponent<Collider>();
-        if (collider) DestroyImmediate(collider);
+        if (collider)
+        {
+            if (Application.isPlaying) Destroy(collider);
+            else DestroyImmediate(collider);
+        }
 
         int key = color.GetHashCode();
         if (!materials.TryGetValue(key, out Material material))
