@@ -39,7 +39,6 @@ public static class GtaKeralaProjectSetup
         controller.center = Vector3.zero;
         player.AddComponent<GtaKeralaPlayerController>();
         player.AddComponent<GtaKeralaMobileHud>();
-        systemsPlaceholder();
 
         GtaKeralaFollowCamera follow = camera.gameObject.AddComponent<GtaKeralaFollowCamera>();
         follow.target = player.transform;
