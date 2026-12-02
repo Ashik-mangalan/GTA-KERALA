@@ -20,12 +20,12 @@ The campaign now has twelve sequential location objectives: six Veyrapuram intro
 
 ## Region streaming
 
-The regions are separate additive scenes. Each has two inter-region gates; Thirumala Coast and Aranyam also have gates back to Veyrapuram. The player remains in the prototype/bootstrap scene while region content is loaded and unloaded. Save files use version 6 and record the active region so a region save can restore the correct scene.
+The regions are separate additive scenes. Each has two inter-region gates; Thirumala Coast and Aranyam also have gates back to Veyrapuram. The game manager and world streamer stay in the prototype/bootstrap scene. On-foot travel keeps the player there; when driving, the occupied vehicle and player hierarchy move into the loaded region. Save files use version 6 and record the active region so a region save can restore the correct scene.
 
 ## Current implementation limits
 
 - Region geometry is still greybox art made from Unity primitives. These are not finished GTA-scale environments.
-- Region portals currently detect the player on foot; vehicle-aware transitions are not implemented.
+- Region gates detect the player on foot or the vehicle currently being driven. A driven vehicle is moved with the player hierarchy into the destination scene.
 - Region traffic networks, pedestrians, region-specific weather, and deeper NPC schedules are not yet populated.
 - Additive loading, trigger behaviour, scene unloading, camera follow and save/load across region transitions have not been tested in Unity Play Mode.
 - Android memory, loading time, thermal behaviour and frame rate have not been profiled.
