@@ -36,7 +36,7 @@
 3. Replace primitive placeholder art with original optimized Malavara assets and animations.
 4. Expand district blockout with detailed storefront signs, lane-specific markings, junction turn lanes and a more varied road hierarchy.
 5. Upgrade traffic with lane-aware steering, junction turning, safe passing and pedestrian-crossing priority.
-6. Add player health and clinic treatment gameplay, expand market inventory, and persist vehicle fuel/condition in save data.
+6. Add player health and clinic treatment gameplay, and expand the market inventory.
 6. Expand NPC dialogue, pedestrian crowd navigation and road rules; add vehicle audio and more vehicle types.
 7. Add weather visuals, monsoon rain, wet-road material response, audio ambience and more detailed lighting.
 8. Expand Veyrapuram into named sub-districts, then add the remaining five regions only after performance targets are met.
