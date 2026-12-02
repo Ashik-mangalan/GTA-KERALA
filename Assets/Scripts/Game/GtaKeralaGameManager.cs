@@ -166,7 +166,7 @@ public class GtaKeralaGameManager : MonoBehaviour
         {
             health = 100;
             if (player) player.TeleportTo(new Vector3(0f, 1f, -3f), Quaternion.identity);
-            ShowFeedback("RECOVERED AT VEYRAPURAM CLINIC  •  HEALTH RESTORED", 4f);
+            ShowFeedback("YOU RECOVERED  •  HEALTH RESTORED", 4f);
         }
     }
 
