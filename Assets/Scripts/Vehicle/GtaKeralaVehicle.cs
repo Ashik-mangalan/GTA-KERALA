@@ -140,6 +140,12 @@ public class GtaKeralaVehicle : MonoBehaviour
         condition = 100f;
     }
 
+    public void RestoreSavedState(float savedFuel, float savedCondition)
+    {
+        fuel = Mathf.Clamp(savedFuel, 0f, 100f);
+        condition = Mathf.Clamp(savedCondition, 0f, 100f);
+    }
+
     void OnCollisionEnter(Collision collision)
     {
         float impactSpeed = collision.relativeVelocity.magnitude;
