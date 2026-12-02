@@ -19,7 +19,7 @@ A mobile-first 3D open-world game prototype set in Malavara, a fictional Kerala-
 - District-specific greybox architecture: taller Downtown offices, compact Old Town shopfronts and awnings, Harbour warehouse forms, residential facades and tropical street trees.
 - First-pass road infrastructure: continuous sidewalks, raised kerbs, road-edge lines, zebra crossings, central-junction traffic signal assemblies, stop lines, directional road signs and named Veyra Central / Old Town Link bus shelters.
 - District landmarks: Veyrapuram Civic Plaza clock tower, Old Town Market Gateway, Harbour Beacon Tower and Residential Green Park.
-- City services and businesses: Community Clinic, Malavara Market, Veyra Fuels and Veyra Auto Works, with proximity interaction zones and on-screen service information. Fuel and repair transactions are not yet implemented.
+- City services and businesses: Community Clinic, Malavara Market, Veyra Fuels and Veyra Auto Works, with proximity interaction zones. Malavara Market sells snacks for in-game cash; snack inventory is saved. Vehicles consume fuel while driven, can refuel at Veyra Fuels, and lose condition from hard collisions; Veyra Auto Works repairs vehicle condition. The clinic currently provides location information only.
 - Five ambient pedestrian characters across the prototype city (one interaction NPC plus four waypoint walkers). Ambient walkers have basic obstacle sensing, left/right sidestep steering and stop behaviour when blocked. Six traffic vehicle silhouettes (sedan, taxi, delivery van, auto-rickshaw, city bus and motorcycle) follow separate directional lane loops with vehicle-specific speed profiles. Timed junction signals cycle through green, amber and all-red phases, and traffic agents stop when their approach has no green phase. Full lane steering, junction turning and pedestrian-crossing priority are still future work.
 - Three-stage Veyrapuram mission sequence with one active objective marker at a time.
 - Resident NPC interaction with a short branching-through-lines dialogue sequence.
@@ -27,7 +27,7 @@ A mobile-first 3D open-world game prototype set in Malavara, a fictional Kerala-
 - Schematic Veyrapuram world map with live player and active-objective markers; open it using MAP on the mobile HUD.
 - Automatic Old Town checkpoint that saves player position and current progress.
 - Cash pickup and status HUD.
-- JSON save/load for player location, cash, multi-stage mission progress, cash pickup state, time and weather; version-1 saves remain readable.
+- JSON save/load for player location, cash, snack inventory, multi-stage mission progress, cash pickup state, time and weather; version-1 and version-2 saves remain readable.
 - Pause menu with resume, save, load and settings actions.
 - Persistent settings: Low/Medium/High graphics preset, shadow toggle, master audio volume and camera-look sensitivity.
 - Conservative mobile performance defaults (60 FPS target, no MSAA or real-time shadows).
