@@ -46,3 +46,9 @@ A mobile-first 3D open-world game prototype set in Malavara, a fictional Kerala-
 
 ## Important status
 The Editor menu creates the sample scene locally; generated scene files are not committed automatically. Source changes pushed to GitHub have not been compiled in Unity or tested on a physical Android device in this environment. Treat all gameplay systems as prototypes until those checks pass.
+
+
+## Latest gameplay systems
+- Six ambient vehicle types can be entered and driven; their waypoint AI resumes after the player exits.
+- Player health is affected by collisions with traffic vehicles. Snacks restore health, the Community Clinic restores health, and reaching zero health triggers recovery at the starting area.
+- Completing each story objective awards ₹150. Player health is stored in save version 5; older save versions remain supported.
