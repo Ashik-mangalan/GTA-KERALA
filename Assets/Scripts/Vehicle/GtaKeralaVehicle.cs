@@ -113,7 +113,7 @@ public class GtaKeralaVehicle : MonoBehaviour
         Vector3 lateralVelocity = Vector3.Project(body.velocity, transform.right);
         body.AddForce(-lateralVelocity * lateralGrip, ForceMode.Acceleration);
 
-        if (Mathf.Abs(driveInput.y) < 0.05f)
+        if (Mathf.Abs(driveInput.y) < 0.05f || fuel <= 0f || condition <= 0f)
             body.AddForce(-transform.forward * forwardSpeed * brakeStrength, ForceMode.Acceleration);
 
         body.AddForce(Vector3.down * Mathf.Abs(forwardSpeed) * 0.35f, ForceMode.Acceleration);
