@@ -5,7 +5,8 @@
 - [x] Runtime Android HUD with joystick, look drag, run, jump and vehicle interaction.
 - [x] Arcade vehicle prototype with enter/exit.
 - [x] Procedural Veyrapuram greybox road/building layout with district-specific architecture.
-- [x] First-pass road infrastructure: sidewalks, raised kerbs, edge lines, junction zebra crossings and two named bus shelters.
+- [x] First-pass road infrastructure: sidewalks, raised kerbs, edge lines, junction zebra crossings, signal assemblies, stop lines, directional signs and two named bus shelters.
+- [x] First Veyrapuram landmarks: civic plaza clock tower, Old Town market gateway, Harbour beacon tower and Residential Green Park.
 - [x] Waypoint pedestrian and traffic prototypes.
 - [x] Unity Editor scene generator.
 - [x] Three-stage Veyrapuram mission sequence with active objective markers and save/load progress.
@@ -24,7 +25,7 @@
 1. Open in Unity 6 URP, resolve package and compile errors, generate the scene and run Play Mode.
 2. Test touch input, camera, vehicle entry/exit, save/load and mission trigger on Android.
 3. Replace primitive placeholder art with original optimized Malavara assets and animations.
-4. Expand district blockout with storefront signs, parks, traffic signals, lane-specific markings and a more varied road hierarchy.
+4. Expand district blockout with detailed storefront signs, functional signal timing, lane-specific markings, junction turn lanes and a more varied road hierarchy.
 5. Add pedestrian avoidance, traffic lane following, traffic signals, vehicle variants and sound.
 6. Expand NPC dialogue and waypoint navigation; add traffic avoidance and road rules.
 7. Add weather visuals, monsoon rain, wet-road material response, audio ambience and more detailed lighting.
