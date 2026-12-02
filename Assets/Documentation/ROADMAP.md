@@ -7,10 +7,14 @@
 - [x] Procedural Veyrapuram greybox road/building layout with district-specific architecture.
 - [x] First-pass road infrastructure: sidewalks, raised kerbs, edge lines, junction zebra crossings, signal assemblies, stop lines, directional signs and two named bus shelters.
 - [x] First Veyrapuram landmarks: civic plaza clock tower, Old Town market gateway, Harbour beacon tower and Residential Green Park.
-- [x] Waypoint pedestrian and traffic prototypes.\n- [x] Three ambient traffic vehicles: starter sedan, taxi and delivery van, using separate road loops.\n- [x] Basic forward obstacle detection and braking for traffic agents; full lane logic, junction priority and avoidance steering remain future work.
+- [x] Waypoint pedestrian and traffic prototypes.
+- [x] Six ambient traffic silhouettes: starter sedan, taxi, delivery van, auto-rickshaw, city bus and motorcycle, using road waypoint loops.
+- [x] Basic forward obstacle detection and braking for traffic agents; lane changes and junction priority remain future work.
+- [x] Pedestrian obstacle probes with simple left/right sidestep steering and stop behaviour when both sides are blocked.
 - [x] Unity Editor scene generator.
 - [x] Three-stage Veyrapuram mission sequence with active objective markers and save/load progress.
-- [x] One resident NPC with proximity interaction and dialogue UI.\n- [x] Four additional ambient pedestrian walkers with district-specific waypoint loops (basic waypoint motion; no crowd avoidance yet).
+- [x] One resident NPC with proximity interaction and dialogue UI.
+- [x] Four additional ambient pedestrian walkers with district-specific waypoint loops (basic waypoint motion; no crowd avoidance yet).
 - [x] Objective direction and distance HUD with throttled target scanning.
 - [x] Old Town automatic checkpoint save trigger.
 - [x] Cash pickup and JSON save/load.
@@ -26,8 +30,8 @@
 2. Test touch input, camera, vehicle entry/exit, save/load and mission trigger on Android.
 3. Replace primitive placeholder art with original optimized Malavara assets and animations.
 4. Expand district blockout with detailed storefront signs, functional signal timing, lane-specific markings, junction turn lanes and a more varied road hierarchy.
-5. Add pedestrian avoidance, traffic lane following, traffic signals, vehicle variants and sound.
-6. Expand NPC dialogue and waypoint navigation; add traffic avoidance and road rules.
+5. Upgrade traffic to lane-aware following, junction priority, signal response and safe passing.
+6. Expand NPC dialogue, pedestrian crowd navigation and road rules; add vehicle audio and more vehicle types.
 7. Add weather visuals, monsoon rain, wet-road material response, audio ambience and more detailed lighting.
 8. Expand Veyrapuram into named sub-districts, then add the remaining five regions only after performance targets are met.
 
