@@ -22,17 +22,23 @@ public class GtaKeralaNavigationHud : MonoBehaviour
     void Update()
     {
         if (!navigationText || !player) return;
-        GtaKeralaMissionTrigger[] markers = FindObjectsOfType<GtaKeralaMissionTrigger>();
-        GtaKeralaMissionTrigger target = null;
-        float nearest = float.MaxValue;
-        foreach (GtaKeralaMissionTrigger marker in markers)
+
+        if (Time.unscaledTime >= nextTargetRefresh)
         {
-            if (!marker || !marker.isActiveAndEnabled || !marker.IsCurrentObjective) continue;
-            float distance = Vector3.Distance(player.position, marker.transform.position);
-            if (distance < nearest) { nearest = distance; target = marker; }
+            nextTargetRefresh = Time.unscaledTime + 0.25f;
+            currentTarget = null;
+            GtaKeralaMissionTrigger[] markers = FindObjectsOfType<GtaKeralaMissionTrigger>();
+            foreach (GtaKeralaMissionTrigger marker in markers)
+            {
+                if (marker && marker.isActiveAndEnabled && marker.IsCurrentObjective)
+                {
+                    currentTarget = marker;
+                    break;
+                }
+            }
         }
 
-        if (!target)
+        if (!currentTarget)
         {
             GtaKeralaMissionManager missions = FindObjectOfType<GtaKeralaMissionManager>();
             navigationText.text = missions && missions.IsMissionCompleted
@@ -41,13 +47,12 @@ public class GtaKeralaNavigationHud : MonoBehaviour
             return;
         }
 
-        Vector3 direction = target.transform.position - player.position;
+        Vector3 direction = currentTarget.transform.position - player.position;
         direction.y = 0f;
+        float distance = direction.magnitude;
         float angle = Vector3.SignedAngle(player.forward, direction, Vector3.up);
-        string bearing = Mathf.Abs(angle) < 25f ? "STRAIGHT" :
-            (angle > 0f ? "RIGHT" : "LEFT");
-        navigationText.text = "OBJECTIVE  •  " + bearing + "  •  " +
-            Mathf.RoundToInt(nearest) + " m";
+        string bearing = Mathf.Abs(angle) < 25f ? "STRAIGHT" : (angle > 0f ? "RIGHT" : "LEFT");
+        navigationText.text = "OBJECTIVE  •  " + bearing + "  •  " + Mathf.RoundToInt(distance) + " m";
     }
 
     void BuildHud()
