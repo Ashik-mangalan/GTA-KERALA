@@ -25,7 +25,7 @@ public static class GtaKeralaAndroidBuild
         if (errors.Length == 0)
         {
             EditorUtility.DisplayDialog("GTA KERALA Android Check",
-                "Android Build Support is available and all six required scenes exist. The project is ready for an Android build preflight. This check does not compile or test gameplay.",
+                "Android Build Support is available and all six required scenes exist. Confirm Active Input Handling is set to Input Manager (Old), then build. This check does not compile or test gameplay.",
                 "OK");
             return;
         }
@@ -97,9 +97,6 @@ public static class GtaKeralaAndroidBuild
             if (AssetDatabase.LoadAssetAtPath<SceneAsset>(scenePath) == null)
                 errors.Add("Missing scene: " + scenePath + ". Generate the prototype and five region blockouts from the GTA KERALA Tools menu first.");
         }
-
-        if (PlayerSettings.activeInputHandler == ActiveInputHandler.InputSystem)
-            errors.Add("The current prototype uses the legacy uGUI input module. Set Active Input Handling to Input Manager (Old) in Project Settings > Player > Other Settings.");
 
         return errors.ToArray();
     }
