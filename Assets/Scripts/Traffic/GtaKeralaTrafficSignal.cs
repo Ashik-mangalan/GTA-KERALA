@@ -4,7 +4,9 @@ using UnityEngine;
 public class GtaKeralaTrafficSignal : MonoBehaviour
 {
     static readonly List<GtaKeralaTrafficSignal> activeSignals = new List<GtaKeralaTrafficSignal>();
-    public static GtaKeralaTrafficSignal[] ActiveSignals => activeSignals.ToArray();
+    public static int ActiveSignalCount => activeSignals.Count;
+    public static GtaKeralaTrafficSignal GetActiveSignal(int index) =>
+        index >= 0 && index < activeSignals.Count ? activeSignals[index] : null;
 
     [Header("Signal timing")]
     [SerializeField, Min(4f)] float greenDuration = 9f;
