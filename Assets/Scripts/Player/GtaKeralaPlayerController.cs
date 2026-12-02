@@ -38,7 +38,16 @@ public class GtaKeralaPlayerController : MonoBehaviour
 
     void Update()
     {
+#if UNITY_EDITOR || UNITY_STANDALONE
+        if (currentVehicle)
+        {
+            if (Input.GetKeyDown(KeyCode.E)) InteractVehicle();
+            if (Input.GetKeyDown(KeyCode.F)) InteractNearby();
+            return;
+        }
+#else
         if (currentVehicle) return;
+#endif
 
 #if UNITY_EDITOR || UNITY_STANDALONE
         Vector2 keyboard = Vector2.ClampMagnitude(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")), 1f);
