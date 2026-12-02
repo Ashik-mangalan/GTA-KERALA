@@ -135,6 +135,31 @@ public static class GtaKeralaProjectSetup
             new Vector3(0f, 0.1f, 120f), new Vector3(0f, 0.1f, -120f)
         }));
 
+        // Distinct Kerala-inspired traffic silhouettes: auto-rickshaw, city bus and motorcycle.
+        GameObject autoRickshaw = CreateAutoRickshaw(new Vector3(0f, 0.05f, 105f));
+        GtaKeralaTrafficAgent rickshawTraffic = autoRickshaw.AddComponent<GtaKeralaTrafficAgent>();
+        rickshawTraffic.SetRoute(CreateRoute("Traffic Route - Coastal Auto", new Vector3[]
+        {
+            new Vector3(-120f, 0.1f, 96f), new Vector3(120f, 0.1f, 96f),
+            new Vector3(120f, 0.1f, 48f), new Vector3(-120f, 0.1f, 48f)
+        }));
+
+        GameObject cityBus = CreateCityBus(new Vector3(48f, 0.05f, -105f));
+        GtaKeralaTrafficAgent busTraffic = cityBus.AddComponent<GtaKeralaTrafficAgent>();
+        busTraffic.SetRoute(CreateRoute("Traffic Route - Veyra Transit", new Vector3[]
+        {
+            new Vector3(48f, 0.1f, -120f), new Vector3(48f, 0.1f, 120f),
+            new Vector3(0f, 0.1f, 120f), new Vector3(0f, 0.1f, -120f)
+        }));
+
+        GameObject motorcycle = CreateMotorcycle(new Vector3(-96f, 0.05f, 0f));
+        GtaKeralaTrafficAgent motorcycleTraffic = motorcycle.AddComponent<GtaKeralaTrafficAgent>();
+        motorcycleTraffic.SetRoute(CreateRoute("Traffic Route - Market Motorcycle", new Vector3[]
+        {
+            new Vector3(-96f, 0.1f, -120f), new Vector3(-96f, 0.1f, 120f),
+            new Vector3(-48f, 0.1f, 120f), new Vector3(-48f, 0.1f, -120f)
+        }));
+
         GameObject checkpoint = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
         checkpoint.name = "Old Town Auto Checkpoint";
         checkpoint.transform.position = new Vector3(32f, 0.12f, 0f);
@@ -169,6 +194,104 @@ public static class GtaKeralaProjectSetup
         EditorSceneManager.SaveScene(scene, folder + "/GTAKerala_Prototype.unity");
         AssetDatabase.SaveAssets();
         EditorUtility.DisplayDialog("GTA KERALA", "Prototype scene created. Press Play to test movement, vehicle, NPC, traffic, mission, cash pickup, day/night and weather. Check the Console for setup issues.", "OK");
+    }
+
+    static GameObject CreateAutoRickshaw(Vector3 position)
+    {
+        GameObject vehicle = CreateTrafficVehicleRoot("Veyrapuram Auto-Rickshaw", position,
+            new Vector3(1.45f, 1.55f, 2.65f), 520f);
+        CreatePart(vehicle.transform, "Lower Body", new Vector3(0f, 0.58f, 0f),
+            new Vector3(1.35f, 0.62f, 2.25f), PrimitiveType.Cube);
+        CreatePart(vehicle.transform, "Passenger Canopy", new Vector3(0f, 1.48f, -0.05f),
+            new Vector3(1.42f, 0.16f, 2.45f), PrimitiveType.Cube);
+        CreatePart(vehicle.transform, "Front Windscreen", new Vector3(0f, 1.08f, 0.91f),
+            new Vector3(1.12f, 0.66f, 0.08f), PrimitiveType.Cube);
+        CreatePart(vehicle.transform, "Driver Seat", new Vector3(0f, 0.95f, 0.35f),
+            new Vector3(0.62f, 0.2f, 0.48f), PrimitiveType.Cube);
+        CreateWheel(vehicle.transform, new Vector3(0f, 0.34f, 1.02f), 0.48f);
+        CreateWheel(vehicle.transform, new Vector3(-0.62f, 0.34f, -0.78f), 0.48f);
+        CreateWheel(vehicle.transform, new Vector3(0.62f, 0.34f, -0.78f), 0.48f);
+        PaintVehicleParts(vehicle, new Color(0.12f, 0.42f, 0.27f));
+        return vehicle;
+    }
+
+    static GameObject CreateCityBus(Vector3 position)
+    {
+        GameObject vehicle = CreateTrafficVehicleRoot("Malavara Transit City Bus", position,
+            new Vector3(2.55f, 2.55f, 8.8f), 6200f);
+        CreatePart(vehicle.transform, "Bus Body", new Vector3(0f, 1.38f, 0f),
+            new Vector3(2.45f, 2.35f, 8.5f), PrimitiveType.Cube);
+        CreatePart(vehicle.transform, "Front Windscreen", new Vector3(0f, 2.05f, 4.27f),
+            new Vector3(2.05f, 0.88f, 0.06f), PrimitiveType.Cube);
+        CreatePart(vehicle.transform, "Front Bumper", new Vector3(0f, 0.48f, 4.34f),
+            new Vector3(2.45f, 0.24f, 0.18f), PrimitiveType.Cube);
+        for (int side = -1; side <= 1; side += 2)
+        {
+            for (int i = 0; i < 5; i++)
+                CreatePart(vehicle.transform, "Passenger Window",
+                    new Vector3(side * 1.235f, 2.0f, -3.15f + i * 1.48f),
+                    new Vector3(0.045f, 0.72f, 1.18f), PrimitiveType.Cube);
+            for (int axle = -1; axle <= 1; axle += 2)
+                CreateWheel(vehicle.transform, new Vector3(side * 1.28f, 0.48f, axle * 3.0f), 0.9f);
+        }
+        CreatePart(vehicle.transform, "Transit Destination Board", new Vector3(0f, 2.67f, 4.3f),
+            new Vector3(1.35f, 0.24f, 0.08f), PrimitiveType.Cube);
+        PaintVehicleParts(vehicle, new Color(0.78f, 0.22f, 0.12f));
+        return vehicle;
+    }
+
+    static GameObject CreateMotorcycle(Vector3 position)
+    {
+        GameObject vehicle = CreateTrafficVehicleRoot("Malavara Commuter Motorcycle", position,
+            new Vector3(0.85f, 1.35f, 2.35f), 180f);
+        CreateWheel(vehicle.transform, new Vector3(0f, 0.36f, 0.82f), 0.55f);
+        CreateWheel(vehicle.transform, new Vector3(0f, 0.36f, -0.82f), 0.55f);
+        CreatePart(vehicle.transform, "Motorcycle Frame", new Vector3(0f, 0.72f, 0f),
+            new Vector3(0.34f, 0.38f, 1.05f), PrimitiveType.Cube);
+        CreatePart(vehicle.transform, "Fuel Tank", new Vector3(0f, 0.98f, 0.12f),
+            new Vector3(0.62f, 0.4f, 0.58f), PrimitiveType.Sphere);
+        CreatePart(vehicle.transform, "Seat", new Vector3(0f, 1.12f, -0.48f),
+            new Vector3(0.48f, 0.16f, 0.72f), PrimitiveType.Cube);
+        CreatePart(vehicle.transform, "Handlebar", new Vector3(0f, 1.2f, 0.72f),
+            new Vector3(0.95f, 0.08f, 0.08f), PrimitiveType.Cube);
+        PaintVehicleParts(vehicle, new Color(0.12f, 0.22f, 0.58f));
+        return vehicle;
+    }
+
+    static GameObject CreateTrafficVehicleRoot(string objectName, Vector3 position, Vector3 colliderSize, float mass)
+    {
+        GameObject vehicle = new GameObject(objectName);
+        vehicle.transform.position = position;
+        Rigidbody body = vehicle.AddComponent<Rigidbody>();
+        body.mass = mass;
+        body.interpolation = RigidbodyInterpolation.Interpolate;
+        BoxCollider collider = vehicle.AddComponent<BoxCollider>();
+        collider.center = new Vector3(0f, colliderSize.y * 0.5f, 0f);
+        collider.size = colliderSize;
+        return vehicle;
+    }
+
+    static void CreateWheel(Transform parent, Vector3 position, float diameter)
+    {
+        GameObject wheel = CreatePart(parent, "Wheel", position,
+            new Vector3(diameter, diameter, 0.22f), PrimitiveType.Cylinder);
+        wheel.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
+    }
+
+    static void PaintVehicleParts(GameObject vehicle, Color bodyColor)
+    {
+        Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+        if (shader == null) shader = Shader.Find("Standard");
+        if (shader == null) return;
+        foreach (Transform part in vehicle.transform)
+        {
+            Renderer renderer = part.GetComponent<Renderer>();
+            if (!renderer) continue;
+            Material material = new Material(shader);
+            material.color = part.name.Contains("Window") || part.name.Contains("Windscreen")
+                ? new Color(0.12f, 0.2f, 0.24f) : bodyColor;
+            renderer.sharedMaterial = material;
+        }
     }
 
     static void SetCarPaint(GameObject car, Color color)
