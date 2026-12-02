@@ -16,7 +16,7 @@ In Unity 6, import the repository and run these editor commands in order:
 - **Meghavan Hills** — hillside rock forms, plantation cottages, viewpoint and plantation guide.
 - **Aranyam** — forest canopy, ranger-station landmark and forest ranger.
 
-The campaign now has twelve sequential location objectives: six Veyrapuram introduction objectives, a Coast gateway objective, and one story objective in each of the five new regions. Each regional objective points to its resident. The marker guides the player to the NPC, and completing the full dialogue sequence completes the mission and awards the standard mission reward.
+The campaign now has sixteen sequential objectives: six Veyrapuram introduction objectives, a Coast gateway objective, and one story objective in each of the five new regions. Each regional story objective points to its resident. The marker guides the player to the NPC, and completing the full dialogue sequence completes the mission and awards the standard mission reward. Four additional travel objectives guide the player to the next region gate.
 
 ## Region streaming
 
