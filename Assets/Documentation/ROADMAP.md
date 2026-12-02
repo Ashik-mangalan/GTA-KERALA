@@ -16,13 +16,14 @@
 - [x] Mobile save/load controls and Android input setup correction.
 - [x] Pause menu with resume/save/load.
 - [x] Baseline mobile performance profile.
+- [x] Runtime Veyrapuram schematic world map with live player and active-objective markers.
 
 ## Next production milestones
 1. Open in Unity 6 URP, resolve package and compile errors, generate the scene and run Play Mode.
 2. Test touch input, camera, vehicle entry/exit, save/load and mission trigger on Android.
 3. Replace primitive placeholder art with original optimized Malavara assets and animations.
 4. Add pedestrian avoidance, traffic lane following, traffic signals, vehicle variants and sound.
-5. Add NPC dialogue, map/waypoint navigation, settings menu and checkpoint system.
+5. Add settings menu and persistent graphics/audio controls; expand NPC dialogue and waypoint navigation.
 6. Add weather visuals, monsoon rain, wet-road material response, audio ambience and more detailed lighting.
 7. Expand Veyrapuram into named sub-districts, then add the remaining five regions only after performance targets are met.
 
