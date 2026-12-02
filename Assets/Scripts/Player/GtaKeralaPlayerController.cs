@@ -15,7 +15,7 @@ public class GtaKeralaPlayerController : MonoBehaviour
     bool runHeld;
     bool keyboardWasActive;
     GtaKeralaVehicle currentVehicle;
-    GtaKeralaFollowCamera followCamera;
+    GtaKeralaFollowCamera followCamera;\n    GtaKeralaNpcInteraction nearbyNpc;
 
     public bool IsInVehicle => currentVehicle != null;
     public Vector3 SavePosition => currentVehicle ? currentVehicle.transform.position : transform.position;
@@ -48,7 +48,7 @@ public class GtaKeralaPlayerController : MonoBehaviour
             keyboardWasActive = false;
         }
         bool keyboardRun = Input.GetKey(KeyCode.LeftShift);
-        if (Input.GetKeyDown(KeyCode.E)) InteractVehicle();
+        if (Input.GetKeyDown(KeyCode.E)) InteractVehicle();\n        if (Input.GetKeyDown(KeyCode.F)) InteractNearby();
 #else
         bool keyboardRun = false;
 #endif
