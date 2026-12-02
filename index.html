@@ -15,6 +15,18 @@
 <body>
 <canvas id="game"></canvas>
 
+<!-- ============ Install gate (shown only in a normal browser tab) ============ -->
+<div id="installGate" style="display:none;position:fixed;inset:0;z-index:99999;background:#0b1020;color:#fff;font-family:system-ui,Roboto,Arial,sans-serif;align-items:center;justify-content:center;padding:20px;text-align:center">
+  <div style="max-width:420px">
+    <div style="font-size:44px;font-weight:800;letter-spacing:2px">GTA <span style="color:#ffd24a">KERALA</span></div>
+    <p style="opacity:.8;margin:10px 0 24px">This game plays only as an installed app.<br>Install it, then open it from your home screen.</p>
+    <button id="gateInstall" style="display:block;width:100%;padding:16px;border:0;border-radius:14px;background:linear-gradient(#ffd24a,#f0a500);color:#1a1200;font-size:18px;font-weight:700;margin-bottom:12px">Install App</button>
+    <a id="gateApk" href="./GTA-Kerala.apk" style="display:none;padding:14px;border-radius:14px;background:#263052;color:#fff;font-size:16px;font-weight:600;text-decoration:none;margin-bottom:12px">Download APK</a>
+    <p id="gateHelp" style="font-size:14px;opacity:.75;margin-top:14px"></p>
+  </div>
+</div>
+
+
 <!-- ============ HUD ============ -->
 <div id="hud" class="hidden">
   <div id="topLeft">
@@ -78,6 +90,25 @@
 <script>
 // Pick a working source for three.js (local vendor copy first, then CDNs), register the import map, then start the game.
 (async function () {
+  // ---- Install gate: the game runs only when launched as an installed app ----
+  const installed = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches ||
+    matchMedia('(display-mode: minimal-ui)').matches || window.navigator.standalone === true ||
+    (document.referrer || '').startsWith('android-app://') || !!window.Capacitor || location.hostname === 'localhost';
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+  if (!installed) {
+    const gate = document.getElementById('installGate'); gate.style.display = 'flex';
+    document.getElementById('title').style.display = 'none';
+    const btn = document.getElementById('gateInstall'), help = document.getElementById('gateHelp');
+    let deferred = null;
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; });
+    window.addEventListener('appinstalled', () => { btn.style.display = 'none'; help.textContent = 'Installed! Now open GTA Kerala from your home screen or app drawer.'; });
+    btn.addEventListener('click', async () => {
+      if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; }
+      else help.textContent = 'Tap the browser menu (\u22EE) and choose "Install app" or "Add to Home screen". Then open the installed app.';
+    });
+    fetch('./GTA-Kerala.apk', { method: 'HEAD' }).then((r) => { if (r.ok) document.getElementById('gateApk').style.display = 'block'; }).catch(() => {});
+    return;
+  }
   const V = '0.160.0';
   const cands = [
     './vendor/three.module.js',
@@ -89,7 +120,6 @@
   for (const c of cands) {
     try { const r = await fetch(c, { method: 'GET', cache: 'force-cache' }); if (r.ok) { url = c; break; } } catch (e) { /* try next */ }
   }
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
   const msg = document.getElementById('loadMsg');
   if (!url) { msg.textContent = 'Could not load three.js. Check your internet connection and reload.'; msg.style.color = '#ff7788'; return; }
   const m = document.createElement('script'); m.type = 'importmap'; m.textContent = JSON.stringify({ imports: { three: url } });
