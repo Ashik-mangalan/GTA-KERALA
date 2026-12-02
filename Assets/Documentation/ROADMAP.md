@@ -16,7 +16,8 @@
 - [x] Timed horizontal/vertical junction signals with amber and all-red phases; traffic agents stop for red and amber.
 - [x] Pedestrian obstacle probes with simple left/right sidestep steering and stop behaviour when both sides are blocked.
 - [x] Unity Editor scene generator.
-- [x] Three-stage Veyrapuram mission sequence with active objective markers and save/load progress.
+- [x] Six-stage Veyrapuram introductory mission sequence with active objective markers and save/load progress.
+- [x] Police wanted-level HUD, traffic-collision incident reporting, one/two patrol dispatch, flashing emergency lights and timed wanted-level decay.
 - [x] One resident NPC with proximity interaction and dialogue UI.
 - [x] Four additional ambient pedestrian walkers with district-specific waypoint loops (basic waypoint motion; no crowd avoidance yet).
 - [x] Objective direction and distance HUD with throttled target scanning.
@@ -41,8 +42,8 @@
 3. Replace primitive placeholder art with original optimized Malavara assets and animations.
 4. Expand district blockout with detailed storefront signs, lane-specific markings, junction turn lanes and a more varied road hierarchy.
 5. Upgrade traffic with lane-aware steering, junction turning, safe passing and pedestrian-crossing priority.
-6. Add player health and clinic treatment gameplay, and expand the market inventory.
-7. Expand NPC dialogue, pedestrian crowd navigation and road rules; add vehicle audio and more vehicle types.
+6. Expand the market inventory and add more mission types with NPC-driven story objectives.
+7. Expand NPC dialogue, pedestrian crowd navigation and road rules; add vehicle audio and mission-specific characters.
 8. Add weather visuals, monsoon rain, wet-road material response, audio ambience and more detailed lighting.
 9. Expand Veyrapuram into named sub-districts, then add the remaining five regions only after performance targets are met.
 
