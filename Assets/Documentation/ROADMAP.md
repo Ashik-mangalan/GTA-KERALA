@@ -5,7 +5,7 @@
 - [x] Runtime Android HUD with joystick, look drag, run, jump and vehicle interaction.
 - [x] Arcade vehicle prototype with enter/exit.
 - [x] Six traffic vehicle types can be taken over and driven; AI resumes when the player exits.
-- [x] Procedural Veyrapuram greybox road/building layout with district-specific architecture.
+- [x] Procedural Veyrapuram greybox road/building layout with district-specific architecture; generated city meshes are marked static for batching.
 - [x] First-pass road infrastructure: sidewalks, raised kerbs, edge lines, junction zebra crossings, signal assemblies, stop lines, directional signs and two named bus shelters.
 - [x] First Veyrapuram landmarks: civic plaza clock tower, Old Town market gateway, Harbour beacon tower and Residential Green Park.
 - [x] Waypoint pedestrian and traffic prototypes.
