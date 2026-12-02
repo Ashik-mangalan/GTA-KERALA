@@ -120,7 +120,7 @@ public static class GtaKeralaRegionSceneGenerator
 
         string missionId = GetRegionMissionId(region.scene);
         CreateRegionMissionMarker(root.transform, missionId,
-            new Vector3(-18f,.12f,region.roadLength*.28f));
+            new Vector3(14f,.12f,region.roadLength*.28f));
         CreateRegionResident(root.transform, GetResidentName(region.scene),
             new Vector3(18f,1f,region.roadLength*.28f), GetResidentDialogue(region.scene));
 
