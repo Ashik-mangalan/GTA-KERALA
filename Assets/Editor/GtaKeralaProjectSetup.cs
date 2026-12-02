@@ -525,7 +525,9 @@ public static class GtaKeralaProjectSetup
         if (!Camera.main) { Debug.LogError("GTA KERALA: Main Camera is missing."); errors++; }
         if (!Object.FindObjectOfType<GtaKeralaPlayerController>()) { Debug.LogError("GTA KERALA: Player controller is missing."); errors++; }
         if (!Object.FindObjectOfType<GtaKeralaGameManager>()) { Debug.LogError("GTA KERALA: Game manager is missing."); errors++; }
-        if (!Object.FindObjectOfType<GtaKeralaMissionManager>()) { Debug.LogError("GTA KERALA: Mission manager is missing."); errors++; }
+        GtaKeralaMissionManager missionManager = Object.FindObjectOfType<GtaKeralaMissionManager>();
+        if (!missionManager) { Debug.LogError("GTA KERALA: Mission manager is missing."); errors++; }
+        else if (missionManager.MissionCount != 16) { Debug.LogError("GTA KERALA: Expected the sixteen-stage campaign configuration."); errors++; }
         if (!Object.FindObjectOfType<GtaKeralaEnvironmentController>()) { Debug.LogError("GTA KERALA: Environment controller is missing."); errors++; }
         if (!Object.FindObjectOfType<GtaKeralaWantedSystem>()) { Debug.LogError("GTA KERALA: Wanted system is missing."); errors++; }
         if (!Object.FindObjectOfType<GtaKeralaWorldStreamer>()) { Debug.LogError("GTA KERALA: World streamer is missing."); errors++; }
