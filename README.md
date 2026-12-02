@@ -52,3 +52,4 @@ The Editor menu creates the sample scene locally; generated scene files are not 
 - Six ambient vehicle types can be entered and driven; their waypoint AI resumes after the player exits.
 - Player health is affected by collisions with traffic vehicles. Snacks restore health, the Community Clinic restores health, and reaching zero health triggers recovery at the starting area.
 - Completing each story objective awards ₹150. Player health is stored in save version 5; older save versions remain supported.
+- Monsoon weather includes a lightweight rain-particle effect that follows the player; clear and mist presets remain available.
