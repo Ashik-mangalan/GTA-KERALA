@@ -44,7 +44,7 @@ public class GtaKeralaPlayerController : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.E)) InteractVehicle();
             if (Input.GetKeyDown(KeyCode.F)) InteractNearby();
-        if (Input.GetKeyDown(KeyCode.H)) { GtaKeralaGameManager manager = GtaKeralaGameManager.Instance; if (manager) manager.UseSnack(); }
+            if (Input.GetKeyDown(KeyCode.H)) { GtaKeralaGameManager manager = GtaKeralaGameManager.Instance; if (manager) manager.UseSnack(); }
             return;
         }
 #else
@@ -66,6 +66,7 @@ public class GtaKeralaPlayerController : MonoBehaviour
         bool keyboardRun = Input.GetKey(KeyCode.LeftShift);
         if (Input.GetKeyDown(KeyCode.E)) InteractVehicle();
         if (Input.GetKeyDown(KeyCode.F)) InteractNearby();
+        if (Input.GetKeyDown(KeyCode.H)) { GtaKeralaGameManager manager = GtaKeralaGameManager.Instance; if (manager) manager.UseSnack(); }
 #else
         bool keyboardRun = false;
 #endif
