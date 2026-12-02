@@ -1,8 +1,14 @@
 # GTA KERALA — Region Expansion
 
-## Region scene blockouts
+## Generate the five regions
 
-The editor command **Tools → GTA KERALA → World → Generate Five Region Blockouts** creates five separate Unity scenes under `Assets/Scenes/Regions`:
+In Unity 6, import the repository and run these editor commands in order:
+
+1. **Tools → GTA KERALA → Create Prototype Scene** — creates Veyrapuram, adds the world streamer and the first Coast exit gate, and registers the prototype scene in Build Settings.
+2. **Tools → GTA KERALA → World → Generate Five Region Blockouts** — creates the five region scenes, reusable material assets, transition gates and Build Settings entries.
+3. Open **Tools → GTA KERALA → Validate Prototype Scene**, then run Play Mode and check the Console.
+
+The five separate scenes are:
 
 - **Thirumala Coast** — coastal highway, fishing huts, boat silhouettes and lighthouse landmark.
 - **Nalloor** — village roads, paddy plots, houses and agricultural landmark.
@@ -10,12 +16,13 @@ The editor command **Tools → GTA KERALA → World → Generate Five Region Blo
 - **Meghavan Hills** — hillside rock forms, plantation cottages and viewpoint landmark.
 - **Aranyam** — forest canopy and ranger-station landmark.
 
-Each scene is intentionally a greybox content scene. It is separate from the Veyrapuram prototype scene so future additive loading can stream regions without placing the entire world in memory.
+The regions are separate additive scenes. Each has two inter-region gates; Thirumala Coast and Aranyam also have gates back to Veyrapuram. The player remains in the prototype/bootstrap scene while region content is loaded and unloaded.
 
-## Important limitations
+## Current implementation limits
 
-- These scenes are not yet connected by portals or an additive world-streaming controller.
-- Props are primitive placeholders; no final meshes, materials, animations, roadsigns, missions or NPC schedules are included yet.
-- The preview camera and directional light are for inspecting each blockout.
-- Generate the scenes in Unity 6 after importing the repository. This repository action creates the generator source, not the generated Unity scene assets.
-- Do not claim runtime or Android performance until the scenes are generated, compiled and profiled in Unity.
+- Region geometry is still greybox art made from Unity primitives. These are not finished GTA-scale environments.
+- Region portals currently detect the player on foot; vehicle-aware transitions are not implemented.
+- Region missions, region-specific NPC schedules, traffic networks and pedestrians are not yet populated.
+- Additive loading, trigger behaviour, scene unloading, camera follow and save/load across region transitions have not been tested in Unity Play Mode.
+- Android memory, loading time, thermal behaviour and frame rate have not been profiled.
+- Generated scene and material assets are created when the editor menu is run. The source-code commit alone does not contain generated Unity scene files.
