@@ -17,8 +17,8 @@ A mobile-first 3D open-world game prototype set in Malavara, a fictional Kerala-
 - Arcade Rigidbody vehicle prototype with generated placeholder visuals.
 - Procedural Veyrapuram road grid, building blocks, markings and street lights.
 - Waypoint pedestrian and traffic prototypes.
-- First mission trigger, cash pickup and HUD.
-- JSON save/load for player location, cash, mission completion, cash pickup state, time and weather.
+- Three-stage Veyrapuram mission sequence with one active objective marker at a time, plus cash pickup and HUD.
+- JSON save/load for player location, cash, multi-stage mission progress, cash pickup state, time and weather; version-1 saves remain readable.
 - Pause menu with resume, save and load actions.
 - Conservative mobile performance defaults (60 FPS target, no MSAA or real-time shadows).
 - Day/night cycle and clear/monsoon/mist fog presets.
