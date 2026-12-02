@@ -15,12 +15,13 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
     [SerializeField] bool createRoadMarkings = true;
 
     readonly Dictionary<int, Material> materials = new Dictionary<int, Material>();
+    readonly List<Material> ownedMaterials = new List<Material>();
 
     [ContextMenu("Build Veyrapuram Greybox")]
     public void Build()
     {
         ClearGenerated();
-        materials.Clear();
+        Random.State previousRandomState = Random.state;
         Random.InitState(seed);
 
         float width = blocksX * blockSpacing + roadWidth;
@@ -56,6 +57,7 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
         }
 
         if (createStreetLights) CreateLights(startX, startZ, width, depth);
+        Random.state = previousRandomState;
     }
 
     void CreateBlock(int x, int z, float centerX, float centerZ)
@@ -89,7 +91,7 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
             float along = -length * 0.5f + 6f + i * 12f;
             Vector3 position = horizontal ? new Vector3(along, 0.04f, roadCenter) : new Vector3(roadCenter, 0.04f, along);
             Vector3 scale = horizontal ? new Vector3(4f, 0.025f, 0.16f) : new Vector3(0.16f, 0.025f, 4f);
-            CreatePart("Lane Mark", PrimitiveType.Cube, position, scale, new Color(0.85f, 0.82f, 0.62f));
+            CreatePart("Lane Mark", PrimitiveType.Cube, position, scale, new Color(0.85f, 0.82f, 0.62f), false);
         }
     }
 
@@ -101,19 +103,28 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
             float px = startX + x * blockSpacing + roadWidth * 0.7f;
             float pz = startZ + z * blockSpacing + roadWidth * 0.7f;
             CreatePart("Street Light Pole", PrimitiveType.Cylinder, new Vector3(px, 2.4f, pz),
-                new Vector3(0.12f, 2.4f, 0.12f), new Color(0.12f, 0.13f, 0.14f));
+                new Vector3(0.12f, 2.4f, 0.12f), new Color(0.12f, 0.13f, 0.14f), false);
             CreatePart("Street Light Head", PrimitiveType.Cube, new Vector3(px + 0.35f, 4.75f, pz),
-                new Vector3(0.8f, 0.12f, 0.28f), new Color(0.86f, 0.79f, 0.55f));
+                new Vector3(0.8f, 0.12f, 0.28f), new Color(0.86f, 0.79f, 0.55f), false);
         }
     }
 
-    void CreatePart(string objectName, PrimitiveType type, Vector3 localPosition, Vector3 scale, Color color)
+    void CreatePart(string objectName, PrimitiveType type, Vector3 localPosition, Vector3 scale, Color color, bool keepCollider = true)
     {
         GameObject item = GameObject.CreatePrimitive(type);
         item.name = objectName;
         item.transform.SetParent(transform, false);
         item.transform.localPosition = localPosition;
         item.transform.localScale = scale;
+        if (!keepCollider)
+        {
+            Collider generatedCollider = item.GetComponent<Collider>();
+            if (generatedCollider)
+            {
+                if (Application.isPlaying) Destroy(generatedCollider);
+                else DestroyImmediate(generatedCollider);
+            }
+        }
         int key = color.GetHashCode();
         if (!materials.TryGetValue(key, out Material material))
         {
@@ -123,6 +134,7 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
             {
                 material = new Material(shader) { color = color };
                 materials[key] = material;
+                ownedMaterials.Add(material);
             }
         }
         if (material) item.GetComponent<Renderer>().sharedMaterial = material;
@@ -130,6 +142,16 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
 
     void ClearGenerated()
     {
+        for (int i = ownedMaterials.Count - 1; i >= 0; i--)
+        {
+            Material material = ownedMaterials[i];
+            if (!material) continue;
+            if (Application.isPlaying) Destroy(material);
+            else DestroyImmediate(material);
+        }
+        ownedMaterials.Clear();
+        materials.Clear();
+
         for (int i = transform.childCount - 1; i >= 0; i--)
         {
             GameObject child = transform.GetChild(i).gameObject;

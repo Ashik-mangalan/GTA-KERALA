@@ -47,7 +47,7 @@ public static class GtaKeralaProjectSetup
         GtaKeralaMissionManager missions = systems.AddComponent<GtaKeralaMissionManager>();
         missions.ConfigureMission("veyrapuram_first_visit", "A NEW START", "Reach the Old Town meeting point.");
         GtaKeralaEnvironmentController environment = systems.AddComponent<GtaKeralaEnvironmentController>();
-        GtaKeralaGameManager gameManager = systems.AddComponent<GtaKeralaGameManager>();
+        systems.AddComponent<GtaKeralaGameManager>();
 
         Light sun = RenderSettings.sun;
         if (!sun)
@@ -77,19 +77,20 @@ public static class GtaKeralaProjectSetup
             new Vector3(8f, 0.1f, 8f), new Vector3(8f, 0.1f, -8f)
         }));
 
-        GameObject trafficCar = CreateCar(new Vector3(-10f, -0.05f, -20f), "Ambient Traffic Car", false);
+        GameObject trafficCar = CreateCar(new Vector3(-100f, -0.05f, 0f), "Ambient Traffic Car", false);
         GtaKeralaTrafficAgent traffic = trafficCar.AddComponent<GtaKeralaTrafficAgent>();
         traffic.SetRoute(CreateRoute("Traffic Route", new Vector3[]
         {
-            new Vector3(-18f, 0.1f, -24f), new Vector3(18f, 0.1f, -24f),
-            new Vector3(18f, 0.1f, 24f), new Vector3(-18f, 0.1f, 24f)
+            new Vector3(-120f, 0.1f, 0f), new Vector3(120f, 0.1f, 0f),
+            new Vector3(120f, 0.1f, 48f), new Vector3(-120f, 0.1f, 48f)
         }));
 
         GameObject missionMarker = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
         missionMarker.name = "Old Town Mission Marker";
-        missionMarker.transform.position = new Vector3(24f, 0.12f, 24f);
+        missionMarker.transform.position = new Vector3(48f, 0.12f, 0f);
         missionMarker.transform.localScale = new Vector3(2.4f, 0.08f, 2.4f);
-        Object.DestroyImmediate(missionMarker.GetComponent<MeshCollider>());
+        Collider oldMissionCollider = missionMarker.GetComponent<Collider>();
+        if (oldMissionCollider) Object.DestroyImmediate(oldMissionCollider);
         SphereCollider missionTrigger = missionMarker.AddComponent<SphereCollider>();
         missionTrigger.radius = 2.2f;
         missionTrigger.isTrigger = true;
@@ -100,7 +101,7 @@ public static class GtaKeralaProjectSetup
 
         GameObject cashPickup = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         cashPickup.name = "Cash Pickup";
-        cashPickup.transform.position = new Vector3(8f, 0.8f, 8f);
+        cashPickup.transform.position = new Vector3(0f, 0.8f, 8f);
         cashPickup.transform.localScale = Vector3.one * 0.7f;
         SphereCollider cashCollider = cashPickup.GetComponent<SphereCollider>();
         cashCollider.isTrigger = true;
@@ -161,3 +162,25 @@ public static class GtaKeralaProjectSetup
         return points;
     }
 }
+
+    [MenuItem("Tools/GTA KERALA/Validate Prototype Scene")]
+    public static void ValidatePrototypeScene()
+    {
+        int errors = 0;
+        if (!Camera.main) { Debug.LogError("GTA KERALA: Main Camera is missing."); errors++; }
+        if (!Object.FindObjectOfType<GtaKeralaPlayerController>()) { Debug.LogError("GTA KERALA: Player controller is missing."); errors++; }
+        if (!Object.FindObjectOfType<GtaKeralaGameManager>()) { Debug.LogError("GTA KERALA: Game manager is missing."); errors++; }
+        if (!Object.FindObjectOfType<GtaKeralaMissionManager>()) { Debug.LogError("GTA KERALA: Mission manager is missing."); errors++; }
+        if (!Object.FindObjectOfType<GtaKeralaEnvironmentController>()) { Debug.LogError("GTA KERALA: Environment controller is missing."); errors++; }
+        if (Object.FindObjectsOfType<GtaKeralaVehicle>().Length == 0) { Debug.LogError("GTA KERALA: No drivable vehicle found."); errors++; }
+
+        if (errors == 0)
+        {
+            Debug.Log("GTA KERALA validation passed: core prototype components are present. This does not replace Play Mode or Android testing.");
+            EditorUtility.DisplayDialog("GTA KERALA Validation", "Core scene components found. Now test Play Mode and an Android build.", "OK");
+        }
+        else
+        {
+            EditorUtility.DisplayDialog("GTA KERALA Validation", errors + " issue(s) found. See the Console for details.", "OK");
+        }
+    }

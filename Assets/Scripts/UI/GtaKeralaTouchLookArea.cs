@@ -5,7 +5,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Image))]
 public class GtaKeralaTouchLookArea : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
 {
-    [SerializeField] float sensitivity = 0.16f;
+    [SerializeField] float sensitivity = 1f;
     GtaKeralaFollowCamera followCamera;
     int activePointerId = int.MinValue;
     Vector2 previousPosition;
