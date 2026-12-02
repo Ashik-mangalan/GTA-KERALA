@@ -68,6 +68,8 @@ public static class GtaKeralaProjectSetup
         systems.AddComponent<GtaKeralaPauseMenu>();
         systems.AddComponent<GtaKeralaMobilePerformance>();
         systems.AddComponent<GtaKeralaWorldStreamer>();
+        CreateRegionPortal("Thirumala Coast Highway Gate", new Vector3(0f,1f,120f),
+            "Region_ThirumalaCoast", new Vector3(0f,1f,109.2f));
 
         Light sun = RenderSettings.sun;
         if (!sun)
@@ -242,6 +244,19 @@ public static class GtaKeralaProjectSetup
         EditorSceneManager.SaveScene(scene, folder + "/GTAKerala_Prototype.unity");
         AssetDatabase.SaveAssets();
         EditorUtility.DisplayDialog("GTA KERALA", "Prototype scene created. Press Play to test movement, vehicles, timed traffic signals, pedestrian avoidance, NPCs, market purchases, fuel, repairs, missions, save/load, day/night and weather. Check the Console for setup issues.", "OK");
+    }
+
+    static void CreateRegionPortal(string portalName, Vector3 position, string destinationScene, Vector3 destinationSpawn)
+    {
+        GameObject portal = new GameObject(portalName);
+        portal.transform.position = position;
+        BoxCollider trigger = portal.AddComponent<BoxCollider>();
+        trigger.isTrigger = true;
+        trigger.size = new Vector3(12f, 4f, 5f);
+        Rigidbody body = portal.AddComponent<Rigidbody>();
+        body.isKinematic = true;
+        body.useGravity = false;
+        portal.AddComponent<GtaKeralaRegionPortal>().Configure(destinationScene, destinationSpawn);
     }
 
     static void CreateMissionMarker(string markerName, string missionId, Vector3 position, GtaKeralaMissionManager manager)
