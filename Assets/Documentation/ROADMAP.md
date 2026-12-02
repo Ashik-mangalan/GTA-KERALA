@@ -9,7 +9,8 @@
 - [x] First Veyrapuram landmarks: civic plaza clock tower, Old Town market gateway, Harbour beacon tower and Residential Green Park.
 - [x] Waypoint pedestrian and traffic prototypes.
 - [x] Six ambient traffic silhouettes: starter sedan, taxi, delivery van, auto-rickshaw, city bus and motorcycle, using road waypoint loops.
-- [x] Basic forward obstacle detection and braking for traffic agents.
+- [x] Adaptive traffic obstacle following with distance-based speed reduction and braking.
+- [x] Corner-aware traffic speed reduction before waypoint turns.
 - [x] Separate directional waypoint lanes and vehicle-specific traffic speed profiles.
 - [x] Timed horizontal/vertical junction signals with amber and all-red phases; traffic agents stop for red and amber.
 - [x] Pedestrian obstacle probes with simple left/right sidestep steering and stop behaviour when both sides are blocked.
