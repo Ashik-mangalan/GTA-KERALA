@@ -20,6 +20,7 @@ public class GtaKeralaVehicle : MonoBehaviour
     [SerializeField] bool createSimpleVisualIfMissing = true;
 
     Rigidbody body;
+    GtaKeralaTrafficAgent trafficAgent;
     Vector2 driveInput;
     bool boostHeld;
     GtaKeralaPlayerController driver;
@@ -32,6 +33,7 @@ public class GtaKeralaVehicle : MonoBehaviour
     void Awake()
     {
         body = GetComponent<Rigidbody>();
+        trafficAgent = GetComponent<GtaKeralaTrafficAgent>();
         body.mass = Mathf.Max(body.mass, 900f);
         body.interpolation = RigidbodyInterpolation.Interpolate;
         body.constraints |= RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
@@ -121,13 +123,18 @@ public class GtaKeralaVehicle : MonoBehaviour
 
     public void SetDriveInput(Vector2 input) => driveInput = Vector2.ClampMagnitude(input, 1f);
     public void SetBoostHeld(bool held) => boostHeld = held;
-    public void SetDriver(GtaKeralaPlayerController player) => driver = player;
+    public void SetDriver(GtaKeralaPlayerController player)
+    {
+        driver = player;
+        if (trafficAgent) trafficAgent.enabled = player == null;
+    }
 
     public void ClearDriver()
     {
         driver = null;
         driveInput = Vector2.zero;
         boostHeld = false;
+        if (trafficAgent) trafficAgent.enabled = true;
     }
 
     public void Refuel()
