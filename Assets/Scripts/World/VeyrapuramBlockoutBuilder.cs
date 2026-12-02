@@ -252,6 +252,17 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
         CreatePart("Bus Stop Name Plate", PrimitiveType.Cube,
             position + new Vector3(0f, 2.95f, -0.94f),
             new Vector3(2.8f, 0.42f, 0.12f), new Color(0.86f, 0.78f, 0.48f), false);
+        GameObject labelObject = new GameObject("Bus Stop Label - " + stopName);
+        labelObject.transform.SetParent(transform, false);
+        labelObject.transform.localPosition = position + new Vector3(0f, 2.95f, -1.02f);
+        labelObject.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+        TextMesh label = labelObject.AddComponent<TextMesh>();
+        label.text = stopName;
+        label.fontSize = 42;
+        label.characterSize = 0.075f;
+        label.anchor = TextAnchor.MiddleCenter;
+        label.alignment = TextAlignment.Center;
+        label.color = new Color(0.12f, 0.16f, 0.17f);
     }
 
     void CreateLaneMarks(bool horizontal, float roadCenter, float length)
