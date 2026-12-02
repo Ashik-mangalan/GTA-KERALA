@@ -112,53 +112,59 @@ public static class GtaKeralaProjectSetup
 
         GameObject trafficCar = CreateCar(new Vector3(-100f, -0.05f, 0f), "Ambient Traffic Car", false);
         GtaKeralaTrafficAgent traffic = trafficCar.AddComponent<GtaKeralaTrafficAgent>();
+        traffic.ConfigureDrivingProfile(8f, 5f, 11f);
         traffic.SetRoute(CreateRoute("Traffic Route - Central Avenue", new Vector3[]
         {
-            new Vector3(-120f, 0.1f, 0f), new Vector3(120f, 0.1f, 0f),
-            new Vector3(120f, 0.1f, 48f), new Vector3(-120f, 0.1f, 48f)
+            new Vector3(-120f, 0.1f, -1.8f), new Vector3(120f, 0.1f, -1.8f),
+            new Vector3(120f, 0.1f, 49.8f), new Vector3(-120f, 0.1f, 49.8f)
         }));
 
         GameObject taxiCar = CreateCar(new Vector3(110f, -0.05f, -48f), "Veyrapuram Taxi", false);
         SetCarPaint(taxiCar, new Color(0.82f, 0.68f, 0.16f));
         GtaKeralaTrafficAgent taxiTraffic = taxiCar.AddComponent<GtaKeralaTrafficAgent>();
+        taxiTraffic.ConfigureDrivingProfile(7f, 4.5f, 11f);
         taxiTraffic.SetRoute(CreateRoute("Traffic Route - Old Town Road", new Vector3[]
         {
-            new Vector3(120f, 0.1f, -48f), new Vector3(-120f, 0.1f, -48f),
-            new Vector3(-120f, 0.1f, 0f), new Vector3(120f, 0.1f, 0f)
+            new Vector3(120f, 0.1f, -46.2f), new Vector3(-120f, 0.1f, -46.2f),
+            new Vector3(-120f, 0.1f, 1.8f), new Vector3(120f, 0.1f, 1.8f)
         }));
 
         GameObject deliveryVan = CreateCar(new Vector3(-48f, -0.05f, -110f), "Malavara Delivery Van", false);
         SetCarPaint(deliveryVan, new Color(0.22f, 0.39f, 0.62f));
         GtaKeralaTrafficAgent vanTraffic = deliveryVan.AddComponent<GtaKeralaTrafficAgent>();
+        vanTraffic.ConfigureDrivingProfile(6f, 3.5f, 12f);
         vanTraffic.SetRoute(CreateRoute("Traffic Route - Market Link", new Vector3[]
         {
-            new Vector3(-48f, 0.1f, -120f), new Vector3(-48f, 0.1f, 120f),
-            new Vector3(0f, 0.1f, 120f), new Vector3(0f, 0.1f, -120f)
+            new Vector3(-49.8f, 0.1f, -120f), new Vector3(-49.8f, 0.1f, 120f),
+            new Vector3(1.8f, 0.1f, 120f), new Vector3(1.8f, 0.1f, -120f)
         }));
 
         // Distinct Kerala-inspired traffic silhouettes: auto-rickshaw, city bus and motorcycle.
         GameObject autoRickshaw = CreateAutoRickshaw(new Vector3(0f, 0.05f, 105f));
         GtaKeralaTrafficAgent rickshawTraffic = autoRickshaw.AddComponent<GtaKeralaTrafficAgent>();
+        rickshawTraffic.ConfigureDrivingProfile(6.5f, 4f, 11f);
         rickshawTraffic.SetRoute(CreateRoute("Traffic Route - Coastal Auto", new Vector3[]
         {
-            new Vector3(-120f, 0.1f, 96f), new Vector3(120f, 0.1f, 96f),
-            new Vector3(120f, 0.1f, 48f), new Vector3(-120f, 0.1f, 48f)
+            new Vector3(-120f, 0.1f, 94.2f), new Vector3(120f, 0.1f, 94.2f),
+            new Vector3(120f, 0.1f, 49.8f), new Vector3(-120f, 0.1f, 49.8f)
         }));
 
         GameObject cityBus = CreateCityBus(new Vector3(48f, 0.05f, -105f));
         GtaKeralaTrafficAgent busTraffic = cityBus.AddComponent<GtaKeralaTrafficAgent>();
+        busTraffic.ConfigureDrivingProfile(5f, 2.5f, 13f);
         busTraffic.SetRoute(CreateRoute("Traffic Route - Veyra Transit", new Vector3[]
         {
-            new Vector3(48f, 0.1f, -120f), new Vector3(48f, 0.1f, 120f),
-            new Vector3(0f, 0.1f, 120f), new Vector3(0f, 0.1f, -120f)
+            new Vector3(46.2f, 0.1f, -120f), new Vector3(46.2f, 0.1f, 120f),
+            new Vector3(1.8f, 0.1f, 120f), new Vector3(1.8f, 0.1f, -120f)
         }));
 
         GameObject motorcycle = CreateMotorcycle(new Vector3(-96f, 0.05f, 0f));
         GtaKeralaTrafficAgent motorcycleTraffic = motorcycle.AddComponent<GtaKeralaTrafficAgent>();
+        motorcycleTraffic.ConfigureDrivingProfile(9f, 6f, 10f);
         motorcycleTraffic.SetRoute(CreateRoute("Traffic Route - Market Motorcycle", new Vector3[]
         {
-            new Vector3(-96f, 0.1f, -120f), new Vector3(-96f, 0.1f, 120f),
-            new Vector3(-48f, 0.1f, 120f), new Vector3(-48f, 0.1f, -120f)
+            new Vector3(-97.8f, 0.1f, -120f), new Vector3(-97.8f, 0.1f, 120f),
+            new Vector3(-46.2f, 0.1f, 120f), new Vector3(-46.2f, 0.1f, -120f)
         }));
 
         GameObject checkpoint = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
