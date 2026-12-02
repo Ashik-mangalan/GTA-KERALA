@@ -10,6 +10,6 @@ A fictional Kerala-inspired state, set in 2026. All city names, roads, landmarks
 - Aranyam — forests, rivers and remote settlements
 
 ## Veyrapuram districts
-Downtown, Old Town, Harbour, Residential, Industrial Suburb. The current greybox uses district-specific building-height and facade palettes, Old Town shop awnings, Harbour warehouse forms, Downtown office roof features and tropical street trees in residential/market blocks.
+Downtown, Old Town, Harbour, Residential, Industrial Suburb. The current greybox uses district-specific building-height and facade palettes, Old Town shop awnings, Harbour warehouse forms, Downtown office roof features and tropical street trees in residential/market blocks. Its first-pass street network includes raised kerbs, continuous sidewalks, road-edge lines, zebra crossings at grid junctions and two named bus shelters (Veyra Central and Old Town Link).
 
 Cultural direction: Malayalam ambience, tea shops, bakeries, auto-rickshaws, fictional bus operators, monsoon weather, football grounds, festivals, fishing harbours and agricultural markets.
