@@ -357,8 +357,8 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
 
             for (int side = -1; side <= 1; side += 2)
             {
-                Vector3 horizontalPole = new Vector3(side * (roadWidth * 0.5f + 0.65f), 0f,
-                    -roadWidth * 0.5f - 0.65f);
+                Vector3 horizontalPole = new Vector3(0f, 0f,
+                    side * (roadWidth * 0.5f + 0.65f));
                 CreatePart("Traffic Signal Pole", PrimitiveType.Cylinder,
                     new Vector3(roadX, 2.25f, roadZ) + horizontalPole,
                     new Vector3(0.12f, 2.25f, 0.12f), pole, false);
@@ -370,8 +370,8 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
                 hAmber[index] = CreateSignalLamp("Horizontal Amber", new Vector3(roadX, 4.55f, roadZ) + horizontalPole + new Vector3(0f, 0f, -0.19f), amber);
                 hGreen[index] = CreateSignalLamp("Horizontal Green", new Vector3(roadX, 4.05f, roadZ) + horizontalPole + new Vector3(0f, 0f, -0.19f), green);
 
-                Vector3 verticalPole = new Vector3(-roadWidth * 0.5f - 0.65f, 0f,
-                    side * (roadWidth * 0.5f + 0.65f));
+                Vector3 verticalPole = new Vector3(side * (roadWidth * 0.5f + 0.65f), 0f,
+                    0f);
                 CreatePart("Traffic Signal Pole", PrimitiveType.Cylinder,
                     new Vector3(roadX, 2.25f, roadZ) + verticalPole,
                     new Vector3(0.12f, 2.25f, 0.12f), pole, false);
