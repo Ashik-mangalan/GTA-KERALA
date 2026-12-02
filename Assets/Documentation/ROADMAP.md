@@ -10,7 +10,7 @@
 - [x] Waypoint pedestrian and traffic prototypes.
 - [x] Unity Editor scene generator.
 - [x] Three-stage Veyrapuram mission sequence with active objective markers and save/load progress.
-- [x] One resident NPC with proximity interaction and dialogue UI.
+- [x] One resident NPC with proximity interaction and dialogue UI.\n- [x] Four additional ambient pedestrian walkers with district-specific waypoint loops (basic waypoint motion; no crowd avoidance yet).
 - [x] Objective direction and distance HUD with throttled target scanning.
 - [x] Old Town automatic checkpoint save trigger.
 - [x] Cash pickup and JSON save/load.
