@@ -23,11 +23,20 @@ public class GtaKeralaWorldStreamer : MonoBehaviour
 
     public void TravelTo(string sceneName, Vector3 destination)
     {
-        if (!isLoading && !string.IsNullOrEmpty(sceneName))
-            StartCoroutine(LoadRegion(sceneName, destination));
+        Quaternion rotation = player ? player.rotation : Quaternion.identity;
+        GtaKeralaPlayerController controller = player ? player.GetComponent<GtaKeralaPlayerController>() : null;
+        if (controller && controller.CurrentVehicle)
+            rotation = controller.CurrentVehicle.transform.rotation;
+        TravelTo(sceneName, destination, rotation);
     }
 
-    private IEnumerator LoadRegion(string sceneName, Vector3 destination)
+    public void TravelTo(string sceneName, Vector3 destination, Quaternion rotation)
+    {
+        if (!isLoading && !string.IsNullOrEmpty(sceneName))
+            StartCoroutine(LoadRegion(sceneName, destination, rotation));
+    }
+
+    private IEnumerator LoadRegion(string sceneName, Vector3 destination, Quaternion rotation)
     {
         isLoading = true;
         if (!player)
@@ -64,12 +73,12 @@ public class GtaKeralaWorldStreamer : MonoBehaviour
         GtaKeralaVehicle drivenVehicle = playerController ? playerController.CurrentVehicle : null;
         if (drivenVehicle)
         {
-            drivenVehicle.transform.SetPositionAndRotation(destination, drivenVehicle.transform.rotation);
+            drivenVehicle.transform.SetPositionAndRotation(destination, rotation);
             SceneManager.MoveGameObjectToScene(drivenVehicle.gameObject, target);
         }
         else if (playerController)
         {
-            playerController.TeleportTo(destination, player.rotation);
+            playerController.TeleportTo(destination, rotation);
         }
         else
         {
