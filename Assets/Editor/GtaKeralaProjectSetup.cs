@@ -425,6 +425,10 @@ public static class GtaKeralaProjectSetup
         if (!Object.FindObjectOfType<GtaKeralaMissionManager>()) { Debug.LogError("GTA KERALA: Mission manager is missing."); errors++; }
         if (!Object.FindObjectOfType<GtaKeralaEnvironmentController>()) { Debug.LogError("GTA KERALA: Environment controller is missing."); errors++; }
         if (Object.FindObjectsOfType<GtaKeralaVehicle>().Length == 0) { Debug.LogError("GTA KERALA: No drivable vehicle found."); errors++; }
+        if (Object.FindObjectsOfType<GtaKeralaTrafficAgent>().Length < 6) { Debug.LogError("GTA KERALA: Expected six ambient traffic agents."); errors++; }
+        if (Object.FindObjectsOfType<GtaKeralaTrafficSignal>().Length < 9) { Debug.LogError("GTA KERALA: Expected nine timed junction signal controllers."); errors++; }
+        if (Object.FindObjectsOfType<GtaKeralaServiceLocation>().Length < 4) { Debug.LogError("GTA KERALA: Expected four interactive service locations."); errors++; }
+        if (Object.FindObjectsOfType<GtaKeralaPedestrianWalker>().Length < 5) { Debug.LogError("GTA KERALA: Expected five ambient pedestrian walkers."); errors++; }
 
         if (errors == 0)
         {
