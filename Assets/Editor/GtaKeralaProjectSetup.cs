@@ -215,6 +215,21 @@ public static class GtaKeralaProjectSetup
         EditorUtility.DisplayDialog("GTA KERALA", "Prototype scene created. Press Play to test movement, vehicles, timed traffic signals, pedestrian avoidance, NPCs, market purchases, fuel, repairs, missions, save/load, day/night and weather. Check the Console for setup issues.", "OK");
     }
 
+    static void CreateMissionMarker(string markerName, string missionId, Vector3 position, GtaKeralaMissionManager manager)
+    {
+        GameObject marker = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        marker.name = markerName;
+        marker.transform.position = position;
+        marker.transform.localScale = new Vector3(2.2f, 0.12f, 2.2f);
+        Collider markerCollider = marker.GetComponent<Collider>();
+        markerCollider.isTrigger = true;
+        Rigidbody body = marker.AddComponent<Rigidbody>();
+        body.isKinematic = true;
+        body.useGravity = false;
+        GtaKeralaMissionTrigger trigger = marker.AddComponent<GtaKeralaMissionTrigger>();
+        trigger.Configure(missionId, manager);
+    }
+
     static void CreateServiceLocation(string serviceName, string message, GtaKeralaServiceType serviceType)
     {
         Vector3 position;
