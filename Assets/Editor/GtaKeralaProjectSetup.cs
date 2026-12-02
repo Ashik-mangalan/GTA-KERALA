@@ -70,8 +70,10 @@ public static class GtaKeralaProjectSetup
                 "Visit the Malavara Market and meet the local traders.", "Stop at Veyra Fuels and check the city route.",
                 "Visit Veyra Auto Works to complete the city introduction.",
                 "Reach the Thirumala Coast highway gate.", "Meet the harbour elder at the lighthouse.",
-                "Meet the Nalloor cooperative manager.", "Check in with the Karthan freight supervisor.",
-                "Meet the Meghavan plantation guide.", "Visit the Aranyam ranger station." });
+                "Follow the northern highway to Nalloor.", "Meet the Nalloor cooperative manager.",
+                "Follow the northern highway to Karthan.", "Check in with the Karthan freight supervisor.",
+                "Take the mountain road toward Meghavan.", "Meet the Meghavan plantation guide.",
+                "Follow the forest road toward Aranyam.", "Visit the Aranyam ranger station." });
         GtaKeralaEnvironmentController environment = systems.AddComponent<GtaKeralaEnvironmentController>();
         systems.AddComponent<GtaKeralaGameManager>();
         systems.AddComponent<GtaKeralaWantedSystem>();
