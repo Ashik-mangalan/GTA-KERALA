@@ -69,7 +69,7 @@ public class GtaKeralaMissionManager : MonoBehaviour
 
     void RefreshTriggers()
     {
-        GtaKeralaMissionTrigger[] triggers = FindObjectsOfType<GtaKeralaMissionTrigger>();
+        GtaKeralaMissionTrigger[] triggers = FindObjectsOfType<GtaKeralaMissionTrigger>(true);
         foreach (GtaKeralaMissionTrigger trigger in triggers)
             if (trigger) trigger.RefreshState();
     }
