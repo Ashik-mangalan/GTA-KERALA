@@ -17,7 +17,7 @@ public class GtaKeralaPlayerController : MonoBehaviour
     GtaKeralaVehicle currentVehicle;
     GtaKeralaFollowCamera followCamera;\n    GtaKeralaNpcInteraction nearbyNpc;
 
-    public bool IsInVehicle => currentVehicle != null;
+    public bool IsInVehicle => currentVehicle != null;\n    public bool HasNearbyNpc => nearbyNpc != null;
     public Vector3 SavePosition => currentVehicle ? currentVehicle.transform.position : transform.position;
     public Quaternion SaveRotation => currentVehicle ? currentVehicle.transform.rotation : transform.rotation;
 
