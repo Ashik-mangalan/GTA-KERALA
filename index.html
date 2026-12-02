@@ -15,7 +15,7 @@
 <body>
 <canvas id="game"></canvas>
 
-<!-- ============ Install gate (shown only in a normal browser tab) ============ -->
+<!-- ============ Optional PWA install support (the browser game remains playable) ============ -->
 <div id="installGate" style="display:none;position:fixed;inset:0;z-index:99999;background:#0b1020;color:#fff;font-family:system-ui,Roboto,Arial,sans-serif;align-items:center;justify-content:center;padding:20px;text-align:center">
   <div style="max-width:420px">
     <div style="font-size:44px;font-weight:800;letter-spacing:2px">GTA <span style="color:#ffd24a">KERALA</span></div>
@@ -90,24 +90,10 @@
 <script>
 // Pick a working source for three.js (local vendor copy first, then CDNs), register the import map, then start the game.
 (async function () {
-  // ---- Install gate: the game runs only when launched as an installed app ----
-  const installed = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches ||
-    matchMedia('(display-mode: minimal-ui)').matches || window.navigator.standalone === true ||
-    (document.referrer || '').startsWith('android-app://') || !!window.Capacitor || location.hostname === 'localhost';
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
-  if (!installed) {
-    const gate = document.getElementById('installGate'); gate.style.display = 'flex';
-    document.getElementById('title').style.display = 'none';
-    const btn = document.getElementById('gateInstall'), help = document.getElementById('gateHelp');
-    let deferred = null;
-    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; });
-    window.addEventListener('appinstalled', () => { btn.style.display = 'none'; help.textContent = 'Installed! Now open GTA Kerala from your home screen or app drawer.'; });
-    btn.addEventListener('click', async () => {
-      if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; }
-      else help.textContent = 'Tap the browser menu (\u22EE) and choose "Install app" or "Add to Home screen". Then open the installed app.';
-    });
-    fetch('./GTA-Kerala.apk', { method: 'HEAD' }).then((r) => { if (r.ok) document.getElementById('gateApk').style.display = 'block'; }).catch(() => {});
-    return;
+  // Browser play is supported; installation is optional, not a requirement.
+  // Register the PWA service worker when hosted over HTTPS or on localhost.
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch((error) => console.warn('Service worker registration failed:', error));
   }
   const V = '0.160.0';
   const cands = [
