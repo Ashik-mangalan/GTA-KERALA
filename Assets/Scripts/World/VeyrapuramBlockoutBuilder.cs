@@ -591,6 +591,7 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
         item.transform.SetParent(transform, false);
         item.transform.localPosition = localPosition;
         item.transform.localScale = scale;
+        item.isStatic = true;
         if (!keepCollider)
         {
             Collider generatedCollider = item.GetComponent<Collider>();
