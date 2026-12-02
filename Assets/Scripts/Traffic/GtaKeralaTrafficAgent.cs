@@ -11,15 +11,20 @@ public class GtaKeralaTrafficAgent : MonoBehaviour
     [SerializeField, Min(0.1f)] float turnSpeed = 3f;
     [SerializeField, Min(0.5f)] float waypointRadius = 3f;
 
-    [Header("Basic obstacle awareness")]
-    [SerializeField, Min(0.1f)] float detectionDistance = 8f;
+    [Header("Obstacle awareness")]
+    [SerializeField, Min(0.1f)] float detectionDistance = 10f;
     [SerializeField, Min(0.1f)] float detectionRadius = 0.7f;
+    [SerializeField, Min(0.5f)] float safeStopDistance = 2.4f;
     [SerializeField] LayerMask obstacleMask = ~0;
     [SerializeField, Min(2f)] float signalLookAhead = 13f;
 
+    [Header("Cornering")]
+    [SerializeField, Min(1f)] float cornerLookAhead = 16f;
+    [SerializeField, Range(0.2f, 1f)] float minimumCornerSpeed = 0.48f;
+
     Rigidbody body;
     int waypointIndex;
-    readonly RaycastHit[] obstacleHits = new RaycastHit[8];
+    readonly RaycastHit[] obstacleHits = new RaycastHit[12];
 
     public void SetRoute(Transform[] points)
     {
@@ -44,7 +49,7 @@ public class GtaKeralaTrafficAgent : MonoBehaviour
     void FixedUpdate()
     {
         if (route == null || route.Length == 0) return;
-        if (waypointIndex >= route.Length) waypointIndex = 0;
+        waypointIndex %= route.Length;
         Transform target = route[waypointIndex];
         if (!target)
         {
@@ -65,14 +70,44 @@ public class GtaKeralaTrafficAgent : MonoBehaviour
         body.MoveRotation(Quaternion.Slerp(body.rotation, desiredRotation, turnSpeed * Time.fixedDeltaTime));
 
         bool signalStop = IsStoppedBySignal(desiredDirection);
-        bool blocked = IsPathBlocked();
-        float targetSpeed = blocked || signalStop ? 0f : cruiseSpeed;
+        float obstacleDistance = GetObstacleDistance(desiredDirection);
+        float obstacleSpeed = float.IsPositiveInfinity(obstacleDistance)
+            ? cruiseSpeed
+            : cruiseSpeed * Mathf.Clamp01((obstacleDistance - safeStopDistance) /
+                Mathf.Max(0.1f, detectionDistance - safeStopDistance));
+        float cornerSpeed = cruiseSpeed * GetCornerSpeedScale(toTarget.magnitude);
+        float targetSpeed = Mathf.Min(cruiseSpeed, Mathf.Min(obstacleSpeed, cornerSpeed));
+        if (signalStop) targetSpeed = 0f;
+
         Vector3 desiredVelocity = desiredDirection * targetSpeed;
         Vector3 currentVelocity = Vector3.ProjectOnPlane(body.velocity, Vector3.up);
         Vector3 velocityChange = desiredVelocity - currentVelocity;
-        float response = blocked || signalStop ? braking : acceleration;
+        float currentAlongRoute = Vector3.Dot(currentVelocity, desiredDirection);
+        float response = targetSpeed + 0.05f < currentAlongRoute ? braking : acceleration;
         body.AddForce(Vector3.ClampMagnitude(velocityChange, response * Time.fixedDeltaTime),
             ForceMode.VelocityChange);
+    }
+
+    float GetCornerSpeedScale(float distanceToWaypoint)
+    {
+        if (route == null || route.Length < 3 || distanceToWaypoint > cornerLookAhead)
+            return 1f;
+
+        int previousIndex = (waypointIndex - 1 + route.Length) % route.Length;
+        int nextIndex = (waypointIndex + 1) % route.Length;
+        Transform previous = route[previousIndex];
+        Transform next = route[nextIndex];
+        Transform corner = route[waypointIndex];
+        if (!previous || !next || !corner) return 1f;
+
+        Vector3 incoming = Vector3.ProjectOnPlane(corner.position - previous.position, Vector3.up).normalized;
+        Vector3 outgoing = Vector3.ProjectOnPlane(next.position - corner.position, Vector3.up).normalized;
+        if (incoming.sqrMagnitude < 0.5f || outgoing.sqrMagnitude < 0.5f) return 1f;
+        float angle = Vector3.Angle(incoming, outgoing);
+        float turnSeverity = Mathf.InverseLerp(18f, 105f, angle);
+        float distanceFactor = 1f - Mathf.InverseLerp(waypointRadius, cornerLookAhead, distanceToWaypoint);
+        float influence = turnSeverity * distanceFactor;
+        return Mathf.Lerp(1f, minimumCornerSpeed, influence);
     }
 
     bool IsStoppedBySignal(Vector3 travelDirection)
@@ -91,20 +126,20 @@ public class GtaKeralaTrafficAgent : MonoBehaviour
         return false;
     }
 
-    bool IsPathBlocked()
+    float GetObstacleDistance(Vector3 travelDirection)
     {
-        Vector3 origin = transform.position + transform.forward * 2.1f + Vector3.up * 0.65f;
-        int hitCount = Physics.SphereCastNonAlloc(origin, detectionRadius, transform.forward,
+        Vector3 origin = transform.position + Vector3.up * 0.65f + travelDirection * 1.4f;
+        int hitCount = Physics.SphereCastNonAlloc(origin, detectionRadius, travelDirection,
             obstacleHits, detectionDistance, obstacleMask, QueryTriggerInteraction.Ignore);
+        float nearestDistance = float.PositiveInfinity;
 
         for (int i = 0; i < hitCount; i++)
         {
             Collider hitCollider = obstacleHits[i].collider;
             if (!hitCollider || hitCollider.transform.root == transform.root) continue;
-            // Ignore decorative waypoint objects and non-solid triggers.
             if (hitCollider.GetComponentInParent<GtaKeralaTrafficAgent>() == this) continue;
-            return true;
+            nearestDistance = Mathf.Min(nearestDistance, obstacleHits[i].distance);
         }
-        return false;
+        return nearestDistance;
     }
 }
