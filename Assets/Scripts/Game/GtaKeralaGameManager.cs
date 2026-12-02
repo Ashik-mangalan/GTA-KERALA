@@ -125,15 +125,22 @@ public class GtaKeralaGameManager : MonoBehaviour
         ShowFeedback(amount >= 0 ? "₹" + amount + " COLLECTED" : "CASH UPDATED");
     }
 
-    public bool TryBuySnack(int price)
+    public bool TrySpendCash(int amount, string purpose)
     {
-        price = Mathf.Max(0, price);
-        if (cash < price)
+        amount = Mathf.Max(0, amount);
+        if (cash < amount)
         {
             ShowFeedback("NOT ENOUGH CASH");
             return false;
         }
-        cash -= price;
+        cash -= amount;
+        ShowFeedback(purpose + "  •  ₹" + amount);
+        return true;
+    }
+
+    public bool TryBuySnack(int price)
+    {
+        if (!TrySpendCash(price, "SNACK PURCHASED")) return false;
         snacks = Mathf.Min(snacks + 1, 999);
         ShowFeedback("SNACK PURCHASED  •  SNACKS " + snacks);
         return true;
