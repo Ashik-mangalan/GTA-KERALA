@@ -74,7 +74,12 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
 
         bool landmarkBlock = (x == 0 && z == 0) || (x == 2 && z == 0) ||
             (x == 0 && z == 2) || (x == 2 && z == 2);
-        int buildingCount = landmarkBlock ? 1 : Random.Range(2, 5);
+        bool serviceBlock = IsServiceBlock(x, z);
+        if (serviceBlock)
+        {
+            CreateDistrictService(x, z, centerX, centerZ);
+        }
+        int buildingCount = landmarkBlock || serviceBlock ? (landmarkBlock ? 1 : 0) : Random.Range(2, 5);
         for (int i = 0; i < buildingCount; i++)
         {
             float sx = Random.Range(7f, 13f);
@@ -106,6 +111,115 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
             CreatePart("Harbour Warehouse", PrimitiveType.Cube,
                 new Vector3(centerX, 3.8f, centerZ), new Vector3(13f, 7.5f, 12f),
                 new Color(0.42f, 0.48f, 0.48f));
+    }
+
+    bool IsServiceBlock(int x, int z)
+    {
+        return (x == 1 && z == 0) || // civic clinic
+            (x == 3 && z == 1) ||    // Old Town market shops
+            (x == 1 && z == 2) ||    // fuel station
+            (x == 3 && z == 2);      // vehicle workshop
+    }
+
+    void CreateDistrictService(int x, int z, float cx, float cz)
+    {
+        if (x == 1 && z == 0) CreateClinic(cx, cz);
+        else if (x == 3 && z == 1) CreateMarketShops(cx, cz);
+        else if (x == 1 && z == 2) CreateFuelStation(cx, cz);
+        else if (x == 3 && z == 2) CreateVehicleWorkshop(cx, cz);
+    }
+
+    void CreateClinic(float x, float z)
+    {
+        Color cream = new Color(0.82f, 0.82f, 0.72f);
+        CreatePart("Veyrapuram Community Clinic", PrimitiveType.Cube,
+            new Vector3(x, 4.2f, z), new Vector3(15f, 8f, 13f), cream);
+        CreatePart("Clinic Entrance Canopy", PrimitiveType.Cube,
+            new Vector3(x, 2.9f, z - 6.8f), new Vector3(6f, 0.35f, 2f),
+            new Color(0.16f, 0.42f, 0.58f), false);
+        CreatePart("Clinic Medical Cross Vertical", PrimitiveType.Cube,
+            new Vector3(x, 7.2f, z - 6.62f), new Vector3(0.55f, 2f, 0.18f),
+            new Color(0.78f, 0.12f, 0.12f), false);
+        CreatePart("Clinic Medical Cross Horizontal", PrimitiveType.Cube,
+            new Vector3(x, 7.2f, z - 6.64f), new Vector3(2f, 0.55f, 0.18f),
+            new Color(0.78f, 0.12f, 0.12f), false);
+        CreateServiceLabel(new Vector3(x, 5.8f, z - 6.72f), "COMMUNITY CLINIC");
+    }
+
+    void CreateMarketShops(float x, float z)
+    {
+        Color wall = new Color(0.72f, 0.57f, 0.38f);
+        Color awning = new Color(0.62f, 0.19f, 0.13f);
+        for (int i = 0; i < 3; i++)
+        {
+            float shopX = x + (i - 1) * 7f;
+            CreatePart("Old Town Shop Unit", PrimitiveType.Cube,
+                new Vector3(shopX, 3.2f, z), new Vector3(6.4f, 6.2f, 9f), wall);
+            CreatePart("Old Town Shop Awning Detail", PrimitiveType.Cube,
+                new Vector3(shopX, 2.2f, z - 4.8f), new Vector3(5.8f, 0.45f, 1.1f), awning, false);
+            CreatePart("Old Town Shopfront Window", PrimitiveType.Cube,
+                new Vector3(shopX, 1.55f, z - 4.58f), new Vector3(3.7f, 1.6f, 0.12f),
+                new Color(0.25f, 0.48f, 0.52f), false);
+        }
+        CreateServiceLabel(new Vector3(x, 5.6f, z - 4.65f), "MALAVARA MARKET");
+    }
+
+    void CreateFuelStation(float x, float z)
+    {
+        Color canopy = new Color(0.08f, 0.32f, 0.29f);
+        CreatePart("Veyra Fuels Forecourt", PrimitiveType.Cube,
+            new Vector3(x, 0.18f, z), new Vector3(25f, 0.22f, 20f),
+            new Color(0.43f, 0.45f, 0.42f), false);
+        CreatePart("Veyra Fuels Canopy", PrimitiveType.Cube,
+            new Vector3(x, 5.4f, z), new Vector3(21f, 0.65f, 13f), canopy);
+        for (int side = -1; side <= 1; side += 2)
+        for (int row = -1; row <= 1; row += 2)
+            CreatePart("Fuel Canopy Support", PrimitiveType.Cylinder,
+                new Vector3(x + side * 9f, 2.7f, z + row * 5f),
+                new Vector3(0.28f, 2.7f, 0.28f), new Color(0.72f, 0.73f, 0.68f), false);
+        for (int i = -1; i <= 1; i++)
+        {
+            float pumpX = x + i * 6f;
+            CreatePart("Fuel Pump Base", PrimitiveType.Cube,
+                new Vector3(pumpX, 0.85f, z), new Vector3(1.25f, 1.7f, 1.15f),
+                new Color(0.82f, 0.83f, 0.78f), false);
+            CreatePart("Fuel Pump Display", PrimitiveType.Cube,
+                new Vector3(pumpX, 1.35f, z - 0.61f), new Vector3(0.72f, 0.42f, 0.06f),
+                new Color(0.08f, 0.13f, 0.15f), false);
+        }
+        CreateServiceLabel(new Vector3(x, 6.15f, z - 6.65f), "VEYRA FUELS");
+    }
+
+    void CreateVehicleWorkshop(float x, float z)
+    {
+        Color wall = new Color(0.48f, 0.53f, 0.55f);
+        CreatePart("Veyrapuram Auto Workshop", PrimitiveType.Cube,
+            new Vector3(x, 3.8f, z), new Vector3(17f, 7.5f, 14f), wall);
+        for (int i = -1; i <= 1; i++)
+        {
+            CreatePart("Workshop Roller Door", PrimitiveType.Cube,
+                new Vector3(x + i * 5f, 2.1f, z - 7.08f), new Vector3(4.2f, 4.1f, 0.16f),
+                new Color(0.19f, 0.24f, 0.27f), false);
+            CreatePart("Workshop Door Highlight", PrimitiveType.Cube,
+                new Vector3(x + i * 5f, 4.15f, z - 7.18f), new Vector3(4.2f, 0.12f, 0.08f),
+                new Color(0.82f, 0.62f, 0.2f), false);
+        }
+        CreateServiceLabel(new Vector3(x, 6.4f, z - 7.25f), "VEYRA AUTO WORKS");
+    }
+
+    void CreateServiceLabel(Vector3 position, string value)
+    {
+        GameObject labelObject = new GameObject("District Service Sign - " + value);
+        labelObject.transform.SetParent(transform, false);
+        labelObject.transform.localPosition = position;
+        labelObject.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+        TextMesh label = labelObject.AddComponent<TextMesh>();
+        label.text = value;
+        label.fontSize = 36;
+        label.characterSize = 0.065f;
+        label.anchor = TextAnchor.MiddleCenter;
+        label.alignment = TextAlignment.Center;
+        label.color = Color.white;
     }
 
     string GetDistrictName(int x, int z)
