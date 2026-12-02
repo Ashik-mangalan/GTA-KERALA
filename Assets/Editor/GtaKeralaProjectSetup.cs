@@ -55,9 +55,13 @@ public static class GtaKeralaProjectSetup
         systems.AddComponent<GtaKeralaSettingsMenu>();
         GtaKeralaMissionManager missions = systems.AddComponent<GtaKeralaMissionManager>();
         missions.ConfigureMissionSequence(
-            new[] { "veyrapuram_first_visit", "veyrapuram_harbour_visit", "veyrapuram_downtown_visit" },
-            new[] { "A NEW START", "THE HARBOUR CALL", "CITY CONNECTIONS" },
-            new[] { "Reach the Old Town meeting point.", "Visit the Harbour entrance.", "Check in at Downtown square." });
+            new[] { "veyrapuram_first_visit", "veyrapuram_harbour_visit", "veyrapuram_downtown_visit",
+                "malavara_market_visit", "veyra_fuel_stop", "veyra_workshop_check" },
+            new[] { "A NEW START", "THE HARBOUR CALL", "CITY CONNECTIONS",
+                "MARKET CONNECTION", "KEEP MOVING", "THE CITY GARAGE" },
+            new[] { "Reach the Old Town meeting point.", "Visit the Harbour entrance.", "Check in at Downtown square.",
+                "Visit the Malavara Market and meet the local traders.", "Stop at Veyra Fuels and check the city route.",
+                "Visit Veyra Auto Works to complete the city introduction." });
         GtaKeralaEnvironmentController environment = systems.AddComponent<GtaKeralaEnvironmentController>();
         systems.AddComponent<GtaKeralaGameManager>();
         systems.AddComponent<GtaKeralaWantedSystem>();
@@ -199,6 +203,12 @@ public static class GtaKeralaProjectSetup
             new Vector3(0f, 0.12f, 48f), missions);
         CreateMissionMarker("Downtown Mission Marker", "veyrapuram_downtown_visit",
             new Vector3(-48f, 0.12f, 0f), missions);
+        CreateMissionMarker("Malavara Market Mission Marker", "malavara_market_visit",
+            new Vector3(72f, 0.12f, -30f), missions);
+        CreateMissionMarker("Veyra Fuels Mission Marker", "veyra_fuel_stop",
+            new Vector3(-24f, 0.12f, 17f), missions);
+        CreateMissionMarker("Veyra Auto Works Mission Marker", "veyra_workshop_check",
+            new Vector3(72f, 0.12f, 16f), missions);
 
         GameObject cashPickup = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         cashPickup.name = "Cash Pickup";
@@ -445,6 +455,7 @@ public static class GtaKeralaProjectSetup
         if (!Object.FindObjectOfType<GtaKeralaGameManager>()) { Debug.LogError("GTA KERALA: Game manager is missing."); errors++; }
         if (!Object.FindObjectOfType<GtaKeralaMissionManager>()) { Debug.LogError("GTA KERALA: Mission manager is missing."); errors++; }
         if (!Object.FindObjectOfType<GtaKeralaEnvironmentController>()) { Debug.LogError("GTA KERALA: Environment controller is missing."); errors++; }
+        if (!Object.FindObjectOfType<GtaKeralaWantedSystem>()) { Debug.LogError("GTA KERALA: Wanted system is missing."); errors++; }
         if (Object.FindObjectsOfType<GtaKeralaVehicle>().Length < 6) { Debug.LogError("GTA KERALA: Expected six player-drivable vehicle types."); errors++; }
         if (Object.FindObjectsOfType<GtaKeralaTrafficAgent>().Length < 6) { Debug.LogError("GTA KERALA: Expected six ambient traffic agents."); errors++; }
         if (Object.FindObjectsOfType<GtaKeralaTrafficSignal>().Length < 9) { Debug.LogError("GTA KERALA: Expected nine timed junction signal controllers."); errors++; }
