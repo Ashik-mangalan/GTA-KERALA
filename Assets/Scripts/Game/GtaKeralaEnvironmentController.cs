@@ -46,11 +46,11 @@ public class GtaKeralaEnvironmentController : MonoBehaviour
 
     void Update()
     {
+        if (rainParticles && rainParticles.gameObject.activeSelf && rainFollowTarget)
+            rainParticles.transform.position = rainFollowTarget.position + Vector3.up * 18f;
         if (!runDayNightCycle || !Application.isPlaying) return;
         timeOfDay = Mathf.Repeat(timeOfDay + Time.deltaTime / fullDayLengthSeconds, 1f);
         ApplyEnvironment();
-        if (rainParticles && rainParticles.gameObject.activeSelf && rainFollowTarget)
-            rainParticles.transform.position = rainFollowTarget.position + Vector3.up * 18f;
     }
 
     public void SetTimeOfDay(float value)
