@@ -429,7 +429,7 @@ public static class GtaKeralaProjectSetup
         if (!Object.FindObjectOfType<GtaKeralaGameManager>()) { Debug.LogError("GTA KERALA: Game manager is missing."); errors++; }
         if (!Object.FindObjectOfType<GtaKeralaMissionManager>()) { Debug.LogError("GTA KERALA: Mission manager is missing."); errors++; }
         if (!Object.FindObjectOfType<GtaKeralaEnvironmentController>()) { Debug.LogError("GTA KERALA: Environment controller is missing."); errors++; }
-        if (Object.FindObjectsOfType<GtaKeralaVehicle>().Length == 0) { Debug.LogError("GTA KERALA: No drivable vehicle found."); errors++; }
+        if (Object.FindObjectsOfType<GtaKeralaVehicle>().Length < 6) { Debug.LogError("GTA KERALA: Expected six player-drivable vehicle types."); errors++; }
         if (Object.FindObjectsOfType<GtaKeralaTrafficAgent>().Length < 6) { Debug.LogError("GTA KERALA: Expected six ambient traffic agents."); errors++; }
         if (Object.FindObjectsOfType<GtaKeralaTrafficSignal>().Length < 9) { Debug.LogError("GTA KERALA: Expected nine timed junction signal controllers."); errors++; }
         if (Object.FindObjectsOfType<GtaKeralaServiceLocation>().Length < 4) { Debug.LogError("GTA KERALA: Expected four interactive service locations."); errors++; }
