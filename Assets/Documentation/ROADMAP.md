@@ -19,7 +19,7 @@
 - [x] Six-stage Veyrapuram introductory mission sequence with active objective markers and save/load progress.
 - [x] Police wanted-level HUD, traffic-collision incident reporting, one/two patrol dispatch, flashing emergency lights, spatial siren audio and timed wanted-level decay.
 - [x] Procedural spatial engine loop for player-driven vehicles with speed-linked pitch.
-- [x] One resident NPC with proximity interaction and dialogue UI.
+- [x] Four resident NPCs with proximity interaction and district-specific dialogue UI.
 - [x] Four additional ambient pedestrian walkers with district-specific waypoint loops (basic waypoint motion; no crowd avoidance yet).
 - [x] Objective direction and distance HUD with throttled target scanning.
 - [x] Old Town automatic checkpoint save trigger.
