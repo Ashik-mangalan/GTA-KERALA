@@ -53,3 +53,6 @@ The Editor menu creates the sample scene locally; generated scene files are not 
 - Player health is affected by collisions with traffic vehicles. Snacks restore health, the Community Clinic restores health, and reaching zero health triggers recovery at the starting area.
 - Completing each story objective awards ₹150. Player health is stored in save version 5; older save versions remain supported.
 - Monsoon weather includes a lightweight rain-particle effect that follows the player; clear and mist presets remain available.
+
+- The introductory Veyrapuram campaign now has six sequential location objectives, including the market, fuel station and workshop.
+- A wanted-level system responds to traffic collisions, dispatches one or two pursuing police patrol cars, flashes emergency lights and gradually clears after the player avoids further incidents.
