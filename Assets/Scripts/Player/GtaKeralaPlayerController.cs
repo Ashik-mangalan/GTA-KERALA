@@ -134,6 +134,12 @@ public class GtaKeralaPlayerController : MonoBehaviour
         return nearest;
     }
 
+    public void RestoreNearbyVehicleState(float fuel, float condition)
+    {
+        GtaKeralaVehicle vehicle = FindNearbyServiceVehicle(10f);
+        if (vehicle) vehicle.RestoreSavedState(fuel, condition);
+    }
+
     public void InteractVehicle()
     {
         if (currentVehicle)
