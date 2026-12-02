@@ -41,7 +41,7 @@ A mobile-first 3D open-world game prototype set in Malavara, a fictional Kerala-
 - Use Development Build for initial device testing and inspect the Unity Console / Android log output.
 
 ## Controls
-- Editor: WASD / arrow keys, Left Shift to run, E near a car to enter or exit.
+- Editor: WASD / arrow keys, Left Shift to run, E near a car to enter or exit, F to interact with nearby NPCs and services.
 - Android: left joystick to move, right side drag to rotate camera, RUN / JUMP / ENTER (TALK / USE nearby) buttons, SAVE / LOAD.
 
 ## Important status
