@@ -7,7 +7,7 @@
 - [x] Procedural Veyrapuram greybox road/building layout.
 - [x] Waypoint pedestrian and traffic prototypes.
 - [x] Unity Editor scene generator.
-- [x] Three-stage Veyrapuram mission sequence with active objective markers and save/load progress.
+- [x] Three-stage Veyrapuram mission sequence with active objective markers and save/load progress.\n- [x] One resident NPC with proximity interaction and dialogue UI.\n- [x] Objective direction and distance HUD with throttled target scanning.
 - [x] Cash pickup and JSON save/load.
 - [x] Day/night cycle and clear/monsoon/mist atmosphere presets.
 - [x] Mobile save/load controls and Android input setup correction.
