@@ -61,6 +61,9 @@ public class GtaKeralaGameManager : MonoBehaviour
         {
             string status = "MALAVARA   ₹" + cash.ToString("N0") + "   SNACKS " + snacks +
                 "   " + (environment ? environment.WeatherName : "CLEAR");
+            if (player && player.CurrentVehicle)
+                status += "   FUEL " + Mathf.RoundToInt(player.CurrentVehicle.FuelPercent) + "%" +
+                    "   VEH " + Mathf.RoundToInt(player.CurrentVehicle.ConditionPercent) + "%";
             if (Time.unscaledTime < feedbackUntil && !string.IsNullOrEmpty(feedback))
                 status += "   •   " + feedback;
             statusText.text = status;
@@ -85,7 +88,7 @@ public class GtaKeralaGameManager : MonoBehaviour
         canvasObject.AddComponent<GraphicRaycaster>();
 
         statusText = CreateHudText(canvasObject.transform, "Status", new Vector2(26f, -24f),
-            new Vector2(760f, 48f), 25, TextAnchor.MiddleLeft);
+            new Vector2(1260f, 48f), 25, TextAnchor.MiddleLeft);
         missionText = CreateHudText(canvasObject.transform, "Mission", new Vector2(26f, -76f),
             new Vector2(1000f, 72f), 21, TextAnchor.UpperLeft);
     }
