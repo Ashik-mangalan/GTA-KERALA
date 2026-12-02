@@ -70,7 +70,7 @@ public class GtaKeralaSettingsMenu : MonoBehaviour
         sensitivityValue = MakeText(panel.transform, "", new Vector2(-120f, -220f), new Vector2(300f, 55f), 22);
         MakeButton(panel.transform, "LOOK  -", new Vector2(-210f, -285f), () => ChangeSensitivity(-0.02f));
         MakeButton(panel.transform, "LOOK  +", new Vector2(210f, -285f), () => ChangeSensitivity(0.02f));
-        MakeButton(panel.transform, "CLOSE", new Vector2(0f, -345f), ClosePanel);
+        MakeButton(panel.transform, "CLOSE", new Vector2(0f, -310f), ClosePanel);
     }
 
     void ChangeQuality(int delta)
