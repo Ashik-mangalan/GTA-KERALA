@@ -7,7 +7,7 @@
 - [x] Procedural Veyrapuram greybox road/building layout.
 - [x] Waypoint pedestrian and traffic prototypes.
 - [x] Unity Editor scene generator.
-- [x] Basic mission start/completion trigger and HUD.
+- [x] Three-stage Veyrapuram mission sequence with active objective markers and save/load progress.
 - [x] Cash pickup and JSON save/load.
 - [x] Day/night cycle and clear/monsoon/mist atmosphere presets.
 - [x] Mobile save/load controls and Android input setup correction.
@@ -19,7 +19,7 @@
 2. Test touch input, camera, vehicle entry/exit, save/load and mission trigger on Android.
 3. Replace primitive placeholder art with original optimized Malavara assets and animations.
 4. Add pedestrian avoidance, traffic lane following, traffic signals, vehicle variants and sound.
-5. Build a proper mission sequence, dialogue, map, settings menu and checkpoint system.
+5. Add NPC dialogue, map/waypoint navigation, settings menu and checkpoint system.
 6. Add weather visuals, monsoon rain, wet-road material response, audio ambience and more detailed lighting.
 7. Expand Veyrapuram into named sub-districts, then add the remaining five regions only after performance targets are met.
 
