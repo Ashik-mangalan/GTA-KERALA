@@ -44,8 +44,9 @@ public static class GtaKeralaRegionSceneGenerator
             EditorSceneManager.SaveScene(scene, SceneFolder + "/" + region.scene + ".unity");
         }
 
+        RegisterRegionScenesInBuildSettings(regions);
         AssetDatabase.SaveAssets();
-        EditorUtility.DisplayDialog("GTA KERALA", "Created five separate region blockout scenes in Assets/Scenes/Regions. These are content blockouts, not yet connected to runtime world streaming.", "OK");
+        EditorUtility.DisplayDialog("GTA KERALA", "Created five separate region blockout scenes, added them to Build Settings, and placed transition gates between the regions. Runtime travel still needs Play Mode validation.", "OK");
     }
 
     private static void EnsureFolders()
@@ -81,6 +82,13 @@ public static class GtaKeralaRegionSceneGenerator
             new Vector3(44f,.035f,0f), new Vector3(7f,.13f,region.roadLength*.55f), road, true);
         MakePart(root.transform, "Regional Side Road West", PrimitiveType.Cube,
             new Vector3(-48f,.035f,12f), new Vector3(7f,.13f,region.roadLength*.42f), road, true);
+
+        string northScene = GetNorthRegion(region.scene);
+        string southScene = GetSouthRegion(region.scene);
+        CreatePortal(root.transform, "Northbound Region Gate", new Vector3(0f,1f,-region.roadLength*.48f),
+            northScene, new Vector3(0f,1f,GetRegionLength(northScene)*.42f));
+        CreatePortal(root.transform, "Southbound Region Gate", new Vector3(0f,1f,region.roadLength*.48f),
+            southScene, new Vector3(0f,1f,-GetRegionLength(southScene)*.42f));
 
         for (int i = 0; i < 12; i++)
         {
@@ -155,6 +163,71 @@ public static class GtaKeralaRegionSceneGenerator
         camera.transform.rotation = Quaternion.Euler(62f,0f,0f);
         camera.fieldOfView = 58f;
         cameraObject.AddComponent<AudioListener>();
+    }
+
+
+    private static string GetNorthRegion(string scene)
+    {
+        switch (scene)
+        {
+            case "Region_ThirumalaCoast": return "Region_Nalloor";
+            case "Region_Nalloor": return "Region_KarthanIndustrial";
+            case "Region_KarthanIndustrial": return "Region_MeghavanHills";
+            case "Region_MeghavanHills": return "Region_Aranyam";
+            default: return "Region_ThirumalaCoast";
+        }
+    }
+
+    private static string GetSouthRegion(string scene)
+    {
+        switch (scene)
+        {
+            case "Region_ThirumalaCoast": return "Region_Aranyam";
+            case "Region_Nalloor": return "Region_ThirumalaCoast";
+            case "Region_KarthanIndustrial": return "Region_Nalloor";
+            case "Region_MeghavanHills": return "Region_KarthanIndustrial";
+            default: return "Region_MeghavanHills";
+        }
+    }
+
+    private static float GetRegionLength(string scene)
+    {
+        switch (scene)
+        {
+            case "Region_Nalloor":
+            case "Region_Aranyam": return 280f;
+            case "Region_KarthanIndustrial": return 300f;
+            default: return 260f;
+        }
+    }
+
+    private static void CreatePortal(Transform parent, string portalName, Vector3 position,
+        string targetScene, Vector3 targetSpawn)
+    {
+        GameObject gate = new GameObject(portalName + " -> " + targetScene);
+        gate.transform.SetParent(parent, false);
+        gate.transform.localPosition = position;
+        BoxCollider trigger = gate.AddComponent<BoxCollider>();
+        trigger.isTrigger = true;
+        trigger.size = new Vector3(12f, 4f, 5f);
+        Rigidbody body = gate.AddComponent<Rigidbody>();
+        body.isKinematic = true;
+        body.useGravity = false;
+        gate.AddComponent<GtaKeralaRegionPortal>().Configure(targetScene, targetSpawn);
+        MakePart(gate.transform, "Gate Sign", PrimitiveType.Cube, new Vector3(0f,2.5f,0f),
+            new Vector3(8f,.65f,.35f), MakeMaterial(new Color(.08f,.28f,.22f)), false);
+    }
+
+    private static void RegisterRegionScenesInBuildSettings(Region[] regions)
+    {
+        var scenes = new System.Collections.Generic.List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
+        foreach (Region region in regions)
+        {
+            string path = SceneFolder + "/" + region.scene + ".unity";
+            bool exists = scenes.Exists(item => item.path == path);
+            if (!exists) scenes.Add(new EditorBuildSettingsScene(path, true));
+        }
+        EditorBuildSettings.scenes = scenes.ToArray();
     }
 
     private static Material MakeMaterial(Color color)
