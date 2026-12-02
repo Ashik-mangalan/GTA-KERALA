@@ -45,6 +45,7 @@ public static class GtaKeralaProjectSetup
 
         GameObject systems = new GameObject("GTA KERALA Game Systems");
         systems.AddComponent<GtaKeralaNavigationHud>();
+        systems.AddComponent<GtaKeralaWorldMap>();
         GtaKeralaMissionManager missions = systems.AddComponent<GtaKeralaMissionManager>();
         missions.ConfigureMissionSequence(
             new[] { "veyrapuram_first_visit", "veyrapuram_harbour_visit", "veyrapuram_downtown_visit" },
