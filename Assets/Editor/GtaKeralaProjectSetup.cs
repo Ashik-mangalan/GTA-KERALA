@@ -48,6 +48,8 @@ public static class GtaKeralaProjectSetup
         missions.ConfigureMission("veyrapuram_first_visit", "A NEW START", "Reach the Old Town meeting point.");
         GtaKeralaEnvironmentController environment = systems.AddComponent<GtaKeralaEnvironmentController>();
         systems.AddComponent<GtaKeralaGameManager>();
+        systems.AddComponent<GtaKeralaPauseMenu>();
+        systems.AddComponent<GtaKeralaMobilePerformance>();
 
         Light sun = RenderSettings.sun;
         if (!sun)

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -61,8 +62,12 @@ public class GtaKeralaMobileHud : MonoBehaviour
         CreateActionButton(root, "RUN", new Vector2(1f, 0f), new Vector2(-245f, 175f), new Vector2(132f, 132f), false, false);
         CreateActionButton(root, "JUMP", new Vector2(1f, 0f), new Vector2(-105f, 95f), new Vector2(112f, 112f), true, false);
         CreateActionButton(root, "ENTER", new Vector2(1f, 0f), new Vector2(-105f, 245f), new Vector2(112f, 92f), false, true);
-        CreateUtilityButton(root, "SAVE", new Vector2(0f, 1f), new Vector2(170f, -185f), new Vector2(125f, 58f), true);
-        CreateUtilityButton(root, "LOAD", new Vector2(0f, 1f), new Vector2(310f, -185f), new Vector2(125f, 58f), false);
+        CreateUtilityButton(root, "SAVE", new Vector2(0f, 1f), new Vector2(170f, -185f), new Vector2(125f, 58f),
+            () => { GtaKeralaGameManager manager = FindObjectOfType<GtaKeralaGameManager>(); if (manager) manager.SaveGame(); });
+        CreateUtilityButton(root, "LOAD", new Vector2(0f, 1f), new Vector2(310f, -185f), new Vector2(125f, 58f),
+            () => { GtaKeralaGameManager manager = FindObjectOfType<GtaKeralaGameManager>(); if (manager) manager.LoadGame(); });
+        CreateUtilityButton(root, "PAUSE", new Vector2(0f, 1f), new Vector2(450f, -185f), new Vector2(125f, 58f),
+            () => { GtaKeralaPauseMenu menu = FindObjectOfType<GtaKeralaPauseMenu>(); if (menu) menu.TogglePause(); });
     }
 
     void CreateLookArea(RectTransform root)
@@ -99,7 +104,7 @@ public class GtaKeralaMobileHud : MonoBehaviour
         go.AddComponent<GtaKeralaHoldButton>().Initialize(player, jump, interact);
     }
 
-    void CreateUtilityButton(RectTransform root, string label, Vector2 anchor, Vector2 position, Vector2 size, bool save)
+    void CreateUtilityButton(RectTransform root, string label, Vector2 anchor, Vector2 position, Vector2 size, Action action)
     {
         GameObject go = CreatePanel(label + " Button", root, anchor, position, size,
             new Color(0.02f, 0.10f, 0.15f, 0.86f));
@@ -108,10 +113,7 @@ public class GtaKeralaMobileHud : MonoBehaviour
         button.targetGraphic = go.GetComponent<Image>();
         button.onClick.AddListener(() =>
         {
-            GtaKeralaGameManager manager = FindObjectOfType<GtaKeralaGameManager>();
-            if (!manager) return;
-            if (save) manager.SaveGame();
-            else manager.LoadGame();
+            if (action != null) action.Invoke();
         });
     }
 
