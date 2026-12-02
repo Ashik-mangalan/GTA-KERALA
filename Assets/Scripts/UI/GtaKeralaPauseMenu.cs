@@ -70,7 +70,8 @@ public class GtaKeralaPauseMenu : MonoBehaviour
         CreateText(panel.transform, "PAUSED", new Vector2(0f, 175f), new Vector2(500f, 80f), 42);
         CreateButton(panel.transform, "RESUME", new Vector2(0f, 70f), Resume);
         CreateButton(panel.transform, "SAVE GAME", new Vector2(0f, -35f), Save);
-        CreateButton(panel.transform, "LOAD GAME", new Vector2(0f, -140f), Load);
+        CreateButton(panel.transform, "LOAD GAME", new Vector2(0f, -110f), Load);
+        CreateButton(panel.transform, "SETTINGS", new Vector2(0f, -205f), OpenSettings);
         panel.SetActive(false);
     }
 
@@ -111,6 +112,12 @@ public class GtaKeralaPauseMenu : MonoBehaviour
         text.alignment = TextAnchor.MiddleCenter;
         text.color = Color.white;
         text.raycastTarget = false;
+    }
+
+    void OpenSettings()
+    {
+        GtaKeralaSettingsMenu settings = FindObjectOfType<GtaKeralaSettingsMenu>();
+        if (settings) settings.TogglePanel();
     }
 
     void Save()
