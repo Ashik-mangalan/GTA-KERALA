@@ -126,6 +126,11 @@ public static class GtaKeralaRegionSceneGenerator
             new Vector3(14f,.12f,region.roadLength*.28f));
         CreateRegionResident(root.transform, GetResidentName(region.scene),
             new Vector3(18f,1f,region.roadLength*.28f), GetResidentDialogue(region.scene));
+        CreateRegionTraffic(root.transform, region, road, accent);
+        CreateRegionPedestrian(root.transform, "Regional Pedestrian A",
+            new Vector3(10.5f,1f,region.roadLength*.28f-8f), region.roadLength*.28f);
+        CreateRegionPedestrian(root.transform, "Regional Pedestrian B",
+            new Vector3(-10.5f,1f,region.roadLength*.28f+8f), region.roadLength*.28f);
 
         // A deterministic, low-poly roadside set gives every region a distinct silhouette.
         for (int i = 0; i < region.propCount; i++)
@@ -180,6 +185,80 @@ public static class GtaKeralaRegionSceneGenerator
     }
 
 
+
+
+    private static void CreateRegionTraffic(Transform parent, Region region, Material road, Material paint)
+    {
+        float half = region.roadLength * .42f;
+        CreateTrafficVehicle(parent, region.name + " Northbound Traffic",
+            new Vector3(-3.2f,.05f,-half*.45f), paint,
+            new[] { new Vector3(-3.2f,.1f,-half), new Vector3(-3.2f,.1f,half) });
+        CreateTrafficVehicle(parent, region.name + " Southbound Traffic",
+            new Vector3(3.2f,.05f,half*.45f), road,
+            new[] { new Vector3(3.2f,.1f,half), new Vector3(3.2f,.1f,-half) });
+    }
+
+    private static void CreateTrafficVehicle(Transform parent, string name, Vector3 spawn,
+        Material paint, Vector3[] routePoints)
+    {
+        GameObject vehicle = new GameObject(name);
+        vehicle.transform.SetParent(parent, false);
+        vehicle.transform.localPosition = spawn;
+        Rigidbody body = vehicle.AddComponent<Rigidbody>();
+        body.mass = 1050f;
+        body.interpolation = RigidbodyInterpolation.Interpolate;
+        body.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+        BoxCollider collider = vehicle.AddComponent<BoxCollider>();
+        collider.center = new Vector3(0f,.65f,0f);
+        collider.size = new Vector3(1.85f,1.25f,4.1f);
+        MakePart(vehicle.transform, "Traffic Body", PrimitiveType.Cube,
+            new Vector3(0f,.68f,0f), new Vector3(1.85f,.62f,4.1f), paint, false);
+        MakePart(vehicle.transform, "Traffic Cabin", PrimitiveType.Cube,
+            new Vector3(0f,1.2f,-.35f), new Vector3(1.5f,.55f,1.8f), road, false);
+        vehicle.AddComponent<GtaKeralaVehicle>();
+        GtaKeralaTrafficAgent agent = vehicle.AddComponent<GtaKeralaTrafficAgent>();
+        agent.ConfigureDrivingProfile(7.5f,4.5f,11f);
+        agent.SetRoute(CreateWaypointRoute(parent, name + " Route", routePoints));
+    }
+
+    private static void CreateRegionPedestrian(Transform parent, string name, Vector3 spawn, float centreZ)
+    {
+        GameObject pedestrian = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        pedestrian.name = name;
+        pedestrian.transform.SetParent(parent, false);
+        pedestrian.transform.localPosition = spawn;
+        Collider visual = pedestrian.GetComponent<Collider>();
+        if (visual) Object.DestroyImmediate(visual);
+        CapsuleCollider capsule = pedestrian.AddComponent<CapsuleCollider>();
+        capsule.height = 1.8f;
+        capsule.radius = .28f;
+        Rigidbody body = pedestrian.AddComponent<Rigidbody>();
+        body.isKinematic = true;
+        body.useGravity = false;
+        GtaKeralaPedestrianWalker walker = pedestrian.AddComponent<GtaKeralaPedestrianWalker>();
+        float x = spawn.x;
+        walker.SetWaypoints(CreateWaypointRoute(parent, name + " Route", new[]
+        {
+            new Vector3(x, .1f, centreZ-9f),
+            new Vector3(x, .1f, centreZ+9f),
+            new Vector3(x, .1f, centreZ-9f)
+        }));
+    }
+
+    private static Transform[] CreateWaypointRoute(Transform parent, string name, Vector3[] positions)
+    {
+        GameObject route = new GameObject(name);
+        route.transform.SetParent(parent, false);
+        Transform[] points = new Transform[positions.Length];
+        for (int i=0;i<positions.Length;i++)
+        {
+            GameObject point = new GameObject("Waypoint " + (i+1));
+            point.transform.SetParent(route.transform, false);
+            point.transform.localPosition = positions[i];
+            points[i] = point.transform;
+        }
+        return points;
+    }
 
     private static string GetRegionMissionId(string scene)
     {
