@@ -206,7 +206,7 @@ public static class GtaKeralaProjectSetup
         if (!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder("Assets", "Scenes");
         EditorSceneManager.SaveScene(scene, folder + "/GTAKerala_Prototype.unity");
         AssetDatabase.SaveAssets();
-        EditorUtility.DisplayDialog("GTA KERALA", "Prototype scene created. Press Play to test movement, vehicle, NPC, traffic, mission, cash pickup, day/night and weather. Check the Console for setup issues.", "OK");
+        EditorUtility.DisplayDialog("GTA KERALA", "Prototype scene created. Press Play to test movement, vehicles, timed traffic signals, pedestrian avoidance, NPCs, market purchases, fuel, repairs, missions, save/load, day/night and weather. Check the Console for setup issues.", "OK");
     }
 
     static void CreateServiceLocation(string serviceName, string message, GtaKeralaServiceType serviceType)
@@ -433,7 +433,7 @@ public static class GtaKeralaProjectSetup
         if (errors == 0)
         {
             Debug.Log("GTA KERALA validation passed: core prototype components are present. This does not replace Play Mode or Android testing.");
-            EditorUtility.DisplayDialog("GTA KERALA Validation", "Core scene components found. Now test Play Mode and an Android build.", "OK");
+            EditorUtility.DisplayDialog("GTA KERALA Validation", "Core prototype systems found, including six traffic agents, nine timed junction signals and four service locations. Now test Play Mode and an Android build.", "OK");
         }
         else
         {
