@@ -195,10 +195,15 @@ public class GtaKeralaGameManager : MonoBehaviour
         }
     }
 
-    void ShowFeedback(string message)
+    public void ShowLocationMessage(string message)
+    {
+        ShowFeedback(message, 4f);
+    }
+
+    void ShowFeedback(string message, float duration = 2.5f)
     {
         feedback = message;
-        feedbackUntil = Time.unscaledTime + 2.5f;
+        feedbackUntil = Time.unscaledTime + duration;
     }
 
     void OnApplicationPause(bool paused)
