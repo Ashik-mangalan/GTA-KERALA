@@ -93,6 +93,10 @@ public class GtaKeralaWantedSystem : MonoBehaviour
             new Vector3(1.5f, 0.72f, 1.85f), new Color(0.08f, 0.16f, 0.27f));
         CreatePart(police.transform, "Lightbar", new Vector3(0f, 1.68f, -0.25f),
             new Vector3(0.95f, 0.12f, 0.3f), new Color(0.12f, 0.35f, 1f));
+        CreatePart(police.transform, "Blue Emergency Light", new Vector3(-0.32f, 1.76f, -0.25f),
+            new Vector3(0.28f, 0.1f, 0.22f), new Color(0.05f, 0.2f, 1f));
+        CreatePart(police.transform, "Red Emergency Light", new Vector3(0.32f, 1.76f, -0.25f),
+            new Vector3(0.28f, 0.1f, 0.22f), new Color(1f, 0.08f, 0.06f));
         for (int side = -1; side <= 1; side += 2)
         {
             for (int axle = -1; axle <= 1; axle += 2)
