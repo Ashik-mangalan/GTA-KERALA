@@ -45,7 +45,10 @@ public static class GtaKeralaProjectSetup
 
         GameObject systems = new GameObject("GTA KERALA Game Systems");
         GtaKeralaMissionManager missions = systems.AddComponent<GtaKeralaMissionManager>();
-        missions.ConfigureMission("veyrapuram_first_visit", "A NEW START", "Reach the Old Town meeting point.");
+        missions.ConfigureMissionSequence(
+            new[] { "veyrapuram_first_visit", "veyrapuram_harbour_visit", "veyrapuram_downtown_visit" },
+            new[] { "A NEW START", "THE HARBOUR CALL", "CITY CONNECTIONS" },
+            new[] { "Reach the Old Town meeting point.", "Visit the Harbour entrance.", "Check in at Downtown square." });
         GtaKeralaEnvironmentController environment = systems.AddComponent<GtaKeralaEnvironmentController>();
         systems.AddComponent<GtaKeralaGameManager>();
         systems.AddComponent<GtaKeralaPauseMenu>();
@@ -87,19 +90,12 @@ public static class GtaKeralaProjectSetup
             new Vector3(120f, 0.1f, 48f), new Vector3(-120f, 0.1f, 48f)
         }));
 
-        GameObject missionMarker = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-        missionMarker.name = "Old Town Mission Marker";
-        missionMarker.transform.position = new Vector3(48f, 0.12f, 0f);
-        missionMarker.transform.localScale = new Vector3(2.4f, 0.08f, 2.4f);
-        Collider oldMissionCollider = missionMarker.GetComponent<Collider>();
-        if (oldMissionCollider) Object.DestroyImmediate(oldMissionCollider);
-        SphereCollider missionTrigger = missionMarker.AddComponent<SphereCollider>();
-        missionTrigger.radius = 2.2f;
-        missionTrigger.isTrigger = true;
-        GtaKeralaMissionTrigger missionTriggerScript = missionMarker.AddComponent<GtaKeralaMissionTrigger>();
-        SerializedObject triggerSerialized = new SerializedObject(missionTriggerScript);
-        triggerSerialized.FindProperty("missionManager").objectReferenceValue = missions;
-        triggerSerialized.ApplyModifiedProperties();
+        CreateMissionMarker("Old Town Mission Marker", "veyrapuram_first_visit",
+            new Vector3(48f, 0.12f, 0f), missions);
+        CreateMissionMarker("Harbour Mission Marker", "veyrapuram_harbour_visit",
+            new Vector3(0f, 0.12f, 48f), missions);
+        CreateMissionMarker("Downtown Mission Marker", "veyrapuram_downtown_visit",
+            new Vector3(-48f, 0.12f, 0f), missions);
 
         GameObject cashPickup = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         cashPickup.name = "Cash Pickup";
