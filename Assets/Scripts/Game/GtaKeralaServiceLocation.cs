@@ -79,6 +79,14 @@ public class GtaKeralaServiceLocation : MonoBehaviour
                     ShowMessage("Park a vehicle beside the fuel pump to refuel.");
                     return;
                 }
+                int fuelNeeded = Mathf.CeilToInt(100f - vehicle.FuelPercent);
+                if (fuelNeeded <= 0)
+                {
+                    ShowMessage("Fuel tank is already full.");
+                    return;
+                }
+                int fuelCost = Mathf.Max(1, Mathf.CeilToInt(fuelNeeded * 0.4f));
+                if (manager && !manager.TrySpendCash(fuelCost, "FUEL PURCHASED")) return;
                 vehicle.Refuel();
                 ShowMessage("Vehicle refuelled. Fuel: 100%.");
                 break;
@@ -92,6 +100,14 @@ public class GtaKeralaServiceLocation : MonoBehaviour
                     ShowMessage("Bring a vehicle to the workshop service bay.");
                     return;
                 }
+                int damage = Mathf.CeilToInt(100f - vehicle.ConditionPercent);
+                if (damage <= 0)
+                {
+                    ShowMessage("Vehicle condition is already perfect.");
+                    return;
+                }
+                int repairCost = Mathf.Max(1, Mathf.CeilToInt(damage * 0.5f));
+                if (manager && !manager.TrySpendCash(repairCost, "REPAIR PAID")) return;
                 vehicle.Repair();
                 ShowMessage("Vehicle serviced. Condition: 100%.");
                 break;
