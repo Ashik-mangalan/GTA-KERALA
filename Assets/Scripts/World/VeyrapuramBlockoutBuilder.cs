@@ -49,6 +49,8 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
         }
 
         CreateRoadInfrastructure(startX, startZ, width, depth);
+        CreateTrafficSignalsAndSigns(startX, startZ);
+        CreateDistrictLandmarks(startX, startZ);
 
         for (int x = 0; x < blocksX - 1; x++)
         for (int z = 0; z < blocksZ - 1; z++)
@@ -208,6 +210,127 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
             CreateBusStop(new Vector3(blockSpacing * 0.5f, 0f,
                 mainRoadZ - roadWidth * 0.5f - 1.45f), "OLD TOWN LINK");
         }
+    }
+
+    void CreateTrafficSignalsAndSigns(float startX, float startZ)
+    {
+        Color pole = new Color(0.12f, 0.14f, 0.15f);
+        Color red = new Color(0.82f, 0.12f, 0.1f);
+        Color amber = new Color(0.95f, 0.58f, 0.08f);
+        Color green = new Color(0.12f, 0.62f, 0.24f);
+
+        // Signal assemblies at the nine central junctions; visual prototype only.
+        for (int x = 1; x < blocksX - 1; x++)
+        for (int z = 1; z < blocksZ - 1; z++)
+        {
+            float roadX = startX + x * blockSpacing;
+            float roadZ = startZ + z * blockSpacing;
+            for (int corner = 0; corner < 2; corner++)
+            {
+                float sideX = corner == 0 ? -1f : 1f;
+                Vector3 basePosition = new Vector3(
+                    roadX + sideX * (roadWidth * 0.5f + 0.65f), 0f,
+                    roadZ - roadWidth * 0.5f - 0.65f);
+                CreatePart("Traffic Signal Pole", PrimitiveType.Cylinder,
+                    basePosition + Vector3.up * 2.25f,
+                    new Vector3(0.12f, 2.25f, 0.12f), pole, false);
+                CreatePart("Traffic Signal Housing", PrimitiveType.Cube,
+                    basePosition + new Vector3(0f, 4.55f, 0f),
+                    new Vector3(0.52f, 1.45f, 0.34f), pole, false);
+                CreatePart("Traffic Light Red", PrimitiveType.Sphere,
+                    basePosition + new Vector3(0f, 5.05f, -0.19f),
+                    Vector3.one * 0.27f, red, false);
+                CreatePart("Traffic Light Amber", PrimitiveType.Sphere,
+                    basePosition + new Vector3(0f, 4.55f, -0.19f),
+                    Vector3.one * 0.27f, amber, false);
+                CreatePart("Traffic Light Green", PrimitiveType.Sphere,
+                    basePosition + new Vector3(0f, 4.05f, -0.19f),
+                    Vector3.one * 0.27f, green, false);
+            }
+            CreateStopLine(new Vector3(roadX, 0.065f, roadZ - roadWidth * 0.5f + 1.15f), true);
+            CreateStopLine(new Vector3(roadX - roadWidth * 0.5f + 1.15f, 0.065f, roadZ), false);
+        }
+
+        // Fictional directional signs at the city approaches.
+        CreateRoadSign(new Vector3(startX - 2f, 0f, 0f), "DOWNTOWN", "OLD TOWN");
+        CreateRoadSign(new Vector3(-startX + 2f, 0f, 0f), "HARBOUR", "VEYRA CENTRAL");
+    }
+
+    void CreateStopLine(Vector3 position, bool horizontal)
+    {
+        Vector3 scale = horizontal
+            ? new Vector3(roadWidth * 0.72f, 0.035f, 0.22f)
+            : new Vector3(0.22f, 0.035f, roadWidth * 0.72f);
+        CreatePart("Junction Stop Line", PrimitiveType.Cube, position, scale,
+            new Color(0.9f, 0.89f, 0.82f), false);
+    }
+
+    void CreateRoadSign(Vector3 position, string upperText, string lowerText)
+    {
+        Color signGreen = new Color(0.08f, 0.32f, 0.22f);
+        CreatePart("Road Sign Post", PrimitiveType.Cylinder,
+            position + Vector3.up * 1.8f, new Vector3(0.1f, 1.8f, 0.1f), new Color(0.18f, 0.19f, 0.18f), false);
+        CreatePart("Road Direction Sign", PrimitiveType.Cube,
+            position + new Vector3(0f, 3.35f, 0f), new Vector3(4.4f, 1.25f, 0.18f), signGreen, false);
+        CreateSignText(position + new Vector3(0f, 3.55f, -0.105f), upperText + "  →");
+        CreateSignText(position + new Vector3(0f, 3.05f, -0.105f), lowerText + "  ↑");
+    }
+
+    void CreateSignText(Vector3 position, string value)
+    {
+        GameObject textObject = new GameObject("Road Sign Text - " + value);
+        textObject.transform.SetParent(transform, false);
+        textObject.transform.localPosition = position;
+        textObject.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+        TextMesh label = textObject.AddComponent<TextMesh>();
+        label.text = value;
+        label.fontSize = 42;
+        label.characterSize = 0.075f;
+        label.anchor = TextAnchor.MiddleCenter;
+        label.alignment = TextAlignment.Center;
+        label.color = Color.white;
+    }
+
+    void CreateDistrictLandmarks(float startX, float startZ)
+    {
+        float downtownX = startX + blockSpacing * 0.5f;
+        float downtownZ = startZ + blockSpacing * 0.5f;
+        CreatePart("Veyrapuram Civic Plaza", PrimitiveType.Cylinder,
+            new Vector3(downtownX, 0.12f, downtownZ), new Vector3(8f, 0.12f, 8f),
+            new Color(0.62f, 0.62f, 0.56f));
+        CreatePart("Civic Plaza Clock Tower", PrimitiveType.Cube,
+            new Vector3(downtownX, 9f, downtownZ), new Vector3(3.2f, 18f, 3.2f),
+            new Color(0.72f, 0.69f, 0.58f));
+        CreatePart("Civic Tower Clock Face", PrimitiveType.Cylinder,
+            new Vector3(downtownX, 15.5f, downtownZ - 1.72f),
+            new Vector3(1.45f, 0.12f, 1.45f), new Color(0.9f, 0.86f, 0.68f), false);
+
+        float oldTownX = startX + blockSpacing * 2.5f;
+        float oldTownZ = startZ + blockSpacing * 0.5f;
+        CreatePart("Old Town Market Gateway", PrimitiveType.Cube,
+            new Vector3(oldTownX, 3.2f, oldTownZ), new Vector3(12f, 0.7f, 1.1f),
+            new Color(0.58f, 0.27f, 0.16f));
+        for (int side = -1; side <= 1; side += 2)
+            CreatePart("Market Gateway Pillar", PrimitiveType.Cube,
+                new Vector3(oldTownX + side * 5.2f, 1.7f, oldTownZ),
+                new Vector3(1f, 3.4f, 1f), new Color(0.7f, 0.57f, 0.39f));
+
+        float harbourX = startX + blockSpacing * 0.5f;
+        float harbourZ = startZ + blockSpacing * 2.5f;
+        CreatePart("Harbour Beacon Tower", PrimitiveType.Cylinder,
+            new Vector3(harbourX, 7f, harbourZ), new Vector3(1.15f, 7f, 1.15f),
+            new Color(0.82f, 0.82f, 0.72f));
+        CreatePart("Harbour Beacon Cap", PrimitiveType.Cylinder,
+            new Vector3(harbourX, 14.2f, harbourZ), new Vector3(1.55f, 0.45f, 1.55f),
+            new Color(0.72f, 0.22f, 0.15f));
+
+        float residentialX = startX + blockSpacing * 2.5f;
+        float residentialZ = startZ + blockSpacing * 2.5f;
+        CreatePart("Residential Green Park", PrimitiveType.Cylinder,
+            new Vector3(residentialX, 0.1f, residentialZ), new Vector3(10f, 0.1f, 10f),
+            new Color(0.18f, 0.38f, 0.2f));
+        CreateStreetTree(new Vector3(residentialX - 3f, 0f, residentialZ));
+        CreateStreetTree(new Vector3(residentialX + 3f, 0f, residentialZ));
     }
 
     void CreateCrosswalk(Vector3 center, bool horizontalRoad)
