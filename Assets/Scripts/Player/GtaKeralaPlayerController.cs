@@ -150,6 +150,9 @@ public class GtaKeralaPlayerController : MonoBehaviour
         if (!hitVehicle) return;
         nextCollisionDamageTime = Time.time + 1.25f;
         if (GtaKeralaGameManager.Instance) GtaKeralaGameManager.Instance.TakeDamage(8);
+        GtaKeralaWantedSystem wanted = FindObjectOfType<GtaKeralaWantedSystem>();
+        if (wanted && hit.collider.GetComponentInParent<GtaKeralaTrafficAgent>())
+            wanted.ReportIncident("Traffic collision");
     }
 
     public void InteractVehicle()
