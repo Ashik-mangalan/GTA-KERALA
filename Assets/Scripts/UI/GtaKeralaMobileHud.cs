@@ -53,7 +53,7 @@ public class GtaKeralaMobileHud : MonoBehaviour
             GameObject eventObject = new GameObject("EventSystem");
             eventSystem = eventObject.AddComponent<EventSystem>();
         }
-        if (!eventSystem.GetComponent<StandaloneInputModule>())
+        if (!eventSystem.GetComponent<BaseInputModule>())
             eventSystem.gameObject.AddComponent<StandaloneInputModule>();
 
         RectTransform root = canvasObject.GetComponent<RectTransform>();
@@ -85,7 +85,7 @@ public class GtaKeralaMobileHud : MonoBehaviour
             new Vector2(175f, 175f), new Vector2(300f, 300f), new Color(0.03f, 0.06f, 0.09f, 0.48f));
         GameObject knob = CreatePanel("Joystick Knob", baseObject.transform as RectTransform,
             new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(126f, 126f), new Color(0.3f, 0.78f, 0.95f, 0.72f));
-        baseObject.GetComponent<GtaKeralaVirtualJoystick>().Initialize(player, knob.GetComponent<RectTransform>());
+        baseObject.AddComponent<GtaKeralaVirtualJoystick>().Initialize(player, knob.GetComponent<RectTransform>());
     }
 
     void CreateActionButton(RectTransform root, string label, Vector2 anchor, Vector2 position,

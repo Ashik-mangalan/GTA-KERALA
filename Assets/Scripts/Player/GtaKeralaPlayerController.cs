@@ -13,6 +13,7 @@ public class GtaKeralaPlayerController : MonoBehaviour
     Vector2 moveInput;
     float verticalVelocity;
     bool runHeld;
+    bool keyboardWasActive;
     GtaKeralaVehicle currentVehicle;
     GtaKeralaFollowCamera followCamera;
 
@@ -33,7 +34,17 @@ public class GtaKeralaPlayerController : MonoBehaviour
         if (currentVehicle) return;
 
 #if UNITY_EDITOR || UNITY_STANDALONE
-        moveInput = Vector2.ClampMagnitude(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")), 1f);
+        Vector2 keyboard = Vector2.ClampMagnitude(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")), 1f);
+        if (keyboard.sqrMagnitude > 0.01f)
+        {
+            moveInput = keyboard;
+            keyboardWasActive = true;
+        }
+        else if (keyboardWasActive)
+        {
+            moveInput = Vector2.zero;
+            keyboardWasActive = false;
+        }
         bool keyboardRun = Input.GetKey(KeyCode.LeftShift);
         if (Input.GetKeyDown(KeyCode.E)) InteractVehicle();
 #else

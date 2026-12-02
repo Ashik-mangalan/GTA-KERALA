@@ -13,6 +13,8 @@ public class GtaKeralaVehicle : MonoBehaviour
     [Header("Seat and exit")]
     [SerializeField] Transform seatTransform;
     [SerializeField] Transform exitTransform;
+    [Header("Auto visuals")]
+    [SerializeField] bool createSimpleVisualIfMissing = true;
 
     Rigidbody body;
     Vector2 driveInput;
@@ -28,6 +30,15 @@ public class GtaKeralaVehicle : MonoBehaviour
         body.mass = Mathf.Max(body.mass, 900f);
         body.interpolation = RigidbodyInterpolation.Interpolate;
         body.constraints |= RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+
+        if (createSimpleVisualIfMissing && !GetComponentInChildren<MeshRenderer>())
+            CreateSimpleVisual();
+        if (!GetComponent<Collider>())
+        {
+            BoxCollider box = gameObject.AddComponent<BoxCollider>();
+            box.center = new Vector3(0f, 0.72f, 0f);
+            box.size = new Vector3(1.9f, 1.15f, 4.1f);
+        }
 
         if (!seatTransform)
         {
@@ -45,10 +56,36 @@ public class GtaKeralaVehicle : MonoBehaviour
         }
     }
 
+    void CreateSimpleVisual()
+    {
+        CreatePart("Body", new Vector3(0f, 0.68f, 0f), new Vector3(1.9f, 0.65f, 4.1f), PrimitiveType.Cube);
+        CreatePart("Cabin", new Vector3(0f, 1.28f, -0.35f), new Vector3(1.55f, 0.75f, 1.9f), PrimitiveType.Cube);
+        for (int side = -1; side <= 1; side += 2)
+        {
+            for (int axle = -1; axle <= 1; axle += 2)
+            {
+                GameObject wheel = CreatePart("Wheel", new Vector3(side * 0.98f, 0.36f, axle * 1.28f),
+                    new Vector3(0.55f, 0.55f, 0.28f), PrimitiveType.Cylinder);
+                wheel.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            }
+        }
+    }
+
+    GameObject CreatePart(string partName, Vector3 localPosition, Vector3 localScale, PrimitiveType type)
+    {
+        GameObject part = GameObject.CreatePrimitive(type);
+        part.name = partName;
+        part.transform.SetParent(transform, false);
+        part.transform.localPosition = localPosition;
+        part.transform.localScale = localScale;
+        Collider childCollider = part.GetComponent<Collider>();
+        if (childCollider) Destroy(childCollider);
+        return part;
+    }
+
     void FixedUpdate()
     {
         if (!driver) return;
-
         float forwardSpeed = Vector3.Dot(body.velocity, transform.forward);
         float accelerationNow = boostHeld ? boostAcceleration : acceleration;
         if (Mathf.Abs(forwardSpeed) < maxSpeed || Mathf.Sign(driveInput.y) != Mathf.Sign(forwardSpeed))
@@ -63,7 +100,7 @@ public class GtaKeralaVehicle : MonoBehaviour
         body.AddForce(-lateralVelocity * lateralGrip, ForceMode.Acceleration);
 
         if (Mathf.Abs(driveInput.y) < 0.05f)
-            body.AddForce(-transform.forward * forwardSpeed * brakeStrength * Time.fixedDeltaTime, ForceMode.Acceleration);
+            body.AddForce(-transform.forward * forwardSpeed * brakeStrength, ForceMode.Acceleration);
 
         body.AddForce(Vector3.down * Mathf.Abs(forwardSpeed) * 0.35f, ForceMode.Acceleration);
     }
