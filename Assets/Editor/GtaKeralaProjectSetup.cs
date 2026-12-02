@@ -152,7 +152,7 @@ public static class GtaKeralaProjectSetup
         rickshawTraffic.SetRoute(CreateRoute("Traffic Route - Coastal Auto", new Vector3[]
         {
             new Vector3(-120f, 0.1f, 94.2f), new Vector3(120f, 0.1f, 94.2f),
-            new Vector3(120f, 0.1f, 49.8f), new Vector3(-120f, 0.1f, 49.8f)
+            new Vector3(120f, 0.1f, 46.2f), new Vector3(-120f, 0.1f, 46.2f)
         }));
 
         GameObject cityBus = CreateCityBus(new Vector3(48f, 0.05f, -105f));
