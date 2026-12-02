@@ -20,7 +20,13 @@ public class GtaKeralaRegionPortal : MonoBehaviour
     {
         if (used) return;
         GtaKeralaPlayerController player = other.GetComponentInParent<GtaKeralaPlayerController>();
-        if (!player) return;
+        if (!player)
+        {
+            GtaKeralaVehicle enteringVehicle = other.GetComponentInParent<GtaKeralaVehicle>();
+            if (!enteringVehicle) return;
+            player = FindObjectOfType<GtaKeralaPlayerController>();
+            if (!player || player.CurrentVehicle != enteringVehicle) return;
+        }
 
         GtaKeralaWorldStreamer streamer = FindObjectOfType<GtaKeralaWorldStreamer>();
         if (!streamer || streamer.IsLoading) return;
