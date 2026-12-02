@@ -92,6 +92,14 @@ public class GtaKeralaPlayerController : MonoBehaviour
         if (controller.isGrounded) verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
     }
 
+    public void SetNearbyNpc(GtaKeralaNpcInteraction npc) { nearbyNpc = npc; }
+
+    public void InteractNearby()
+    {
+        if (nearbyNpc) nearbyNpc.Interact();
+        else InteractVehicle();
+    }
+
     public void InteractVehicle()
     {
         if (currentVehicle)
