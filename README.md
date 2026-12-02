@@ -19,8 +19,8 @@ A mobile-first 3D open-world game prototype set in Malavara, a fictional Kerala-
 - District-specific greybox architecture: taller Downtown offices, compact Old Town shopfronts and awnings, Harbour warehouse forms, residential facades and tropical street trees.
 - First-pass road infrastructure: continuous sidewalks, raised kerbs, road-edge lines, zebra crossings, central-junction traffic signal assemblies, stop lines, directional road signs and named Veyra Central / Old Town Link bus shelters.
 - District landmarks: Veyrapuram Civic Plaza clock tower, Old Town Market Gateway, Harbour Beacon Tower and Residential Green Park.
-- City services and businesses: Community Clinic frontage, Malavara Market storefront row, Veyra Fuels forecourt with pump props, and Veyra Auto Works service bays (visual prototypes; gameplay interactions are not connected yet).
-- Five ambient pedestrian characters across the prototype city (one interaction NPC plus four waypoint walkers). Ambient walkers now have basic obstacle sensing, left/right sidestep steering and stop behaviour when blocked. Six traffic vehicle silhouettes (sedan, taxi, delivery van, auto-rickshaw, city bus and motorcycle) follow separate waypoint loops; traffic agents brake for detected obstacles, but advanced lane and junction behaviour is not yet implemented.
+- City services and businesses: Community Clinic, Malavara Market, Veyra Fuels and Veyra Auto Works, with proximity interaction zones and on-screen service information. Fuel and repair transactions are not yet implemented.
+- Five ambient pedestrian characters across the prototype city (one interaction NPC plus four waypoint walkers). Ambient walkers have basic obstacle sensing, left/right sidestep steering and stop behaviour when blocked. Six traffic vehicle silhouettes (sedan, taxi, delivery van, auto-rickshaw, city bus and motorcycle) follow separate directional lane loops with vehicle-specific speed profiles. Timed junction signals cycle through green, amber and all-red phases, and traffic agents stop when their approach has no green phase. Full lane steering, junction turning and pedestrian-crossing priority are still future work.
 - Three-stage Veyrapuram mission sequence with one active objective marker at a time.
 - Resident NPC interaction with a short branching-through-lines dialogue sequence.
 - Objective navigation HUD showing direction and approximate distance.
@@ -42,7 +42,7 @@ A mobile-first 3D open-world game prototype set in Malavara, a fictional Kerala-
 
 ## Controls
 - Editor: WASD / arrow keys, Left Shift to run, E near a car to enter or exit.
-- Android: left joystick to move, right side drag to rotate camera, RUN / JUMP / ENTER buttons, SAVE / LOAD.
+- Android: left joystick to move, right side drag to rotate camera, RUN / JUMP / ENTER (TALK / USE nearby) buttons, SAVE / LOAD.
 
 ## Important status
 The Editor menu creates the sample scene locally; generated scene files are not committed automatically. Source changes pushed to GitHub have not been compiled in Unity or tested on a physical Android device in this environment. Treat all gameplay systems as prototypes until those checks pass.
