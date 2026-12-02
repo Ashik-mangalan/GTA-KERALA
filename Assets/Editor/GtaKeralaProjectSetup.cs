@@ -38,12 +38,14 @@ public static class GtaKeralaProjectSetup
         controller.radius = 0.38f;
         controller.center = Vector3.zero;
         player.AddComponent<GtaKeralaPlayerController>();
-        player.AddComponent<GtaKeralaMobileHud>();\n        systemsPlaceholder();
+        player.AddComponent<GtaKeralaMobileHud>();
+        systemsPlaceholder();
 
         GtaKeralaFollowCamera follow = camera.gameObject.AddComponent<GtaKeralaFollowCamera>();
         follow.target = player.transform;
 
-        GameObject systems = new GameObject("GTA KERALA Game Systems");\n        systems.AddComponent<GtaKeralaNavigationHud>();
+        GameObject systems = new GameObject("GTA KERALA Game Systems");
+        systems.AddComponent<GtaKeralaNavigationHud>();
         GtaKeralaMissionManager missions = systems.AddComponent<GtaKeralaMissionManager>();
         missions.ConfigureMissionSequence(
             new[] { "veyrapuram_first_visit", "veyrapuram_harbour_visit", "veyrapuram_downtown_visit" },
