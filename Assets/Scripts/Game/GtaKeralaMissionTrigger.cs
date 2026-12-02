@@ -13,6 +13,19 @@ public class GtaKeralaMissionTrigger : MonoBehaviour
         trigger.isTrigger = true;
     }
 
+    void Start()
+    {
+        RefreshState();
+    }
+
+    public void RefreshState()
+    {
+        if (!missionManager) missionManager = FindObjectOfType<GtaKeralaMissionManager>();
+        if (missionManager && missionManager.IsMissionCompleted &&
+            missionManager.ActiveMissionId == missionId)
+            gameObject.SetActive(false);
+    }
+
     void OnTriggerEnter(Collider other)
     {
         GtaKeralaPlayerController player = other.GetComponentInParent<GtaKeralaPlayerController>();

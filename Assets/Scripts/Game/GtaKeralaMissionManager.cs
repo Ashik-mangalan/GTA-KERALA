@@ -35,5 +35,10 @@ public class GtaKeralaMissionManager : MonoBehaviour
     public void RestoreProgress(bool completed)
     {
         isMissionCompleted = completed;
+        if (!completed) return;
+
+        GtaKeralaMissionTrigger[] triggers = FindObjectsOfType<GtaKeralaMissionTrigger>();
+        foreach (GtaKeralaMissionTrigger trigger in triggers)
+            if (trigger) trigger.RefreshState();
     }
 }

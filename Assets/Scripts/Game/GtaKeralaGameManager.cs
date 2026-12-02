@@ -29,6 +29,7 @@ public class GtaKeralaGameManager : MonoBehaviour
         public float timeOfDay;
         public int weather;
         public bool missionCompleted;
+        public bool cashPickupCollected;
     }
 
     public int Cash => cash;
@@ -134,7 +135,9 @@ public class GtaKeralaGameManager : MonoBehaviour
             cash = cash,
             timeOfDay = environment ? environment.TimeOfDay : 0.35f,
             weather = environment ? (int)environment.Weather : 0,
-            missionCompleted = missions && missions.IsMissionCompleted
+            missionCompleted = missions && missions.IsMissionCompleted,
+            cashPickupCollected = FindObjectOfType<GtaKeralaCashPickup>() &&
+                FindObjectOfType<GtaKeralaCashPickup>().IsCollected
         };
 
         try
@@ -178,6 +181,8 @@ public class GtaKeralaGameManager : MonoBehaviour
                 environment.SetWeather(data.weather);
             }
             if (missions) missions.RestoreProgress(data.missionCompleted);
+            GtaKeralaCashPickup pickup = FindObjectOfType<GtaKeralaCashPickup>();
+            if (pickup) pickup.RestoreCollected(data.cashPickupCollected);
 
             ShowFeedback("GAME LOADED");
         }

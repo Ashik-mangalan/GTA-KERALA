@@ -5,11 +5,17 @@ public class GtaKeralaCashPickup : MonoBehaviour
 {
     [SerializeField, Min(1)] int value = 100;
     bool collected;
+    Collider pickupCollider;
+    Renderer[] visualRenderers;
+
+    public bool IsCollected => collected;
 
     void Awake()
     {
-        Collider pickupCollider = GetComponent<Collider>();
+        pickupCollider = GetComponent<Collider>();
         pickupCollider.isTrigger = true;
+        visualRenderers = GetComponentsInChildren<Renderer>();
+        ApplyCollectedState();
     }
 
     void OnTriggerEnter(Collider other)
@@ -21,7 +27,21 @@ public class GtaKeralaCashPickup : MonoBehaviour
         if (!manager) return;
 
         collected = true;
+        ApplyCollectedState();
         manager.AddCash(value);
-        gameObject.SetActive(false);
+    }
+
+    public void RestoreCollected(bool value)
+    {
+        collected = value;
+        ApplyCollectedState();
+    }
+
+    void ApplyCollectedState()
+    {
+        if (pickupCollider) pickupCollider.enabled = !collected;
+        if (visualRenderers == null) return;
+        foreach (Renderer visual in visualRenderers)
+            if (visual) visual.enabled = !collected;
     }
 }
