@@ -50,6 +50,12 @@ public class GtaKeralaServiceLocation : MonoBehaviour
     void OnTriggerExit(Collider other)
     {
         GtaKeralaPlayerController player = other.GetComponentInParent<GtaKeralaPlayerController>();
+        if (!player)
+        {
+            GtaKeralaPlayerController candidate = FindObjectOfType<GtaKeralaPlayerController>();
+            if (candidate && candidate.IsInVehicle && candidate.transform.root == other.transform.root)
+                player = candidate;
+        }
         if (!player || nearbyPlayer != player) return;
         player.SetNearbyService(null);
         nearbyPlayer = null;
