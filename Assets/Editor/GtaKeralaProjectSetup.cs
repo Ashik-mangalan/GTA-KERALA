@@ -29,10 +29,10 @@ public static class GtaKeralaProjectSetup
         cityObject.AddComponent<VeyrapuramBlockoutBuilder>().Build();
 
         // Interactive service points positioned at the entrances of the generated city plots.
-        CreateServiceLocation("Community Clinic", "Local clinic information and first-aid services.");
-        CreateServiceLocation("Malavara Market", "Browse the market stalls and local refreshments.");
-        CreateServiceLocation("Veyra Fuels", "Fuel station stop. Refuelling gameplay will be connected in a later vehicle-system pass.");
-        CreateServiceLocation("Veyra Auto Works", "Vehicle workshop stop. Repair gameplay will be connected in a later vehicle-system pass.");
+        CreateServiceLocation("Community Clinic", "Local clinic information and first-aid services.", GtaKeralaServiceType.Information);
+        CreateServiceLocation("Malavara Market", "Browse the market stalls and local refreshments.", GtaKeralaServiceType.Market);
+        CreateServiceLocation("Veyra Fuels", "Fuel station stop.", GtaKeralaServiceType.Fuel);
+        CreateServiceLocation("Veyra Auto Works", "Vehicle workshop stop.", GtaKeralaServiceType.Workshop);
 
         GameObject player = GameObject.CreatePrimitive(PrimitiveType.Capsule);
         player.name = "Player";
@@ -209,7 +209,7 @@ public static class GtaKeralaProjectSetup
         EditorUtility.DisplayDialog("GTA KERALA", "Prototype scene created. Press Play to test movement, vehicle, NPC, traffic, mission, cash pickup, day/night and weather. Check the Console for setup issues.", "OK");
     }
 
-    static void CreateServiceLocation(string serviceName, string message)
+    static void CreateServiceLocation(string serviceName, string message, GtaKeralaServiceType serviceType)
     {
         Vector3 position;
         switch (serviceName)
@@ -228,7 +228,7 @@ public static class GtaKeralaProjectSetup
         Rigidbody body = service.AddComponent<Rigidbody>();
         body.isKinematic = true;
         body.useGravity = false;
-        service.AddComponent<GtaKeralaServiceLocation>().Configure(serviceName, message);
+        service.AddComponent<GtaKeralaServiceLocation>().Configure(serviceName, message, serviceType);
     }
 
     static GameObject CreateAutoRickshaw(Vector3 position)
