@@ -31,7 +31,8 @@ public class GtaKeralaMobileHud : MonoBehaviour
     void Update()
     {
         if (interactLabel && player)
-            interactLabel.text = player.HasNearbyNpc ? "TALK" : (player.IsInVehicle ? "EXIT" : "ENTER");
+            interactLabel.text = player.HasNearbyNpc ? "TALK" :
+                (player.HasNearbyService ? "USE" : (player.IsInVehicle ? "EXIT" : "ENTER"));
     }
 
     void BuildHud()
