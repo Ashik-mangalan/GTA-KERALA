@@ -23,11 +23,14 @@ public class GtaKeralaGameManager : MonoBehaviour
     [Serializable]
     class SaveData
     {
-        public int version = 3;
+        public int version = 4;
         public float px, py, pz;
         public float yaw;
         public int cash;
         public int snacks;
+        public bool vehicleStateSaved;
+        public float vehicleFuel;
+        public float vehicleCondition;
         public float timeOfDay;
         public int weather;
         public bool missionCompleted;
@@ -155,6 +158,9 @@ public class GtaKeralaGameManager : MonoBehaviour
             yaw = rotation.eulerAngles.y,
             cash = cash,
             snacks = snacks,
+            vehicleStateSaved = player.CurrentVehicle != null,
+            vehicleFuel = player.CurrentVehicle ? player.CurrentVehicle.FuelPercent : 100f,
+            vehicleCondition = player.CurrentVehicle ? player.CurrentVehicle.ConditionPercent : 100f,
             timeOfDay = environment ? environment.TimeOfDay : 0.35f,
             weather = environment ? (int)environment.Weather : 0,
             missionCompleted = missions && missions.IsMissionCompleted,
@@ -187,7 +193,7 @@ public class GtaKeralaGameManager : MonoBehaviour
         try
         {
             SaveData data = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePath));
-            if (data == null || (data.version < 1 || data.version > 3))
+            if (data == null || (data.version < 1 || data.version > 4))
             {
                 ShowFeedback("SAVE FILE NOT SUPPORTED");
                 return;
@@ -195,7 +201,11 @@ public class GtaKeralaGameManager : MonoBehaviour
 
             if (!player) player = FindObjectOfType<GtaKeralaPlayerController>();
             if (player)
+            {
                 player.TeleportTo(new Vector3(data.px, data.py, data.pz), Quaternion.Euler(0f, data.yaw, 0f));
+                if (data.version >= 4 && data.vehicleStateSaved)
+                    player.RestoreNearbyVehicleState(data.vehicleFuel, data.vehicleCondition);
+            }
 
             cash = Mathf.Max(0, data.cash);
             snacks = data.version >= 3 ? Mathf.Clamp(data.snacks, 0, 999) : 0;
