@@ -20,6 +20,7 @@ A mobile-first 3D open-world game prototype set in Malavara, a fictional Kerala-
 - Three-stage Veyrapuram mission sequence with one active objective marker at a time.
 - Resident NPC interaction with a short branching-through-lines dialogue sequence.
 - Objective navigation HUD showing direction and approximate distance.
+- Schematic Veyrapuram world map with live player and active-objective markers; open it using MAP on the mobile HUD.
 - Automatic Old Town checkpoint that saves player position and current progress.
 - Cash pickup and status HUD.
 - JSON save/load for player location, cash, multi-stage mission progress, cash pickup state, time and weather; version-1 saves remain readable.
