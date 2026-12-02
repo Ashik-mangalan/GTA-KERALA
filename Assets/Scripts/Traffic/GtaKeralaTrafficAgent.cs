@@ -118,9 +118,10 @@ public class GtaKeralaTrafficAgent : MonoBehaviour
             if (!signal) continue;
             Vector3 toSignal = signal.transform.position - transform.position;
             toSignal.y = 0f;
-            float distance = toSignal.magnitude;
-            if (distance > signalLookAhead) continue;
-            if (Vector3.Dot(travelDirection, toSignal.normalized) < 0.72f) continue;
+            float forwardDistance = Vector3.Dot(toSignal, travelDirection);
+            if (forwardDistance < 0f || forwardDistance > signalLookAhead) continue;
+            float lateralDistance = Vector3.ProjectOnPlane(toSignal, travelDirection).magnitude;
+            if (lateralDistance > 7f) continue;
             if (!signal.IsGreenFor(travelDirection)) return true;
         }
         return false;
