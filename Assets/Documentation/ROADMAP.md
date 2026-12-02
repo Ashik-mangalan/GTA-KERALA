@@ -9,7 +9,9 @@
 - [x] First Veyrapuram landmarks: civic plaza clock tower, Old Town market gateway, Harbour beacon tower and Residential Green Park.
 - [x] Waypoint pedestrian and traffic prototypes.
 - [x] Six ambient traffic silhouettes: starter sedan, taxi, delivery van, auto-rickshaw, city bus and motorcycle, using road waypoint loops.
-- [x] Basic forward obstacle detection and braking for traffic agents; lane changes and junction priority remain future work.
+- [x] Basic forward obstacle detection and braking for traffic agents.
+- [x] Separate directional waypoint lanes and vehicle-specific traffic speed profiles.
+- [x] Timed horizontal/vertical junction signals with amber and all-red phases; traffic agents stop for red and amber.
 - [x] Pedestrian obstacle probes with simple left/right sidestep steering and stop behaviour when both sides are blocked.
 - [x] Unity Editor scene generator.
 - [x] Three-stage Veyrapuram mission sequence with active objective markers and save/load progress.
@@ -24,13 +26,14 @@
 - [x] Baseline mobile performance profile.
 - [x] Runtime Veyrapuram schematic world map with live player and active-objective markers.
 - [x] Persistent settings menu for graphics presets, shadows, master volume and camera-look sensitivity.
+- [x] Proximity interaction zones for the Community Clinic, Malavara Market, Veyra Fuels and Veyra Auto Works (information interactions; fuel and repair gameplay are not yet connected).
 
 ## Next production milestones
 1. Open in Unity 6 URP, resolve package and compile errors, generate the scene and run Play Mode.
 2. Test touch input, camera, vehicle entry/exit, save/load and mission trigger on Android.
 3. Replace primitive placeholder art with original optimized Malavara assets and animations.
-4. Expand district blockout with detailed storefront signs, functional signal timing, lane-specific markings, junction turn lanes and a more varied road hierarchy.
-5. Upgrade traffic to lane-aware following, junction priority, signal response and safe passing.
+4. Expand district blockout with detailed storefront signs, lane-specific markings, junction turn lanes and a more varied road hierarchy.
+5. Upgrade traffic with lane-aware steering, junction turning, safe passing and pedestrian-crossing priority.
 6. Expand NPC dialogue, pedestrian crowd navigation and road rules; add vehicle audio and more vehicle types.
 7. Add weather visuals, monsoon rain, wet-road material response, audio ambience and more detailed lighting.
 8. Expand Veyrapuram into named sub-districts, then add the remaining five regions only after performance targets are met.
