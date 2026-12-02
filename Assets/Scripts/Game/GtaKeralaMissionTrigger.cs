@@ -6,7 +6,7 @@ public class GtaKeralaMissionTrigger : MonoBehaviour
     [SerializeField] string missionId = "veyrapuram_first_visit";
     [SerializeField] GtaKeralaMissionManager missionManager;
 
-    void Awake()
+    public bool IsCurrentObjective => missionManager && !missionManager.IsMissionCompleted &&\n        missionManager.ActiveMissionId == missionId;\n\n    void Awake()
     {
         if (!missionManager) missionManager = FindObjectOfType<GtaKeralaMissionManager>();
         Collider trigger = GetComponent<Collider>();
