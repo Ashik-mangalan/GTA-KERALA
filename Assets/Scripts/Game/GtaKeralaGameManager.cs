@@ -14,6 +14,7 @@ public class GtaKeralaGameManager : MonoBehaviour
     [SerializeField] int startingCash = 250;
 
     int cash;
+    int snacks;
     Text statusText;
     Text missionText;
     string feedback;
@@ -22,10 +23,11 @@ public class GtaKeralaGameManager : MonoBehaviour
     [Serializable]
     class SaveData
     {
-        public int version = 2;
+        public int version = 3;
         public float px, py, pz;
         public float yaw;
         public int cash;
+        public int snacks;
         public float timeOfDay;
         public int weather;
         public bool missionCompleted;
@@ -34,6 +36,7 @@ public class GtaKeralaGameManager : MonoBehaviour
     }
 
     public int Cash => cash;
+    public int Snacks => snacks;
     public string SavePath => Path.Combine(Application.persistentDataPath, "gta_kerala_save.json");
 
     void Awake()
@@ -56,8 +59,8 @@ public class GtaKeralaGameManager : MonoBehaviour
     {
         if (statusText)
         {
-            string status = "MALAVARA   ₹" + cash.ToString("N0") + "   " +
-                (environment ? environment.WeatherName : "CLEAR");
+            string status = "MALAVARA   ₹" + cash.ToString("N0") + "   SNACKS " + snacks +
+                "   " + (environment ? environment.WeatherName : "CLEAR");
             if (Time.unscaledTime < feedbackUntil && !string.IsNullOrEmpty(feedback))
                 status += "   •   " + feedback;
             statusText.text = status;
@@ -116,6 +119,20 @@ public class GtaKeralaGameManager : MonoBehaviour
         ShowFeedback(amount >= 0 ? "₹" + amount + " COLLECTED" : "CASH UPDATED");
     }
 
+    public bool TryBuySnack(int price)
+    {
+        price = Mathf.Max(0, price);
+        if (cash < price)
+        {
+            ShowFeedback("NOT ENOUGH CASH");
+            return false;
+        }
+        cash -= price;
+        snacks = Mathf.Min(snacks + 1, 999);
+        ShowFeedback("SNACK PURCHASED  •  SNACKS " + snacks);
+        return true;
+    }
+
     public void SaveGame()
     {
         if (!player) player = FindObjectOfType<GtaKeralaPlayerController>();
@@ -134,6 +151,7 @@ public class GtaKeralaGameManager : MonoBehaviour
             pz = position.z,
             yaw = rotation.eulerAngles.y,
             cash = cash,
+            snacks = snacks,
             timeOfDay = environment ? environment.TimeOfDay : 0.35f,
             weather = environment ? (int)environment.Weather : 0,
             missionCompleted = missions && missions.IsMissionCompleted,
@@ -166,7 +184,7 @@ public class GtaKeralaGameManager : MonoBehaviour
         try
         {
             SaveData data = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePath));
-            if (data == null || (data.version != 1 && data.version != 2))
+            if (data == null || (data.version < 1 || data.version > 3))
             {
                 ShowFeedback("SAVE FILE NOT SUPPORTED");
                 return;
@@ -177,6 +195,7 @@ public class GtaKeralaGameManager : MonoBehaviour
                 player.TeleportTo(new Vector3(data.px, data.py, data.pz), Quaternion.Euler(0f, data.yaw, 0f));
 
             cash = Mathf.Max(0, data.cash);
+            snacks = data.version >= 3 ? Mathf.Clamp(data.snacks, 0, 999) : 0;
             if (environment)
             {
                 environment.SetTimeOfDay(data.timeOfDay);
