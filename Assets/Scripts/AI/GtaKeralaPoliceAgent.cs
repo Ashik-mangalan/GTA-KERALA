@@ -1,0 +1,54 @@
+using UnityEngine;
+
+[RequireComponent(typeof(Rigidbody), typeof(BoxCollider))]
+public class GtaKeralaPoliceAgent : MonoBehaviour
+{
+    [SerializeField, Min(1f)] float pursuitSpeed = 12f;
+    [SerializeField, Min(0.1f)] float acceleration = 7f;
+    [SerializeField, Min(0.1f)] float turnRate = 2.8f;
+    [SerializeField, Min(2f)] float stopDistance = 5.5f;
+
+    Rigidbody body;
+    Transform target;
+
+    void Awake()
+    {
+        body = GetComponent<Rigidbody>();
+        body.interpolation = RigidbodyInterpolation.Interpolate;
+        body.constraints |= RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+    }
+
+    public void Initialize(Transform chaseTarget)
+    {
+        target = chaseTarget;
+    }
+
+    public void SetTarget(Transform chaseTarget)
+    {
+        target = chaseTarget;
+    }
+
+    void FixedUpdate()
+    {
+        if (!target || !body) return;
+        Vector3 toTarget = target.position - transform.position;
+        toTarget.y = 0f;
+        float distance = toTarget.magnitude;
+        if (distance <= stopDistance)
+        {
+            Vector3 stoppedVelocity = Vector3.MoveTowards(body.velocity, Vector3.zero, acceleration * Time.fixedDeltaTime);
+            body.velocity = new Vector3(stoppedVelocity.x, body.velocity.y, stoppedVelocity.z);
+            return;
+        }
+
+        Vector3 direction = toTarget / Mathf.Max(0.01f, distance);
+        Quaternion desiredRotation = Quaternion.LookRotation(direction, Vector3.up);
+        body.MoveRotation(Quaternion.Slerp(body.rotation, desiredRotation, turnRate * Time.fixedDeltaTime));
+
+        float speedScale = Mathf.Clamp01((distance - stopDistance) / 12f);
+        Vector3 desiredVelocity = direction * pursuitSpeed * Mathf.Lerp(0.35f, 1f, speedScale);
+        Vector3 current = Vector3.ProjectOnPlane(body.velocity, Vector3.up);
+        Vector3 change = desiredVelocity - current;
+        body.AddForce(Vector3.ClampMagnitude(change, acceleration * Time.fixedDeltaTime), ForceMode.VelocityChange);
+    }
+}
