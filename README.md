@@ -35,6 +35,16 @@ A mobile-first 3D open-world game prototype set in Malavara, a fictional Kerala-
 - Conservative mobile performance defaults (60 FPS target, no MSAA or real-time shadows).
 - Day/night cycle and clear/monsoon/mist fog presets.
 
+## Android build workflow
+After Unity has generated the prototype and all five region scenes:
+1. Confirm Android Build Support, Android SDK & NDK Tools, and OpenJDK are installed through Unity Hub.
+2. Run **Tools → GTA KERALA → Android → Validate Android Build**. Resolve every issue reported in the Console.
+3. Run **Tools → GTA KERALA → Android → Build Development APK**.
+4. The build script selects Android, configures a unique package ID, IL2CPP and ARM64, registers the six expected scenes, and writes a development APK to `Build/Android/GTA-KERALA.apk`.
+5. Install the APK on a device and test controls, region transitions, saving/loading, traffic and performance. A successful build only proves that Unity produced a package; it does not prove these gameplay systems work correctly.
+
+The APK builder is an Editor utility. It has been added to source control but has not itself been compiled or run in Unity in this environment.
+
 ## Android build baseline
 - Switch Build Profile / Build Settings to Android.
 - Use ARM64 and IL2CPP for a release build.
