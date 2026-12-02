@@ -158,6 +158,12 @@ public class GtaKeralaVehicle : MonoBehaviour
         float impactSpeed = collision.relativeVelocity.magnitude;
         if (impactSpeed > 12f)
             condition = Mathf.Clamp(condition - (impactSpeed - 12f) * 1.1f, 0f, 100f);
+
+        if (driver && collision.collider.GetComponentInParent<GtaKeralaTrafficAgent>())
+        {
+            GtaKeralaWantedSystem wanted = FindObjectOfType<GtaKeralaWantedSystem>();
+            if (wanted) wanted.ReportIncident("Vehicle collision");
+        }
     }
 
 #if UNITY_EDITOR
