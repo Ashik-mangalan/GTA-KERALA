@@ -21,6 +21,8 @@ public class GtaKeralaVehicle : MonoBehaviour
 
     Rigidbody body;
     GtaKeralaTrafficAgent trafficAgent;
+    AudioSource engineAudio;
+    static AudioClip sharedEngineClip;
     Vector2 driveInput;
     bool boostHeld;
     GtaKeralaPlayerController driver;
@@ -34,6 +36,7 @@ public class GtaKeralaVehicle : MonoBehaviour
     {
         body = GetComponent<Rigidbody>();
         trafficAgent = GetComponent<GtaKeralaTrafficAgent>();
+        SetupEngineAudio();
         body.mass = Mathf.Max(body.mass, 900f);
         body.interpolation = RigidbodyInterpolation.Interpolate;
         body.constraints |= RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
@@ -61,6 +64,46 @@ public class GtaKeralaVehicle : MonoBehaviour
             exit.transform.localPosition = new Vector3(-2f, 0.5f, 0f);
             exitTransform = exit.transform;
         }
+    }
+
+
+    void Update()
+    {
+        if (!engineAudio) return;
+        if (driver)
+        {
+            if (!engineAudio.isPlaying) engineAudio.Play();
+            float speed = body ? body.velocity.magnitude : 0f;
+            engineAudio.pitch = Mathf.Lerp(0.78f, 1.75f, Mathf.Clamp01(speed / 26f));
+        }
+        else if (engineAudio.isPlaying) engineAudio.Stop();
+    }
+
+    void SetupEngineAudio()
+    {
+        if (!sharedEngineClip)
+        {
+            const int sampleRate = 22050;
+            float[] samples = new float[sampleRate];
+            for (int i = 0; i < samples.Length; i++)
+            {
+                float time = i / (float)sampleRate;
+                samples[i] = (Mathf.Sin(time * Mathf.PI * 2f * 72f) * 0.55f +
+                    Mathf.Sin(time * Mathf.PI * 2f * 144f) * 0.28f +
+                    Mathf.Sin(time * Mathf.PI * 2f * 216f) * 0.17f) * 0.35f;
+            }
+            sharedEngineClip = AudioClip.Create("GTA KERALA Engine Loop", samples.Length, 1, sampleRate, true);
+            sharedEngineClip.SetData(samples, 0);
+        }
+
+        engineAudio = gameObject.AddComponent<AudioSource>();
+        engineAudio.clip = sharedEngineClip;
+        engineAudio.loop = true;
+        engineAudio.playOnAwake = false;
+        engineAudio.spatialBlend = 1f;
+        engineAudio.minDistance = 4f;
+        engineAudio.maxDistance = 28f;
+        engineAudio.volume = 0.18f;
     }
 
     void CreateSimpleVisual()
@@ -135,6 +178,7 @@ public class GtaKeralaVehicle : MonoBehaviour
         driveInput = Vector2.zero;
         boostHeld = false;
         if (trafficAgent) trafficAgent.enabled = true;
+        if (engineAudio && engineAudio.isPlaying) engineAudio.Stop();
     }
 
     public void Refuel()
