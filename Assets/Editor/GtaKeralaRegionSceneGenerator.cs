@@ -118,6 +118,12 @@ public static class GtaKeralaRegionSceneGenerator
         MakePart(root.transform, "Regional Bus Shelter", PrimitiveType.Cube,
             new Vector3(11f,1.5f,-region.roadLength*.18f), new Vector3(5f,3f,2.5f), concrete, true);
 
+        string missionId = GetRegionMissionId(region.scene);
+        CreateRegionMissionMarker(root.transform, missionId,
+            new Vector3(-18f,.12f,region.roadLength*.28f));
+        CreateRegionResident(root.transform, GetResidentName(region.scene),
+            new Vector3(18f,1f,region.roadLength*.28f), GetResidentDialogue(region.scene));
+
         // A deterministic, low-poly roadside set gives every region a distinct silhouette.
         for (int i = 0; i < region.propCount; i++)
         {
@@ -170,6 +176,90 @@ public static class GtaKeralaRegionSceneGenerator
         RenderSettings.ambientLight = new Color(.48f,.48f,.48f);
     }
 
+
+
+    private static string GetRegionMissionId(string scene)
+    {
+        switch (scene)
+        {
+            case "Region_ThirumalaCoast": return "thirumala_coast_story";
+            case "Region_Nalloor": return "nalloor_paddy_story";
+            case "Region_KarthanIndustrial": return "karthan_freight_story";
+            case "Region_MeghavanHills": return "meghavan_hills_story";
+            default: return "aranyam_ranger_story";
+        }
+    }
+
+    private static string GetResidentName(string scene)
+    {
+        switch (scene)
+        {
+            case "Region_ThirumalaCoast": return "Harbour Elder - Kunjumon";
+            case "Region_Nalloor": return "Cooperative Manager - Sreedevi";
+            case "Region_KarthanIndustrial": return "Freight Supervisor - Shafi";
+            case "Region_MeghavanHills": return "Plantation Guide - Anjali";
+            default: return "Forest Ranger - Dev";
+        }
+    }
+
+    private static string[] GetResidentDialogue(string scene)
+    {
+        switch (scene)
+        {
+            case "Region_ThirumalaCoast":
+                return new[] { "Welcome to Thirumala Coast. The fishing boats return before sunset.",
+                    "The lighthouse has guided the local boats for generations.",
+                    "The Nalloor road follows the inland route. Watch for the junction signs." };
+            case "Region_Nalloor":
+                return new[] { "Welcome to Nalloor. These fields support many families.",
+                    "The cooperative helps local growers bring their harvest to market.",
+                    "The industrial belt is connected by the northern highway." };
+            case "Region_KarthanIndustrial":
+                return new[] { "This is the Karthan freight belt. Deliveries move through the terminal all day.",
+                    "Keep the loading lanes clear and follow the marked access road.",
+                    "The hill route begins beyond the northern junction." };
+            case "Region_MeghavanHills":
+                return new[] { "Welcome to Meghavan. Take the hill road slowly and enjoy the view.",
+                    "The plantations are spread across the slopes and valley roads.",
+                    "The forest route continues beyond the ridge." };
+            default:
+                return new[] { "Welcome to Aranyam. This station helps protect the forest region.",
+                    "Please stay on marked visitor routes and respect the local wildlife.",
+                    "The road back toward Veyrapuram follows the southern connection." };
+        }
+    }
+
+    private static void CreateRegionMissionMarker(Transform parent, string missionId, Vector3 position)
+    {
+        GameObject marker = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        marker.name = "Mission Marker - " + missionId;
+        marker.transform.SetParent(parent, false);
+        marker.transform.localPosition = position;
+        marker.transform.localScale = new Vector3(2.4f,.12f,2.4f);
+        Collider collider = marker.GetComponent<Collider>();
+        collider.isTrigger = true;
+        Rigidbody body = marker.AddComponent<Rigidbody>();
+        body.isKinematic = true;
+        body.useGravity = false;
+        marker.AddComponent<GtaKeralaMissionTrigger>().Configure(missionId, null);
+    }
+
+    private static void CreateRegionResident(Transform parent, string npcName, Vector3 position, string[] dialogue)
+    {
+        GameObject resident = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        resident.name = npcName;
+        resident.transform.SetParent(parent, false);
+        resident.transform.localPosition = position;
+        Collider visual = resident.GetComponent<Collider>();
+        if (visual) Object.DestroyImmediate(visual);
+        SphereCollider range = resident.AddComponent<SphereCollider>();
+        range.isTrigger = true;
+        range.radius = 3.2f;
+        Rigidbody body = resident.AddComponent<Rigidbody>();
+        body.isKinematic = true;
+        body.useGravity = false;
+        resident.AddComponent<GtaKeralaNpcInteraction>().Configure(npcName, dialogue);
+    }
 
     private static string GetNorthRegion(string scene)
     {
