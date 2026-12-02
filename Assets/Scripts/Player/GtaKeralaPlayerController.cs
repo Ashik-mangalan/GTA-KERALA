@@ -17,9 +17,11 @@ public class GtaKeralaPlayerController : MonoBehaviour
     GtaKeralaVehicle currentVehicle;
     GtaKeralaFollowCamera followCamera;
     GtaKeralaNpcInteraction nearbyNpc;
+    GtaKeralaServiceLocation nearbyService;
 
     public bool IsInVehicle => currentVehicle != null;
     public bool HasNearbyNpc => nearbyNpc != null;
+    public bool HasNearbyService => nearbyService != null;
     public Vector3 SavePosition => currentVehicle ? currentVehicle.transform.position : transform.position;
     public Quaternion SaveRotation => currentVehicle ? currentVehicle.transform.rotation : transform.rotation;
 
@@ -93,10 +95,12 @@ public class GtaKeralaPlayerController : MonoBehaviour
     }
 
     public void SetNearbyNpc(GtaKeralaNpcInteraction npc) { nearbyNpc = npc; }
+    public void SetNearbyService(GtaKeralaServiceLocation service) { nearbyService = service; }
 
     public void InteractNearby()
     {
         if (nearbyNpc) nearbyNpc.Interact();
+        else if (nearbyService) nearbyService.Interact();
         else InteractVehicle();
     }
 
