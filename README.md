@@ -57,3 +57,4 @@ The Editor menu creates the sample scene locally; generated scene files are not 
 - The introductory Veyrapuram campaign now has six sequential location objectives, including the market, fuel station and workshop.
 - A wanted-level system responds to traffic collisions, dispatches one or two pursuing police patrol cars, flashes emergency lights and gradually clears after the player avoids further incidents.
 - Player-driven vehicles now have a spatial engine loop whose pitch responds to speed; dispatched police vehicles use flashing lights and a spatial siren.
+- Four named resident characters provide district-specific dialogue in Old Town, Harbour, Downtown and Malavara Market.
