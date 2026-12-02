@@ -70,10 +70,9 @@ public class GtaKeralaTrafficAgent : MonoBehaviour
 
     bool IsStoppedBySignal(Vector3 travelDirection)
     {
-        GtaKeralaTrafficSignal[] signals = GtaKeralaTrafficSignal.ActiveSignals;
-        for (int i = 0; i < signals.Length; i++)
+        for (int i = 0; i < GtaKeralaTrafficSignal.ActiveSignalCount; i++)
         {
-            GtaKeralaTrafficSignal signal = signals[i];
+            GtaKeralaTrafficSignal signal = GtaKeralaTrafficSignal.GetActiveSignal(i);
             if (!signal) continue;
             Vector3 toSignal = signal.transform.position - transform.position;
             toSignal.y = 0f;
