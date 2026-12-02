@@ -95,6 +95,20 @@ public static class GtaKeralaProjectSetup
             new Vector3(8f, 0.1f, 8f), new Vector3(8f, 0.1f, -8f)
         }));
 
+        // Additional low-cost walkers populate the main pedestrian districts.
+        CreatePedestrian("Old Town Shopper", new Vector3(69f, 1f, -18f),
+            new Vector3[] { new Vector3(65f, 0.1f, -31f), new Vector3(79f, 0.1f, -31f),
+                new Vector3(79f, 0.1f, -17f), new Vector3(65f, 0.1f, -17f) });
+        CreatePedestrian("Downtown Commuter", new Vector3(-69f, 1f, -18f),
+            new Vector3[] { new Vector3(-79f, 0.1f, -31f), new Vector3(-65f, 0.1f, -31f),
+                new Vector3(-65f, 0.1f, -17f), new Vector3(-79f, 0.1f, -17f) });
+        CreatePedestrian("Harbour Walker", new Vector3(-69f, 1f, 30f),
+            new Vector3[] { new Vector3(-79f, 0.1f, 25f), new Vector3(-65f, 0.1f, 25f),
+                new Vector3(-65f, 0.1f, 39f), new Vector3(-79f, 0.1f, 39f) });
+        CreatePedestrian("Residential Walker", new Vector3(69f, 1f, 30f),
+            new Vector3[] { new Vector3(65f, 0.1f, 25f), new Vector3(79f, 0.1f, 25f),
+                new Vector3(79f, 0.1f, 39f), new Vector3(65f, 0.1f, 39f) });
+
         GameObject trafficCar = CreateCar(new Vector3(-100f, -0.05f, 0f), "Ambient Traffic Car", false);
         GtaKeralaTrafficAgent traffic = trafficCar.AddComponent<GtaKeralaTrafficAgent>();
         traffic.SetRoute(CreateRoute("Traffic Route", new Vector3[]
@@ -137,6 +151,18 @@ public static class GtaKeralaProjectSetup
         EditorSceneManager.SaveScene(scene, folder + "/GTAKerala_Prototype.unity");
         AssetDatabase.SaveAssets();
         EditorUtility.DisplayDialog("GTA KERALA", "Prototype scene created. Press Play to test movement, vehicle, NPC, traffic, mission, cash pickup, day/night and weather. Check the Console for setup issues.", "OK");
+    }
+
+    static GameObject CreatePedestrian(string pedestrianName, Vector3 spawn, Vector3[] route)
+    {
+        GameObject pedestrian = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        pedestrian.name = pedestrianName;
+        pedestrian.transform.position = spawn;
+        Collider visualCollider = pedestrian.GetComponent<Collider>();
+        if (visualCollider) Object.DestroyImmediate(visualCollider);
+        GtaKeralaPedestrianWalker walker = pedestrian.AddComponent<GtaKeralaPedestrianWalker>();
+        walker.SetWaypoints(CreateRoute(pedestrianName + " Route", route));
+        return pedestrian;
     }
 
     static GameObject CreateCar(Vector3 position, string objectName, bool drivable)
