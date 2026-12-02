@@ -11,20 +11,28 @@ public class GtaKeralaTrafficSignal : MonoBehaviour
     [SerializeField, Min(1f)] float amberDuration = 2f;
     [SerializeField, Min(0.5f)] float allRedDuration = 1f;
 
-    Renderer[] redLights;
-    Renderer[] amberLights;
-    Renderer[] greenLights;
+    Renderer[] horizontalRed;
+    Renderer[] horizontalAmber;
+    Renderer[] horizontalGreen;
+    Renderer[] verticalRed;
+    Renderer[] verticalAmber;
+    Renderer[] verticalGreen;
     Vector3 horizontalAxis = Vector3.right;
     float cycleOffset;
     float cycleLength;
     int displayedPhase = -1;
 
-    public void Configure(Vector3 axis, Renderer[] red, Renderer[] amber, Renderer[] green, float offset)
+    public void Configure(Vector3 axis,
+        Renderer[] hRed, Renderer[] hAmber, Renderer[] hGreen,
+        Renderer[] vRed, Renderer[] vAmber, Renderer[] vGreen, float offset)
     {
         horizontalAxis = axis.sqrMagnitude > 0.001f ? axis.normalized : Vector3.right;
-        redLights = red;
-        amberLights = amber;
-        greenLights = green;
+        horizontalRed = hRed;
+        horizontalAmber = hAmber;
+        horizontalGreen = hGreen;
+        verticalRed = vRed;
+        verticalAmber = vAmber;
+        verticalGreen = vGreen;
         cycleOffset = offset;
         cycleLength = (greenDuration + amberDuration + allRedDuration) * 2f;
         UpdateLights(true);
@@ -69,20 +77,21 @@ public class GtaKeralaTrafficSignal : MonoBehaviour
 
     void UpdateLights(bool force)
     {
-        if (redLights == null || amberLights == null || greenLights == null) return;
         int phase = GetPhase();
         if (!force && phase == displayedPhase) return;
         displayedPhase = phase;
 
-        bool redOn = phase == 2 || phase == 5;
-        bool amberOn = phase == 1 || phase == 4;
-        bool horizontalGreen = phase == 0;
-        bool verticalGreen = phase == 3;
+        bool horizontalGo = phase == 0;
+        bool horizontalAmberOn = phase == 1;
+        bool verticalGo = phase == 3;
+        bool verticalAmberOn = phase == 4;
 
-        // The two approaches in each group share the same phase.
-        SetGroup(redLights, redOn || amberOn || (!horizontalGreen && !verticalGreen));
-        SetGroup(amberLights, amberOn);
-        SetGroup(greenLights, horizontalGreen || verticalGreen);
+        SetGroup(horizontalRed, !horizontalGo && !horizontalAmberOn);
+        SetGroup(horizontalAmber, horizontalAmberOn);
+        SetGroup(horizontalGreen, horizontalGo);
+        SetGroup(verticalRed, !verticalGo && !verticalAmberOn);
+        SetGroup(verticalAmber, verticalAmberOn);
+        SetGroup(verticalGreen, verticalGo);
     }
 
     static void SetGroup(Renderer[] renderers, bool enabled)
