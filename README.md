@@ -57,6 +57,7 @@ The Editor menus create the prototype and region scenes locally; generated scene
 
 - The introductory campaign now has twelve sequential location objectives across Veyrapuram, Thirumala Coast, Nalloor, Karthan Industrial Belt, Meghavan Hills and Aranyam.
 - Five separate region greybox scenes are generated with additive scene streaming gates, resident dialogue, two basic traffic agents and two pedestrian walkers per region. Driven vehicles can travel through region gates with the player.
+- Each of the five regional story missions is completed by talking through the resident's full dialogue sequence; the mission marker remains active until the conversation is finished.
 - A wanted-level system responds to traffic collisions, dispatches one or two pursuing police patrol cars, flashes emergency lights and gradually clears after the player avoids further incidents.
 - Player-driven vehicles now have a spatial engine loop whose pitch responds to speed; dispatched police vehicles use flashing lights and a spatial siren.
 - Four named resident characters provide district-specific dialogue in Old Town, Harbour, Downtown and Malavara Market.
