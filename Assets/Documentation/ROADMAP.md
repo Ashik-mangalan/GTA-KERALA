@@ -7,7 +7,7 @@
 - [x] Procedural Veyrapuram greybox road/building layout with district-specific architecture.
 - [x] First-pass road infrastructure: sidewalks, raised kerbs, edge lines, junction zebra crossings, signal assemblies, stop lines, directional signs and two named bus shelters.
 - [x] First Veyrapuram landmarks: civic plaza clock tower, Old Town market gateway, Harbour beacon tower and Residential Green Park.
-- [x] Waypoint pedestrian and traffic prototypes.
+- [x] Waypoint pedestrian and traffic prototypes.\n- [x] Three ambient traffic vehicles: starter sedan, taxi and delivery van, using separate road loops.\n- [x] Basic forward obstacle detection and braking for traffic agents; full lane logic, junction priority and avoidance steering remain future work.
 - [x] Unity Editor scene generator.
 - [x] Three-stage Veyrapuram mission sequence with active objective markers and save/load progress.
 - [x] One resident NPC with proximity interaction and dialogue UI.\n- [x] Four additional ambient pedestrian walkers with district-specific waypoint loops (basic waypoint motion; no crowd avoidance yet).
