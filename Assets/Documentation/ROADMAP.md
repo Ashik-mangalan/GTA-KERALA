@@ -23,6 +23,7 @@
 - [x] Old Town automatic checkpoint save trigger.
 - [x] Cash pickup and JSON save/load.
 - [x] Day/night cycle and clear/monsoon/mist atmosphere presets.
+- [x] Lightweight monsoon rain particle effect that follows the player and is disabled outside monsoon weather.
 - [x] Mobile save/load controls and Android input setup correction.
 - [x] Pause menu with resume/save/load.
 - [x] Baseline mobile performance profile.
