@@ -50,7 +50,6 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
 
         CreateRoadInfrastructure(startX, startZ, width, depth);
         CreateTrafficSignalsAndSigns(startX, startZ);
-        CreateDistrictLandmarks(startX, startZ);
 
         for (int x = 0; x < blocksX - 1; x++)
         for (int z = 0; z < blocksZ - 1; z++)
@@ -60,6 +59,7 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
             CreateBlock(x, z, centerX, centerZ);
         }
 
+        CreateDistrictLandmarks(startX, startZ);
         if (createStreetLights) CreateLights(startX, startZ, width, depth);
         Random.state = previousRandomState;
     }
@@ -72,14 +72,18 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
         CreatePart(district + " Pavement " + x + "-" + z, PrimitiveType.Cube,
             new Vector3(centerX, 0.04f, centerZ), new Vector3(plotSize, 0.18f, plotSize), pavement);
 
-        int buildingCount = Random.Range(2, 5);
+        bool landmarkBlock = (x == 0 && z == 0) || (x == 2 && z == 0) ||
+            (x == 0 && z == 2) || (x == 2 && z == 2);
+        int buildingCount = landmarkBlock ? 1 : Random.Range(2, 5);
         for (int i = 0; i < buildingCount; i++)
         {
             float sx = Random.Range(7f, 13f);
             float sz = Random.Range(7f, 13f);
             float height = GetBuildingHeight(district);
-            float localX = Random.Range(-plotSize * 0.28f, plotSize * 0.28f);
-            float localZ = Random.Range(-plotSize * 0.28f, plotSize * 0.28f);
+            float localX = landmarkBlock ? plotSize * 0.31f :
+                Random.Range(-plotSize * 0.28f, plotSize * 0.28f);
+            float localZ = landmarkBlock ? plotSize * 0.31f :
+                Random.Range(-plotSize * 0.28f, plotSize * 0.28f);
             Color facade = GetFacadeColor(district);
             Vector3 buildingPosition = new Vector3(centerX + localX, 0.18f + height * 0.5f, centerZ + localZ);
             CreatePart(district + " Building " + x + "-" + z + "-" + i, PrimitiveType.Cube,
@@ -98,7 +102,7 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
 
         if (district == "RESIDENTIAL" || district == "OLD TOWN")
             CreateStreetTree(new Vector3(centerX + plotSize * 0.32f, 0f, centerZ + plotSize * 0.3f));
-        if (district == "HARBOUR")
+        if (district == "HARBOUR" && !(x == 0 && z == 2))
             CreatePart("Harbour Warehouse", PrimitiveType.Cube,
                 new Vector3(centerX, 3.8f, centerZ), new Vector3(13f, 7.5f, 12f),
                 new Color(0.42f, 0.48f, 0.48f));
