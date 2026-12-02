@@ -337,41 +337,89 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
         Color amber = new Color(0.95f, 0.58f, 0.08f);
         Color green = new Color(0.12f, 0.62f, 0.24f);
 
-        // Signal assemblies at the nine central junctions; visual prototype only.
+        // Timed signals at the central junctions. Horizontal and vertical traffic
+        // receive separate phases; traffic agents read the same controller state.
         for (int x = 1; x < blocksX - 1; x++)
         for (int z = 1; z < blocksZ - 1; z++)
         {
             float roadX = startX + x * blockSpacing;
             float roadZ = startZ + z * blockSpacing;
-            for (int corner = 0; corner < 2; corner++)
+            GameObject signalRoot = new GameObject("Timed Traffic Signal - " + x + "-" + z);
+            signalRoot.transform.SetParent(transform, false);
+            signalRoot.transform.localPosition = new Vector3(roadX, 0f, roadZ);
+
+            Renderer[] hRed = new Renderer[2];
+            Renderer[] hAmber = new Renderer[2];
+            Renderer[] hGreen = new Renderer[2];
+            Renderer[] vRed = new Renderer[2];
+            Renderer[] vAmber = new Renderer[2];
+            Renderer[] vGreen = new Renderer[2];
+
+            for (int side = -1; side <= 1; side += 2)
             {
-                float sideX = corner == 0 ? -1f : 1f;
-                Vector3 basePosition = new Vector3(
-                    roadX + sideX * (roadWidth * 0.5f + 0.65f), 0f,
-                    roadZ - roadWidth * 0.5f - 0.65f);
+                Vector3 horizontalPole = new Vector3(side * (roadWidth * 0.5f + 0.65f), 0f,
+                    -roadWidth * 0.5f - 0.65f);
                 CreatePart("Traffic Signal Pole", PrimitiveType.Cylinder,
-                    basePosition + Vector3.up * 2.25f,
+                    new Vector3(roadX, 2.25f, roadZ) + horizontalPole,
                     new Vector3(0.12f, 2.25f, 0.12f), pole, false);
                 CreatePart("Traffic Signal Housing", PrimitiveType.Cube,
-                    basePosition + new Vector3(0f, 4.55f, 0f),
+                    new Vector3(roadX, 4.55f, roadZ) + horizontalPole,
                     new Vector3(0.52f, 1.45f, 0.34f), pole, false);
-                CreatePart("Traffic Light Red", PrimitiveType.Sphere,
-                    basePosition + new Vector3(0f, 5.05f, -0.19f),
-                    Vector3.one * 0.27f, red, false);
-                CreatePart("Traffic Light Amber", PrimitiveType.Sphere,
-                    basePosition + new Vector3(0f, 4.55f, -0.19f),
-                    Vector3.one * 0.27f, amber, false);
-                CreatePart("Traffic Light Green", PrimitiveType.Sphere,
-                    basePosition + new Vector3(0f, 4.05f, -0.19f),
-                    Vector3.one * 0.27f, green, false);
+                int index = side < 0 ? 0 : 1;
+                hRed[index] = CreateSignalLamp("Horizontal Red", new Vector3(roadX, 5.05f, roadZ) + horizontalPole + new Vector3(0f, 0f, -0.19f), red);
+                hAmber[index] = CreateSignalLamp("Horizontal Amber", new Vector3(roadX, 4.55f, roadZ) + horizontalPole + new Vector3(0f, 0f, -0.19f), amber);
+                hGreen[index] = CreateSignalLamp("Horizontal Green", new Vector3(roadX, 4.05f, roadZ) + horizontalPole + new Vector3(0f, 0f, -0.19f), green);
+
+                Vector3 verticalPole = new Vector3(-roadWidth * 0.5f - 0.65f, 0f,
+                    side * (roadWidth * 0.5f + 0.65f));
+                CreatePart("Traffic Signal Pole", PrimitiveType.Cylinder,
+                    new Vector3(roadX, 2.25f, roadZ) + verticalPole,
+                    new Vector3(0.12f, 2.25f, 0.12f), pole, false);
+                CreatePart("Traffic Signal Housing", PrimitiveType.Cube,
+                    new Vector3(roadX, 4.55f, roadZ) + verticalPole,
+                    new Vector3(0.52f, 1.45f, 0.34f), pole, false);
+                vRed[index] = CreateSignalLamp("Vertical Red", new Vector3(roadX, 5.05f, roadZ) + verticalPole + new Vector3(0f, 0f, -0.19f), red);
+                vAmber[index] = CreateSignalLamp("Vertical Amber", new Vector3(roadX, 4.55f, roadZ) + verticalPole + new Vector3(0f, 0f, -0.19f), amber);
+                vGreen[index] = CreateSignalLamp("Vertical Green", new Vector3(roadX, 4.05f, roadZ) + verticalPole + new Vector3(0f, 0f, -0.19f), green);
             }
+
+            GtaKeralaTrafficSignal controller = signalRoot.AddComponent<GtaKeralaTrafficSignal>();
+            controller.Configure(Vector3.right, hRed, hAmber, hGreen, vRed, vAmber, vGreen,
+                (x * 3f + z * 5f) % 12f);
+
             CreateStopLine(new Vector3(roadX, 0.065f, roadZ - roadWidth * 0.5f + 1.15f), true);
             CreateStopLine(new Vector3(roadX - roadWidth * 0.5f + 1.15f, 0.065f, roadZ), false);
         }
 
-        // Fictional directional signs at the city approaches.
         CreateRoadSign(new Vector3(startX - 2f, 0f, 0f), "DOWNTOWN", "OLD TOWN");
         CreateRoadSign(new Vector3(-startX + 2f, 0f, 0f), "HARBOUR", "VEYRA CENTRAL");
+    }
+
+    Renderer CreateSignalLamp(string lampName, Vector3 localPosition, Color color)
+    {
+        GameObject lamp = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        lamp.name = lampName;
+        lamp.transform.SetParent(transform, false);
+        lamp.transform.localPosition = localPosition;
+        lamp.transform.localScale = Vector3.one * 0.27f;
+        Collider collider = lamp.GetComponent<Collider>();
+        if (collider) DestroyImmediate(collider);
+
+        int key = color.GetHashCode();
+        if (!materials.TryGetValue(key, out Material material))
+        {
+            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (shader == null) shader = Shader.Find("Standard");
+            if (shader != null)
+            {
+                material = new Material(shader) { color = color };
+                materials[key] = material;
+                ownedMaterials.Add(material);
+            }
+        }
+        Renderer lampRenderer = lamp.GetComponent<Renderer>();
+        if (material) lampRenderer.sharedMaterial = material;
+        return lampRenderer;
     }
 
     void CreateStopLine(Vector3 position, bool horizontal)
