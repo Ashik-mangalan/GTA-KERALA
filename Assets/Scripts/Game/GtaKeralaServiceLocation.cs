@@ -67,6 +67,11 @@ public class GtaKeralaServiceLocation : MonoBehaviour
         GtaKeralaGameManager manager = GtaKeralaGameManager.Instance;
         switch (serviceType)
         {
+            case GtaKeralaServiceType.Information:
+                if (manager) manager.HealPlayer(100);
+                ShowMessage("Clinic services available. Health restored.");
+                break;
+
             case GtaKeralaServiceType.Market:
                 if (manager) manager.TryBuySnack(25);
                 break;
