@@ -161,7 +161,6 @@ public static class GtaKeralaProjectSetup
         }
         return points;
     }
-}
 
     [MenuItem("Tools/GTA KERALA/Validate Prototype Scene")]
     public static void ValidatePrototypeScene()
@@ -184,3 +183,5 @@ public static class GtaKeralaProjectSetup
             EditorUtility.DisplayDialog("GTA KERALA Validation", errors + " issue(s) found. See the Console for details.", "OK");
         }
     }
+
+}
