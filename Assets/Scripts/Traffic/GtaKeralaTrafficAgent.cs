@@ -15,6 +15,7 @@ public class GtaKeralaTrafficAgent : MonoBehaviour
     [SerializeField, Min(0.1f)] float detectionDistance = 8f;
     [SerializeField, Min(0.1f)] float detectionRadius = 0.7f;
     [SerializeField] LayerMask obstacleMask = ~0;
+    [SerializeField, Min(2f)] float signalLookAhead = 13f;
 
     Rigidbody body;
     int waypointIndex;
@@ -56,14 +57,32 @@ public class GtaKeralaTrafficAgent : MonoBehaviour
         Quaternion desiredRotation = Quaternion.LookRotation(desiredDirection, Vector3.up);
         body.MoveRotation(Quaternion.Slerp(body.rotation, desiredRotation, turnSpeed * Time.fixedDeltaTime));
 
+        bool signalStop = IsStoppedBySignal(desiredDirection);
         bool blocked = IsPathBlocked();
-        float targetSpeed = blocked ? 0f : cruiseSpeed;
+        float targetSpeed = blocked || signalStop ? 0f : cruiseSpeed;
         Vector3 desiredVelocity = desiredDirection * targetSpeed;
         Vector3 currentVelocity = Vector3.ProjectOnPlane(body.velocity, Vector3.up);
         Vector3 velocityChange = desiredVelocity - currentVelocity;
-        float response = blocked ? braking : acceleration;
+        float response = blocked || signalStop ? braking : acceleration;
         body.AddForce(Vector3.ClampMagnitude(velocityChange, response * Time.fixedDeltaTime),
             ForceMode.VelocityChange);
+    }
+
+    bool IsStoppedBySignal(Vector3 travelDirection)
+    {
+        GtaKeralaTrafficSignal[] signals = GtaKeralaTrafficSignal.ActiveSignals;
+        for (int i = 0; i < signals.Length; i++)
+        {
+            GtaKeralaTrafficSignal signal = signals[i];
+            if (!signal) continue;
+            Vector3 toSignal = signal.transform.position - transform.position;
+            toSignal.y = 0f;
+            float distance = toSignal.magnitude;
+            if (distance < 2.5f || distance > signalLookAhead) continue;
+            if (Vector3.Dot(travelDirection, toSignal.normalized) < 0.72f) continue;
+            if (!signal.IsGreenFor(travelDirection)) return true;
+        }
+        return false;
     }
 
     bool IsPathBlocked()
