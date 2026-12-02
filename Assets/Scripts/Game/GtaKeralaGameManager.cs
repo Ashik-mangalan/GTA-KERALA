@@ -15,6 +15,7 @@ public class GtaKeralaGameManager : MonoBehaviour
 
     int cash;
     int snacks;
+    int health = 100;
     Text statusText;
     Text missionText;
     string feedback;
@@ -23,11 +24,12 @@ public class GtaKeralaGameManager : MonoBehaviour
     [Serializable]
     class SaveData
     {
-        public int version = 4;
+        public int version = 5;
         public float px, py, pz;
         public float yaw;
         public int cash;
         public int snacks;
+        public int health;
         public bool vehicleStateSaved;
         public float vehicleFuel;
         public float vehicleCondition;
@@ -40,6 +42,7 @@ public class GtaKeralaGameManager : MonoBehaviour
 
     public int Cash => cash;
     public int Snacks => snacks;
+    public int Health => health;
     public string SavePath => Path.Combine(Application.persistentDataPath, "gta_kerala_save.json");
 
     void Awake()
@@ -62,7 +65,7 @@ public class GtaKeralaGameManager : MonoBehaviour
     {
         if (statusText)
         {
-            string status = "MALAVARA   ₹" + cash.ToString("N0") + "   SNACKS " + snacks +
+            string status = "MALAVARA   ₹" + cash.ToString("N0") + "   SNACKS " + snacks + "   HP " + health + "%"+
                 "   " + (environment ? environment.WeatherName : "CLEAR");
             if (player && player.CurrentVehicle)
                 status += "   FUEL " + Mathf.RoundToInt(player.CurrentVehicle.FuelPercent) + "%" +
@@ -138,6 +141,35 @@ public class GtaKeralaGameManager : MonoBehaviour
         return true;
     }
 
+    public void HealPlayer(int amount)
+    {
+        int before = health;
+        health = Mathf.Clamp(health + Mathf.Max(0, amount), 0, 100);
+        ShowFeedback(health > before ? "HEALTH RESTORED  •  " + health + "%" : "HEALTH ALREADY FULL");
+    }
+
+    public bool UseSnack()
+    {
+        if (snacks <= 0) { ShowFeedback("NO SNACKS IN INVENTORY"); return false; }
+        if (health >= 100) { ShowFeedback("HEALTH ALREADY FULL"); return false; }
+        snacks--;
+        HealPlayer(25);
+        ShowFeedback("SNACK USED  •  HEALTH " + health + "%");
+        return true;
+    }
+
+    public void TakeDamage(int amount)
+    {
+        health = Mathf.Clamp(health - Mathf.Max(0, amount), 0, 100);
+        ShowFeedback("HEALTH " + health + "%");
+        if (health == 0)
+        {
+            health = 100;
+            if (player) player.TeleportTo(new Vector3(0f, 1f, -3f), Quaternion.identity);
+            ShowFeedback("RECOVERED AT VEYRAPURAM CLINIC  •  HEALTH RESTORED", 4f);
+        }
+    }
+
     public bool TryBuySnack(int price)
     {
         if (snacks >= 999)
@@ -170,6 +202,7 @@ public class GtaKeralaGameManager : MonoBehaviour
             yaw = rotation.eulerAngles.y,
             cash = cash,
             snacks = snacks,
+            health = health,
             vehicleStateSaved = player.CurrentVehicle != null,
             vehicleFuel = player.CurrentVehicle ? player.CurrentVehicle.FuelPercent : 100f,
             vehicleCondition = player.CurrentVehicle ? player.CurrentVehicle.ConditionPercent : 100f,
@@ -205,7 +238,7 @@ public class GtaKeralaGameManager : MonoBehaviour
         try
         {
             SaveData data = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePath));
-            if (data == null || (data.version < 1 || data.version > 4))
+            if (data == null || (data.version < 1 || data.version > 5))
             {
                 ShowFeedback("SAVE FILE NOT SUPPORTED");
                 return;
@@ -221,6 +254,7 @@ public class GtaKeralaGameManager : MonoBehaviour
 
             cash = Mathf.Max(0, data.cash);
             snacks = data.version >= 3 ? Mathf.Clamp(data.snacks, 0, 999) : 0;
+            health = data.version >= 5 ? Mathf.Clamp(data.health, 1, 100) : 100;
             if (environment)
             {
                 environment.SetTimeOfDay(data.timeOfDay);
