@@ -11,6 +11,7 @@ A mobile-first 3D open-world game prototype set in Malavara, a fictional Kerala-
 6. Run **Tools → GTA KERALA → Create Prototype Scene**.
 7. Open `Assets/Scenes/GTAKerala_Prototype.unity` and press Play.
 8. Run **Tools → GTA KERALA → World → Generate Five Region Blockouts** to generate the five additional region scenes and register them in Build Settings. The generator returns the Editor to the prototype scene.
+9. Run **Tools → GTA KERALA → World → Validate Region Scene Setup** to check that all six scenes are present and enabled in Build Settings.
 
 ## Prototype features in source
 - Third-person CharacterController movement and follow camera.
