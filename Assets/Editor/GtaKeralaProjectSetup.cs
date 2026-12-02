@@ -88,6 +88,7 @@ public static class GtaKeralaProjectSetup
         pedestrian.name = "Ambient Pedestrian";
         pedestrian.transform.position = new Vector3(-6f, 1f, -8f);
         Object.DestroyImmediate(pedestrian.GetComponent<CapsuleCollider>());
+        AddPedestrianCollision(pedestrian);
         GtaKeralaPedestrianWalker walker = pedestrian.AddComponent<GtaKeralaPedestrianWalker>();
         walker.SetWaypoints(CreateRoute("Pedestrian Route", new Vector3[]
         {
@@ -308,6 +309,17 @@ public static class GtaKeralaProjectSetup
         renderer.sharedMaterial = paint;
     }
 
+    static void AddPedestrianCollision(GameObject pedestrian)
+    {
+        CapsuleCollider capsule = pedestrian.AddComponent<CapsuleCollider>();
+        capsule.height = 1.8f;
+        capsule.radius = 0.28f;
+        Rigidbody body = pedestrian.AddComponent<Rigidbody>();
+        body.isKinematic = true;
+        body.useGravity = false;
+        body.interpolation = RigidbodyInterpolation.Interpolate;
+    }
+
     static GameObject CreatePedestrian(string pedestrianName, Vector3 spawn, Vector3[] route)
     {
         GameObject pedestrian = GameObject.CreatePrimitive(PrimitiveType.Capsule);
@@ -315,6 +327,7 @@ public static class GtaKeralaProjectSetup
         pedestrian.transform.position = spawn;
         Collider visualCollider = pedestrian.GetComponent<Collider>();
         if (visualCollider) Object.DestroyImmediate(visualCollider);
+        AddPedestrianCollision(pedestrian);
         GtaKeralaPedestrianWalker walker = pedestrian.AddComponent<GtaKeralaPedestrianWalker>();
         walker.SetWaypoints(CreateRoute(pedestrianName + " Route", route));
         return pedestrian;
