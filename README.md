@@ -19,7 +19,7 @@ A mobile-first 3D open-world game prototype set in Malavara, a fictional Kerala-
 - District-specific greybox architecture: taller Downtown offices, compact Old Town shopfronts and awnings, Harbour warehouse forms, residential facades and tropical street trees.
 - First-pass road infrastructure: continuous sidewalks, raised kerbs, road-edge lines, zebra crossings, central-junction traffic signal assemblies, stop lines, directional road signs and named Veyra Central / Old Town Link bus shelters.
 - District landmarks: Veyrapuram Civic Plaza clock tower, Old Town Market Gateway, Harbour Beacon Tower and Residential Green Park.\n- City services and businesses: Community Clinic frontage, Malavara Market storefront row, Veyra Fuels forecourt with pump props, and Veyra Auto Works service bays (visual prototypes; gameplay interactions are not connected yet).
-- Five ambient pedestrian characters across the prototype city (one interaction NPC plus four waypoint walkers), alongside the traffic prototype.
+- Five ambient pedestrian characters across the prototype city (one interaction NPC plus four waypoint walkers), alongside three traffic vehicles (sedan, taxi and delivery van) on separate route loops. Traffic agents have basic forward obstacle detection and braking; advanced junction and lane behaviour is not yet implemented.
 - Three-stage Veyrapuram mission sequence with one active objective marker at a time.
 - Resident NPC interaction with a short branching-through-lines dialogue sequence.
 - Objective navigation HUD showing direction and approximate distance.
