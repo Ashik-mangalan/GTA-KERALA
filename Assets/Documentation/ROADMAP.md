@@ -16,7 +16,7 @@
 - [x] Timed horizontal/vertical junction signals with amber and all-red phases; traffic agents stop for red and amber.
 - [x] Pedestrian obstacle probes with simple left/right sidestep steering and stop behaviour when both sides are blocked.
 - [x] Unity Editor scene generator.
-- [x] Six-stage Veyrapuram introductory mission sequence with active objective markers and save/load progress.
+- [x] Twelve-stage introductory campaign: six Veyrapuram objectives, a Coast gateway, and one location objective in each of five additional regions.
 - [x] Police wanted-level HUD, traffic-collision incident reporting, one/two patrol dispatch, flashing emergency lights, spatial siren audio and timed wanted-level decay.
 - [x] Procedural spatial engine loop for player-driven vehicles with speed-linked pitch.
 - [x] Four resident NPCs with proximity interaction and district-specific dialogue UI.
@@ -38,7 +38,9 @@
 - [x] Community Clinic proximity interaction with local service information.
 
 - [x] Five separate region greybox scene generators for Thirumala Coast, Nalloor, Karthan Industrial Belt, Meghavan Hills and Aranyam.
-- [x] Region transition gate and additive scene streaming source; region scenes are registered in Build Settings by the editor generator.
+- [x] Region transition gates and additive scene streaming source; prototype and region scenes are registered in Build Settings.
+- [x] Region-specific resident dialogue and sequential regional story objective markers.
+- [x] Version 6 save data records the active streamed region for scene-aware restore.
 
 ## Next production milestones
 1. Open in Unity 6 URP, resolve package and compile errors, generate the Veyrapuram prototype and five region scenes, then run Play Mode. Validate region gates and unload/reload behaviour before treating streaming as production-ready.
@@ -46,7 +48,7 @@
 3. Replace primitive placeholder art with original optimized Malavara assets and animations.
 4. Expand district blockout with detailed storefront signs, lane-specific markings, junction turn lanes and a more varied road hierarchy.
 5. Upgrade traffic with lane-aware steering, junction turning, safe passing and pedestrian-crossing priority.
-6. Expand the market inventory and add more mission types with NPC-driven story objectives.
+6. Convert location objectives into NPC-driven missions with dialogue choices, mission states, and region-specific rewards.
 7. Expand NPC dialogue, pedestrian crowd navigation and road rules; add vehicle audio and mission-specific characters.
 8. Add weather visuals, monsoon rain, wet-road material response, audio ambience and more detailed lighting.
 9. Expand Veyrapuram into named sub-districts, then add the remaining five regions only after performance targets are met.
