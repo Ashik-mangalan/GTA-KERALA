@@ -18,6 +18,7 @@ public class GtaKeralaPlayerController : MonoBehaviour
     GtaKeralaFollowCamera followCamera;
     GtaKeralaNpcInteraction nearbyNpc;
     GtaKeralaServiceLocation nearbyService;
+    float nextCollisionDamageTime;
 
     public bool IsInVehicle => currentVehicle != null;
     public bool HasNearbyNpc => nearbyNpc != null;
@@ -43,6 +44,7 @@ public class GtaKeralaPlayerController : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.E)) InteractVehicle();
             if (Input.GetKeyDown(KeyCode.F)) InteractNearby();
+        if (Input.GetKeyDown(KeyCode.H)) { GtaKeralaGameManager manager = GtaKeralaGameManager.Instance; if (manager) manager.UseSnack(); }
             return;
         }
 #else
@@ -138,6 +140,16 @@ public class GtaKeralaPlayerController : MonoBehaviour
     {
         GtaKeralaVehicle vehicle = FindNearbyServiceVehicle(10f);
         if (vehicle) vehicle.RestoreSavedState(fuel, condition);
+    }
+
+    void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        if (Time.time < nextCollisionDamageTime || !hit.collider) return;
+        bool hitVehicle = hit.collider.GetComponentInParent<GtaKeralaTrafficAgent>() != null ||
+            hit.collider.GetComponentInParent<GtaKeralaVehicle>() != null;
+        if (!hitVehicle) return;
+        nextCollisionDamageTime = Time.time + 1.25f;
+        if (GtaKeralaGameManager.Instance) GtaKeralaGameManager.Instance.TakeDamage(8);
     }
 
     public void InteractVehicle()
