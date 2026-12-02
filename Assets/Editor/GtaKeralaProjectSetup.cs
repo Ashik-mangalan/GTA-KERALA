@@ -496,11 +496,12 @@ public static class GtaKeralaProjectSetup
         if (Object.FindObjectsOfType<GtaKeralaTrafficSignal>().Length < 9) { Debug.LogError("GTA KERALA: Expected nine timed junction signal controllers."); errors++; }
         if (Object.FindObjectsOfType<GtaKeralaServiceLocation>().Length < 4) { Debug.LogError("GTA KERALA: Expected four interactive service locations."); errors++; }
         if (Object.FindObjectsOfType<GtaKeralaPedestrianWalker>().Length < 5) { Debug.LogError("GTA KERALA: Expected five ambient pedestrian walkers."); errors++; }
+        if (Object.FindObjectsOfType<GtaKeralaNpcInteraction>().Length < 4) { Debug.LogError("GTA KERALA: Expected four resident dialogue characters."); errors++; }
 
         if (errors == 0)
         {
             Debug.Log("GTA KERALA validation passed: core prototype components are present. This does not replace Play Mode or Android testing.");
-            EditorUtility.DisplayDialog("GTA KERALA Validation", "Core prototype systems found, including six drivable vehicle types, six traffic agents, nine timed junction signals, six mission objectives, four service locations and the wanted system. Now test Play Mode and an Android build.", "OK");
+            EditorUtility.DisplayDialog("GTA KERALA Validation", "Core prototype systems found, including six drivable vehicle types, six traffic agents, nine timed junction signals, six mission objectives, four service locations, four resident dialogue characters and the wanted system. Now test Play Mode and an Android build.", "OK");
         }
         else
         {
