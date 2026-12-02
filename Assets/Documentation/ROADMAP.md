@@ -4,6 +4,7 @@
 - [x] Third-person player movement and follow camera.
 - [x] Runtime Android HUD with joystick, look drag, run, jump and vehicle interaction.
 - [x] Arcade vehicle prototype with enter/exit.
+- [x] Six traffic vehicle types can be taken over and driven; AI resumes when the player exits.
 - [x] Procedural Veyrapuram greybox road/building layout with district-specific architecture.
 - [x] First-pass road infrastructure: sidewalks, raised kerbs, edge lines, junction zebra crossings, signal assemblies, stop lines, directional signs and two named bus shelters.
 - [x] First Veyrapuram landmarks: civic plaza clock tower, Old Town market gateway, Harbour beacon tower and Residential Green Park.
@@ -28,6 +29,8 @@
 - [x] Runtime Veyrapuram schematic world map with live player and active-objective markers.
 - [x] Persistent settings menu for graphics presets, shadows, master volume and camera-look sensitivity.
 - [x] Interactive Malavara Market snack purchase with cash deduction and save-persistent snack inventory.
+- [x] Player health, vehicle-collision damage, snack-based recovery, clinic healing and respawn recovery.
+- [x] Mission completion cash rewards and persistent player health.
 - [x] Vehicle fuel consumption, refuelling at Veyra Fuels, collision-based condition loss and repairs at Veyra Auto Works.
 - [x] Community Clinic proximity interaction with local service information.
 
