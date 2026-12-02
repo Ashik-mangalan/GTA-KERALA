@@ -95,6 +95,12 @@ public static class GtaKeralaRegionSceneGenerator
             northScene, new Vector3(0f,1f,GetRegionLength(northScene)*.42f));
         CreatePortal(root.transform, "Southbound Region Gate", new Vector3(0f,1f,region.roadLength*.48f),
             southScene, new Vector3(0f,1f,-GetRegionLength(southScene)*.42f));
+        if (region.scene == "Region_ThirumalaCoast")
+            CreatePortal(root.transform, "Veyrapuram City Gate", new Vector3(42f,1f,0f),
+                "GTAKerala_Prototype", new Vector3(112f,1f,96f));
+        if (region.scene == "Region_Aranyam")
+            CreatePortal(root.transform, "Veyrapuram City Gate", new Vector3(-42f,1f,0f),
+                "GTAKerala_Prototype", new Vector3(-112f,1f,-96f));
 
         for (int i = 0; i < 12; i++)
         {
@@ -162,13 +168,6 @@ public static class GtaKeralaRegionSceneGenerator
         sunObject.transform.rotation = Quaternion.Euler(48f,-32f,0f);
         RenderSettings.sun = sun;
         RenderSettings.ambientLight = new Color(.48f,.48f,.48f);
-        GameObject cameraObject = new GameObject("Region Preview Camera");
-        Camera camera = cameraObject.AddComponent<Camera>();
-        camera.tag = "MainCamera";
-        camera.transform.position = new Vector3(0f,95f,-region.roadLength*.42f);
-        camera.transform.rotation = Quaternion.Euler(62f,0f,0f);
-        camera.fieldOfView = 58f;
-        cameraObject.AddComponent<AudioListener>();
     }
 
 
@@ -233,6 +232,10 @@ public static class GtaKeralaRegionSceneGenerator
             bool exists = scenes.Exists(item => item.path == path);
             if (!exists) scenes.Add(new EditorBuildSettingsScene(path, true));
         }
+        string prototypePath = "Assets/Scenes/GTAKerala_Prototype.unity";
+        if (AssetDatabase.LoadAssetAtPath<SceneAsset>(prototypePath) &&
+            !scenes.Exists(item => item.path == prototypePath))
+            scenes.Insert(0, new EditorBuildSettingsScene(prototypePath, true));
         EditorBuildSettings.scenes = scenes.ToArray();
     }
 
