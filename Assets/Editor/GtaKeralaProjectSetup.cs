@@ -101,6 +101,20 @@ public static class GtaKeralaProjectSetup
             new Vector3(120f, 0.1f, 48f), new Vector3(-120f, 0.1f, 48f)
         }));
 
+        GameObject checkpoint = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        checkpoint.name = "Old Town Auto Checkpoint";
+        checkpoint.transform.position = new Vector3(32f, 0.12f, 0f);
+        checkpoint.transform.localScale = new Vector3(3.2f, 0.08f, 3.2f);
+        Collider checkpointVisualCollider = checkpoint.GetComponent<Collider>();
+        if (checkpointVisualCollider) Object.DestroyImmediate(checkpointVisualCollider);
+        SphereCollider checkpointTrigger = checkpoint.AddComponent<SphereCollider>();
+        checkpointTrigger.isTrigger = true;
+        checkpointTrigger.radius = 2.5f;
+        Rigidbody checkpointBody = checkpoint.AddComponent<Rigidbody>();
+        checkpointBody.isKinematic = true;
+        checkpointBody.useGravity = false;
+        checkpoint.AddComponent<GtaKeralaCheckpoint>();
+
         CreateMissionMarker("Old Town Mission Marker", "veyrapuram_first_visit",
             new Vector3(48f, 0.12f, 0f), missions);
         CreateMissionMarker("Harbour Mission Marker", "veyrapuram_harbour_visit",
