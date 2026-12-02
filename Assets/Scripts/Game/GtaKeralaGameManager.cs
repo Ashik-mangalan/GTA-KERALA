@@ -140,6 +140,11 @@ public class GtaKeralaGameManager : MonoBehaviour
 
     public bool TryBuySnack(int price)
     {
+        if (snacks >= 999)
+        {
+            ShowFeedback("SNACK INVENTORY FULL");
+            return false;
+        }
         if (!TrySpendCash(price, "SNACK PURCHASED")) return false;
         snacks = Mathf.Min(snacks + 1, 999);
         ShowFeedback("SNACK PURCHASED  •  SNACKS " + snacks);
