@@ -111,10 +111,28 @@ public static class GtaKeralaProjectSetup
 
         GameObject trafficCar = CreateCar(new Vector3(-100f, -0.05f, 0f), "Ambient Traffic Car", false);
         GtaKeralaTrafficAgent traffic = trafficCar.AddComponent<GtaKeralaTrafficAgent>();
-        traffic.SetRoute(CreateRoute("Traffic Route", new Vector3[]
+        traffic.SetRoute(CreateRoute("Traffic Route - Central Avenue", new Vector3[]
         {
             new Vector3(-120f, 0.1f, 0f), new Vector3(120f, 0.1f, 0f),
             new Vector3(120f, 0.1f, 48f), new Vector3(-120f, 0.1f, 48f)
+        }));
+
+        GameObject taxiCar = CreateCar(new Vector3(110f, -0.05f, -48f), "Veyrapuram Taxi", false);
+        SetCarPaint(taxiCar, new Color(0.82f, 0.68f, 0.16f));
+        GtaKeralaTrafficAgent taxiTraffic = taxiCar.AddComponent<GtaKeralaTrafficAgent>();
+        taxiTraffic.SetRoute(CreateRoute("Traffic Route - Old Town Road", new Vector3[]
+        {
+            new Vector3(120f, 0.1f, -48f), new Vector3(-120f, 0.1f, -48f),
+            new Vector3(-120f, 0.1f, 0f), new Vector3(120f, 0.1f, 0f)
+        }));
+
+        GameObject deliveryVan = CreateCar(new Vector3(-48f, -0.05f, -110f), "Malavara Delivery Van", false);
+        SetCarPaint(deliveryVan, new Color(0.22f, 0.39f, 0.62f));
+        GtaKeralaTrafficAgent vanTraffic = deliveryVan.AddComponent<GtaKeralaTrafficAgent>();
+        vanTraffic.SetRoute(CreateRoute("Traffic Route - Market Link", new Vector3[]
+        {
+            new Vector3(-48f, 0.1f, -120f), new Vector3(-48f, 0.1f, 120f),
+            new Vector3(0f, 0.1f, 120f), new Vector3(0f, 0.1f, -120f)
         }));
 
         GameObject checkpoint = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
@@ -151,6 +169,20 @@ public static class GtaKeralaProjectSetup
         EditorSceneManager.SaveScene(scene, folder + "/GTAKerala_Prototype.unity");
         AssetDatabase.SaveAssets();
         EditorUtility.DisplayDialog("GTA KERALA", "Prototype scene created. Press Play to test movement, vehicle, NPC, traffic, mission, cash pickup, day/night and weather. Check the Console for setup issues.", "OK");
+    }
+
+    static void SetCarPaint(GameObject car, Color color)
+    {
+        Transform body = car.transform.Find("Body");
+        if (!body) return;
+        Renderer renderer = body.GetComponent<Renderer>();
+        if (!renderer) return;
+        Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+        if (shader == null) shader = Shader.Find("Standard");
+        if (shader == null) return;
+        Material paint = new Material(shader);
+        paint.color = color;
+        renderer.sharedMaterial = paint;
     }
 
     static GameObject CreatePedestrian(string pedestrianName, Vector3 spawn, Vector3[] route)
