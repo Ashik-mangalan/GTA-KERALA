@@ -22,13 +22,13 @@ public class GtaKeralaGameManager : MonoBehaviour
     [Serializable]
     class SaveData
     {
-        public int version = 1;
+        public int version = 2;
         public float px, py, pz;
         public float yaw;
         public int cash;
         public float timeOfDay;
         public int weather;
-        public bool missionCompleted;
+        public bool missionCompleted;\n        public int missionProgress;
         public bool cashPickupCollected;
     }
 
@@ -135,7 +135,7 @@ public class GtaKeralaGameManager : MonoBehaviour
             cash = cash,
             timeOfDay = environment ? environment.TimeOfDay : 0.35f,
             weather = environment ? (int)environment.Weather : 0,
-            missionCompleted = missions && missions.IsMissionCompleted,
+            missionCompleted = missions && missions.IsMissionCompleted,\n            missionProgress = missions ? missions.CompletedMissionCount : 0,
             cashPickupCollected = FindObjectOfType<GtaKeralaCashPickup>() &&
                 FindObjectOfType<GtaKeralaCashPickup>().IsCollected
         };
@@ -164,7 +164,7 @@ public class GtaKeralaGameManager : MonoBehaviour
         try
         {
             SaveData data = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePath));
-            if (data == null || data.version != 1)
+            if (data == null || (data.version != 1 && data.version != 2))
             {
                 ShowFeedback("SAVE FILE NOT SUPPORTED");
                 return;
@@ -180,7 +180,7 @@ public class GtaKeralaGameManager : MonoBehaviour
                 environment.SetTimeOfDay(data.timeOfDay);
                 environment.SetWeather(data.weather);
             }
-            if (missions) missions.RestoreProgress(data.missionCompleted);
+            if (missions) missions.RestoreProgress(data.version >= 2 ? data.missionProgress : (data.missionCompleted ? 1 : 0));
             GtaKeralaCashPickup pickup = FindObjectOfType<GtaKeralaCashPickup>();
             if (pickup) pickup.RestoreCollected(data.cashPickupCollected);
 
