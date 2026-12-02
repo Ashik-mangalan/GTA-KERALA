@@ -60,6 +60,7 @@ public static class GtaKeralaProjectSetup
             new[] { "Reach the Old Town meeting point.", "Visit the Harbour entrance.", "Check in at Downtown square." });
         GtaKeralaEnvironmentController environment = systems.AddComponent<GtaKeralaEnvironmentController>();
         systems.AddComponent<GtaKeralaGameManager>();
+        systems.AddComponent<GtaKeralaWantedSystem>();
         systems.AddComponent<GtaKeralaPauseMenu>();
         systems.AddComponent<GtaKeralaMobilePerformance>();
 
