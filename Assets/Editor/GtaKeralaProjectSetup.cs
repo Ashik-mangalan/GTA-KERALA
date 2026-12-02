@@ -67,6 +67,7 @@ public static class GtaKeralaProjectSetup
         systems.AddComponent<GtaKeralaWantedSystem>();
         systems.AddComponent<GtaKeralaPauseMenu>();
         systems.AddComponent<GtaKeralaMobilePerformance>();
+        systems.AddComponent<GtaKeralaWorldStreamer>();
 
         Light sun = RenderSettings.sun;
         if (!sun)
@@ -491,6 +492,7 @@ public static class GtaKeralaProjectSetup
         if (!Object.FindObjectOfType<GtaKeralaMissionManager>()) { Debug.LogError("GTA KERALA: Mission manager is missing."); errors++; }
         if (!Object.FindObjectOfType<GtaKeralaEnvironmentController>()) { Debug.LogError("GTA KERALA: Environment controller is missing."); errors++; }
         if (!Object.FindObjectOfType<GtaKeralaWantedSystem>()) { Debug.LogError("GTA KERALA: Wanted system is missing."); errors++; }
+        if (!Object.FindObjectOfType<GtaKeralaWorldStreamer>()) { Debug.LogError("GTA KERALA: World streamer is missing."); errors++; }
         if (Object.FindObjectsOfType<GtaKeralaVehicle>().Length < 6) { Debug.LogError("GTA KERALA: Expected six player-drivable vehicle types."); errors++; }
         if (Object.FindObjectsOfType<GtaKeralaTrafficAgent>().Length < 6) { Debug.LogError("GTA KERALA: Expected six ambient traffic agents."); errors++; }
         if (Object.FindObjectsOfType<GtaKeralaTrafficSignal>().Length < 9) { Debug.LogError("GTA KERALA: Expected nine timed junction signal controllers."); errors++; }
