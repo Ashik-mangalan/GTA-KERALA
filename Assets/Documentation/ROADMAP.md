@@ -23,10 +23,11 @@
 1. Open in Unity 6 URP, resolve package and compile errors, generate the scene and run Play Mode.
 2. Test touch input, camera, vehicle entry/exit, save/load and mission trigger on Android.
 3. Replace primitive placeholder art with original optimized Malavara assets and animations.
-4. Add pedestrian avoidance, traffic lane following, traffic signals, vehicle variants and sound.
-5. Expand NPC dialogue and waypoint navigation; add traffic avoidance and road rules.
-6. Add weather visuals, monsoon rain, wet-road material response, audio ambience and more detailed lighting.
-7. Expand Veyrapuram into named sub-districts, then add the remaining five regions only after performance targets are met.
+4. Expand district blockout with street furniture, bus stops, storefront signs, parks and a more varied road hierarchy.
+5. Add pedestrian avoidance, traffic lane following, traffic signals, vehicle variants and sound.
+6. Expand NPC dialogue and waypoint navigation; add traffic avoidance and road rules.
+7. Add weather visuals, monsoon rain, wet-road material response, audio ambience and more detailed lighting.
+8. Expand Veyrapuram into named sub-districts, then add the remaining five regions only after performance targets are met.
 
 ## Quality gates
 - No feature is declared complete until it compiles and runs in Unity.
