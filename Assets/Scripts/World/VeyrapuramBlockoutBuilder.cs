@@ -63,24 +63,87 @@ public class VeyrapuramBlockoutBuilder : MonoBehaviour
     void CreateBlock(int x, int z, float centerX, float centerZ)
     {
         float plotSize = blockSpacing - roadWidth - 3f;
-        CreatePart("Pavement " + x + "-" + z, PrimitiveType.Cube,
-            new Vector3(centerX, 0.04f, centerZ), new Vector3(plotSize, 0.18f, plotSize),
-            new Color(0.38f, 0.39f, 0.37f));
+        string district = GetDistrictName(x, z);
+        Color pavement = new Color(0.38f, 0.39f, 0.37f);
+        CreatePart(district + " Pavement " + x + "-" + z, PrimitiveType.Cube,
+            new Vector3(centerX, 0.04f, centerZ), new Vector3(plotSize, 0.18f, plotSize), pavement);
 
         int buildingCount = Random.Range(2, 5);
         for (int i = 0; i < buildingCount; i++)
         {
             float sx = Random.Range(7f, 13f);
             float sz = Random.Range(7f, 13f);
-            float height = Random.Range(7f, 34f);
+            float height = GetBuildingHeight(district);
             float localX = Random.Range(-plotSize * 0.28f, plotSize * 0.28f);
             float localZ = Random.Range(-plotSize * 0.28f, plotSize * 0.28f);
-            Color facade = new Color(Random.Range(0.42f, 0.72f), Random.Range(0.43f, 0.70f),
-                Random.Range(0.42f, 0.68f));
-            CreatePart("Building " + x + "-" + z + "-" + i, PrimitiveType.Cube,
-                new Vector3(centerX + localX, 0.18f + height * 0.5f, centerZ + localZ),
-                new Vector3(sx, height, sz), facade);
+            Color facade = GetFacadeColor(district);
+            Vector3 buildingPosition = new Vector3(centerX + localX, 0.18f + height * 0.5f, centerZ + localZ);
+            CreatePart(district + " Building " + x + "-" + z + "-" + i, PrimitiveType.Cube,
+                buildingPosition, new Vector3(sx, height, sz), facade);
+
+            // Simple projecting shop awnings make the Old Town streets read as a market area.
+            if (district == "OLD TOWN" && i % 2 == 0)
+                CreatePart("Old Town Shop Awning", PrimitiveType.Cube,
+                    new Vector3(buildingPosition.x, 1.9f, buildingPosition.z - sz * 0.52f),
+                    new Vector3(sx * 0.9f, 0.35f, 1.4f), new Color(0.65f, 0.22f, 0.16f));
+            if (district == "DOWNTOWN" && height > 35f)
+                CreatePart("Office Roof Feature", PrimitiveType.Cube,
+                    new Vector3(buildingPosition.x, 0.18f + height + 1.2f, buildingPosition.z),
+                    new Vector3(sx * 0.45f, 2.4f, sz * 0.45f), new Color(0.2f, 0.28f, 0.32f));
         }
+
+        if (district == "RESIDENTIAL" || district == "OLD TOWN")
+            CreateStreetTree(new Vector3(centerX + plotSize * 0.32f, 0f, centerZ + plotSize * 0.3f));
+        if (district == "HARBOUR")
+            CreatePart("Harbour Warehouse", PrimitiveType.Cube,
+                new Vector3(centerX, 3.8f, centerZ), new Vector3(13f, 7.5f, 12f),
+                new Color(0.42f, 0.48f, 0.48f));
+    }
+
+    string GetDistrictName(int x, int z)
+    {
+        if (x == 0 && z >= 2) return "HARBOUR";
+        if (x >= 2 && z <= 1) return "OLD TOWN";
+        if (x <= 1 && z <= 1) return "DOWNTOWN";
+        if (x >= 2 && z >= 2) return "RESIDENTIAL";
+        return "INDUSTRIAL";
+    }
+
+    float GetBuildingHeight(string district)
+    {
+        switch (district)
+        {
+            case "DOWNTOWN": return Random.Range(28f, 58f);
+            case "OLD TOWN": return Random.Range(6f, 15f);
+            case "HARBOUR": return Random.Range(8f, 20f);
+            case "RESIDENTIAL": return Random.Range(7f, 23f);
+            default: return Random.Range(10f, 28f);
+        }
+    }
+
+    Color GetFacadeColor(string district)
+    {
+        switch (district)
+        {
+            case "DOWNTOWN":
+                return new Color(Random.Range(0.32f, 0.48f), Random.Range(0.4f, 0.58f), Random.Range(0.48f, 0.68f));
+            case "OLD TOWN":
+                return new Color(Random.Range(0.62f, 0.78f), Random.Range(0.48f, 0.65f), Random.Range(0.32f, 0.48f));
+            case "HARBOUR":
+                return new Color(Random.Range(0.42f, 0.58f), Random.Range(0.52f, 0.66f), Random.Range(0.58f, 0.7f));
+            case "RESIDENTIAL":
+                return new Color(Random.Range(0.48f, 0.68f), Random.Range(0.58f, 0.75f), Random.Range(0.48f, 0.64f));
+            default:
+                return new Color(Random.Range(0.38f, 0.55f), Random.Range(0.4f, 0.5f), Random.Range(0.4f, 0.48f));
+        }
+    }
+
+    void CreateStreetTree(Vector3 position)
+    {
+        CreatePart("Tropical Tree Trunk", PrimitiveType.Cylinder, position + Vector3.up * 2f,
+            new Vector3(0.35f, 2f, 0.35f), new Color(0.3f, 0.2f, 0.12f));
+        CreatePart("Tropical Tree Canopy", PrimitiveType.Sphere, position + Vector3.up * 4.2f,
+            new Vector3(3.1f, 2.5f, 3.1f), new Color(0.12f, 0.34f, 0.18f), false);
     }
 
     void CreateLaneMarks(bool horizontal, float roadCenter, float length)
