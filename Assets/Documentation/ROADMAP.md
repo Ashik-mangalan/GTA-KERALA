@@ -26,7 +26,9 @@
 - [x] Baseline mobile performance profile.
 - [x] Runtime Veyrapuram schematic world map with live player and active-objective markers.
 - [x] Persistent settings menu for graphics presets, shadows, master volume and camera-look sensitivity.
-- [x] Proximity interaction zones for the Community Clinic, Malavara Market, Veyra Fuels and Veyra Auto Works (information interactions; fuel and repair gameplay are not yet connected).
+- [x] Interactive Malavara Market snack purchase with cash deduction and save-persistent snack inventory.
+- [x] Vehicle fuel consumption, refuelling at Veyra Fuels, collision-based condition loss and repairs at Veyra Auto Works.
+- [x] Community Clinic proximity interaction with local service information.
 
 ## Next production milestones
 1. Open in Unity 6 URP, resolve package and compile errors, generate the scene and run Play Mode.
@@ -34,6 +36,7 @@
 3. Replace primitive placeholder art with original optimized Malavara assets and animations.
 4. Expand district blockout with detailed storefront signs, lane-specific markings, junction turn lanes and a more varied road hierarchy.
 5. Upgrade traffic with lane-aware steering, junction turning, safe passing and pedestrian-crossing priority.
+6. Add player health and clinic treatment gameplay, expand market inventory, and persist vehicle fuel/condition in save data.
 6. Expand NPC dialogue, pedestrian crowd navigation and road rules; add vehicle audio and more vehicle types.
 7. Add weather visuals, monsoon rain, wet-road material response, audio ambience and more detailed lighting.
 8. Expand Veyrapuram into named sub-districts, then add the remaining five regions only after performance targets are met.
