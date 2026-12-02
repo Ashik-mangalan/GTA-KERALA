@@ -49,7 +49,10 @@ public static class GtaKeralaRegionSceneGenerator
 
         RegisterRegionScenesInBuildSettings(regions);
         AssetDatabase.SaveAssets();
-        EditorUtility.DisplayDialog("GTA KERALA", "Created five separate region blockout scenes, added them to Build Settings, and placed transition gates between the regions. Runtime travel still needs Play Mode validation.", "OK");
+        string prototypePath = "Assets/Scenes/GTAKerala_Prototype.unity";
+        if (AssetDatabase.LoadAssetAtPath<SceneAsset>(prototypePath))
+            EditorSceneManager.OpenScene(prototypePath, OpenSceneMode.Single);
+        EditorUtility.DisplayDialog("GTA KERALA", "Created five separate region blockout scenes, added them to Build Settings, and placed transition gates between the regions. The prototype scene has been reopened. Runtime travel still needs Play Mode validation.", "OK");
     }
 
     private static void EnsureFolders()
