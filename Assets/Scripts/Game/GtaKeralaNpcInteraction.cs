@@ -12,6 +12,12 @@ public class GtaKeralaNpcInteraction : MonoBehaviour
         "The harbour road gets busy in the evening. Keep an eye on the signs."
     };
 
+    public void Configure(string name, string[] lines)
+    {
+        npcName = name;
+        if (lines != null && lines.Length > 0) dialogue = (string[])lines.Clone();
+    }
+
     GtaKeralaPlayerController nearbyPlayer;
     Canvas dialogueCanvas;
     Text dialogueText;
