@@ -6,7 +6,8 @@ In Unity 6, import the repository and run these editor commands in order:
 
 1. **Tools → GTA KERALA → Create Prototype Scene** — creates Veyrapuram, the world streamer and the Coast exit gate; it also registers the prototype scene in Build Settings.
 2. **Tools → GTA KERALA → World → Generate Five Region Blockouts** — creates five separate region scenes, reusable material assets, resident dialogue characters, mission markers, two traffic vehicles and two pedestrian waypoint loops per region, transition gates and Build Settings entries.
-3. Run **Tools → GTA KERALA → Validate Prototype Scene**, then test in Play Mode and check the Console.
+3. Run **Tools → GTA KERALA → Validate Prototype Scene** and **Tools → GTA KERALA → World → Validate Region Scene Setup**.
+4. Test in Play Mode and check the Console.
 
 ## Regions and story objectives
 
