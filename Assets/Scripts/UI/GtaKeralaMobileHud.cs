@@ -71,6 +71,8 @@ public class GtaKeralaMobileHud : MonoBehaviour
             () => { GtaKeralaPauseMenu menu = FindObjectOfType<GtaKeralaPauseMenu>(); if (menu) menu.TogglePause(); });
         CreateUtilityButton(root, "MAP", new Vector2(0f, 1f), new Vector2(590f, -185f), new Vector2(125f, 58f),
             () => { GtaKeralaWorldMap map = FindObjectOfType<GtaKeralaWorldMap>(); if (map) map.ToggleMap(); });
+        CreateUtilityButton(root, "SNACK", new Vector2(0f, 1f), new Vector2(730f, -185f), new Vector2(125f, 58f),
+            () => { GtaKeralaGameManager manager = FindObjectOfType<GtaKeralaGameManager>(); if (manager) manager.UseSnack(); });
     }
 
     void CreateLookArea(RectTransform root)
