@@ -5,7 +5,7 @@
 In Unity 6, import the repository and run these editor commands in order:
 
 1. **Tools → GTA KERALA → Create Prototype Scene** — creates Veyrapuram, the world streamer and the Coast exit gate; it also registers the prototype scene in Build Settings.
-2. **Tools → GTA KERALA → World → Generate Five Region Blockouts** — creates five separate region scenes, reusable material assets, resident dialogue characters, mission markers, transition gates and Build Settings entries.
+2. **Tools → GTA KERALA → World → Generate Five Region Blockouts** — creates five separate region scenes, reusable material assets, resident dialogue characters, mission markers, two traffic vehicles and two pedestrian waypoint loops per region, transition gates and Build Settings entries.
 3. Run **Tools → GTA KERALA → Validate Prototype Scene**, then test in Play Mode and check the Console.
 
 ## Regions and story objectives
@@ -26,7 +26,8 @@ The regions are separate additive scenes. Each has two inter-region gates; Thiru
 
 - Region geometry is still greybox art made from Unity primitives. These are not finished GTA-scale environments.
 - Region gates detect the player on foot or the vehicle currently being driven. A driven vehicle is moved with the player hierarchy into the destination scene.
-- Region traffic networks, pedestrians, region-specific weather, and deeper NPC schedules are not yet populated.
+- Each region has only a small two-vehicle traffic loop and two basic pedestrian walkers; it does not yet have a full traffic network, signals, crowds, or advanced pedestrian schedules.
+- Region-specific weather and deeper NPC schedules are not yet populated.
 - Additive loading, trigger behaviour, scene unloading, camera follow and save/load across region transitions have not been tested in Unity Play Mode.
 - Android memory, loading time, thermal behaviour and frame rate have not been profiled.
 - Generated scene and material assets are created when the editor menu is run. The source-code commit alone does not contain generated Unity scene assets.
