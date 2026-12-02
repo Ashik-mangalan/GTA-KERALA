@@ -11,6 +11,7 @@ public class GtaKeralaGameManager : MonoBehaviour
     [SerializeField] GtaKeralaPlayerController player;
     [SerializeField] GtaKeralaMissionManager missions;
     [SerializeField] GtaKeralaEnvironmentController environment;
+    [SerializeField] GtaKeralaWorldStreamer worldStreamer;
     [SerializeField] int startingCash = 250;
 
     int cash;
@@ -24,7 +25,8 @@ public class GtaKeralaGameManager : MonoBehaviour
     [Serializable]
     class SaveData
     {
-        public int version = 5;
+        public int version = 6;
+        public string regionScene;
         public float px, py, pz;
         public float yaw;
         public int cash;
@@ -57,6 +59,7 @@ public class GtaKeralaGameManager : MonoBehaviour
         player = player ? player : FindObjectOfType<GtaKeralaPlayerController>();
         missions = missions ? missions : FindObjectOfType<GtaKeralaMissionManager>();
         environment = environment ? environment : FindObjectOfType<GtaKeralaEnvironmentController>();
+        worldStreamer = worldStreamer ? worldStreamer : FindObjectOfType<GtaKeralaWorldStreamer>();
         cash = Mathf.Max(0, startingCash);
         BuildHud();
     }
@@ -211,7 +214,8 @@ public class GtaKeralaGameManager : MonoBehaviour
             missionCompleted = missions && missions.IsMissionCompleted,
             missionProgress = missions ? missions.CompletedMissionCount : 0,
             cashPickupCollected = FindObjectOfType<GtaKeralaCashPickup>() &&
-                FindObjectOfType<GtaKeralaCashPickup>().IsCollected
+                FindObjectOfType<GtaKeralaCashPickup>().IsCollected,
+            regionScene = worldStreamer ? worldStreamer.CurrentRegionScene : "GTAKerala_Prototype"
         };
 
         try
@@ -238,7 +242,7 @@ public class GtaKeralaGameManager : MonoBehaviour
         try
         {
             SaveData data = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePath));
-            if (data == null || (data.version < 1 || data.version > 5))
+            if (data == null || (data.version < 1 || data.version > 6))
             {
                 ShowFeedback("SAVE FILE NOT SUPPORTED");
                 return;
@@ -247,7 +251,22 @@ public class GtaKeralaGameManager : MonoBehaviour
             if (!player) player = FindObjectOfType<GtaKeralaPlayerController>();
             if (player)
             {
-                player.TeleportTo(new Vector3(data.px, data.py, data.pz), Quaternion.Euler(0f, data.yaw, 0f));
+                Vector3 savedPosition = new Vector3(data.px, data.py, data.pz);
+                Quaternion savedRotation = Quaternion.Euler(0f, data.yaw, 0f);
+                if (data.version >= 6 && !string.IsNullOrEmpty(data.regionScene))
+                {
+                    if (!worldStreamer) worldStreamer = FindObjectOfType<GtaKeralaWorldStreamer>();
+                    if (worldStreamer) worldStreamer.TravelTo(data.regionScene, savedPosition);
+                    else player.TeleportTo(savedPosition, savedRotation);
+                }
+                else
+                {
+                    if (worldStreamer && worldStreamer.CurrentRegionScene != "GTAKerala_Prototype")
+                        worldStreamer.TravelTo("GTAKerala_Prototype", savedPosition);
+                    else
+                        player.TeleportTo(savedPosition, savedRotation);
+                }
+                player.transform.rotation = savedRotation;
                 if (data.version >= 4 && data.vehicleStateSaved)
                     player.RestoreNearbyVehicleState(data.vehicleFuel, data.vehicleCondition);
             }
