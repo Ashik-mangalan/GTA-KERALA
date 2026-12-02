@@ -11,6 +11,8 @@ public class GtaKeralaFollowCamera : MonoBehaviour
     float yaw;
     float pitch = 12f;
 
+    public void SetLookSensitivity(float value) => lookSensitivity = Mathf.Clamp(value, 0.04f, 0.3f);
+
     void LateUpdate()
     {
         if (!target) return;
