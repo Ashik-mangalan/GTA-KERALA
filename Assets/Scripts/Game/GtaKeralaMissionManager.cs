@@ -57,6 +57,7 @@ public class GtaKeralaMissionManager : MonoBehaviour
 
         completedMissionCount++;
         Debug.Log("GTA KERALA mission completed: " + requestedId);
+        if (GtaKeralaGameManager.Instance) GtaKeralaGameManager.Instance.AddCash(150);
         RefreshTriggers();
         return true;
     }
