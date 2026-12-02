@@ -10,6 +10,7 @@ public class GtaKeralaWorldStreamer : MonoBehaviour
     private bool isLoading;
 
     public bool IsLoading => isLoading;
+    public string CurrentRegionScene => string.IsNullOrEmpty(loadedRegionScene) ? "GTAKerala_Prototype" : loadedRegionScene;
 
     private void Awake()
     {
