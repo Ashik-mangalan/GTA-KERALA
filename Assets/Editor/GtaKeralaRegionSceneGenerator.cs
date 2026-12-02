@@ -216,9 +216,9 @@ public static class GtaKeralaRegionSceneGenerator
         collider.center = new Vector3(0f,.65f,0f);
         collider.size = new Vector3(1.85f,1.25f,4.1f);
         MakePart(vehicle.transform, "Traffic Body", PrimitiveType.Cube,
-            new Vector3(0f,.68f,0f), new Vector3(1.85f,.62f,4.1f), paint, false);
+            new Vector3(0f,.68f,0f), new Vector3(1.85f,.62f,4.1f), paint, false, false);
         MakePart(vehicle.transform, "Traffic Cabin", PrimitiveType.Cube,
-            new Vector3(0f,1.2f,-.35f), new Vector3(1.5f,.55f,1.8f), road, false);
+            new Vector3(0f,1.2f,-.35f), new Vector3(1.5f,.55f,1.8f), road, false, false);
         vehicle.AddComponent<GtaKeralaVehicle>();
         GtaKeralaTrafficAgent agent = vehicle.AddComponent<GtaKeralaTrafficAgent>();
         agent.ConfigureDrivingProfile(7.5f,4.5f,11f);
@@ -451,7 +451,7 @@ public static class GtaKeralaRegionSceneGenerator
         body.useGravity = false;
         gate.AddComponent<GtaKeralaRegionPortal>().Configure(targetScene, targetSpawn);
         MakePart(gate.transform, "Gate Sign", PrimitiveType.Cube, new Vector3(0f,2.5f,0f),
-            new Vector3(8f,.65f,.35f), MakeMaterial(new Color(.08f,.28f,.22f)), false);
+            new Vector3(8f,.65f,.35f), MakeMaterial(new Color(.08f,.28f,.22f)), false, false);
     }
 
     private static void RegisterRegionScenesInBuildSettings(Region[] regions)
@@ -496,14 +496,14 @@ public static class GtaKeralaRegionSceneGenerator
     }
 
     private static void MakePart(Transform parent, string name, PrimitiveType type,
-        Vector3 position, Vector3 scale, Material material, bool collider)
+        Vector3 position, Vector3 scale, Material material, bool collider, bool markStatic = true)
     {
         GameObject part = GameObject.CreatePrimitive(type);
         part.name = name;
         part.transform.SetParent(parent, false);
         part.transform.localPosition = position;
         part.transform.localScale = scale;
-        part.isStatic = true;
+        part.isStatic = markStatic;
         Renderer renderer = part.GetComponent<Renderer>();
         if (renderer) renderer.sharedMaterial = material;
         if (!collider)
