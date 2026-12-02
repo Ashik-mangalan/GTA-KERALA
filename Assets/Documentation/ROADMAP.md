@@ -1,23 +1,29 @@
-# Development Roadmap
+# GTA KERALA Development Roadmap
 
-## Source prototypes added
-- [x] Player movement and third-person follow camera.
-- [x] Runtime Android HUD: movement joystick, camera-look zone, run, jump, and enter/exit controls.
-- [x] Arcade Rigidbody vehicle prototype with placeholder vehicle visuals.
-- [x] Veyrapuram grid-city greybox generator.
-- [x] Waypoint pedestrian and traffic agent scripts.
-- [x] Unity Editor menu tool to generate a first prototype scene.
+## Source prototype systems
+- [x] Third-person player movement and follow camera.
+- [x] Runtime Android HUD with joystick, look drag, run, jump and vehicle interaction.
+- [x] Arcade vehicle prototype with enter/exit.
+- [x] Procedural Veyrapuram greybox road/building layout.
+- [x] Waypoint pedestrian and traffic prototypes.
+- [x] Unity Editor scene generator.
+- [x] Basic mission start/completion trigger and HUD.
+- [x] Cash pickup and JSON save/load.
+- [x] Day/night cycle and clear/monsoon/mist atmosphere presets.
+- [x] Mobile save/load controls and Android input setup correction.
 
-## Remaining work
-1. Run the scene generator in Unity 6 URP and resolve all compile/runtime errors.
-2. Validate touch controls and vehicle enter/exit on an Android device.
-3. Improve vehicle handling, pedestrian collision/avoidance, traffic spacing and traffic signals.
-4. Replace primitive buildings and vehicles with optimized modular art assets.
-5. Add missions, save/load, audio, day/night, weather and more districts.
-6. Expand to all six Malavara regions only after Veyrapuram meets performance targets.
+## Next production milestones
+1. Open in Unity 6 URP, resolve package and compile errors, generate the scene and run Play Mode.
+2. Test touch input, camera, vehicle entry/exit, save/load and mission trigger on Android.
+3. Replace primitive placeholder art with original optimized Malavara assets and animations.
+4. Add pedestrian avoidance, traffic lane following, traffic signals, vehicle variants and sound.
+5. Build a proper mission sequence, dialogue, map, pause/settings menu and checkpoint system.
+6. Add weather visuals, monsoon rain, wet-road material response, audio ambience and more detailed lighting.
+7. Expand Veyrapuram into named sub-districts, then add the remaining five regions only after performance targets are met.
 
 ## Quality gates
-- No feature is complete until it compiles and works in Unity.
-- Test on target Android hardware and profile CPU, GPU, memory and frame time.
-- Preserve a known-good build before major changes.
-- Keep the first mobile district small and optimized before expanding the world.
+- No feature is declared complete until it compiles and runs in Unity.
+- Validate Android input on a physical device.
+- Profile CPU, GPU, memory, thermals and frame time on the target phone.
+- Keep a known-good commit before major changes.
+- Use LODs, occlusion, pooled NPC/traffic, baked lighting and streamed world sectors before expanding the map.

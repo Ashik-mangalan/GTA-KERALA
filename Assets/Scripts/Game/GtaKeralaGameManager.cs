@@ -1,0 +1,206 @@
+using System;
+using System.IO;
+using UnityEngine;
+using UnityEngine.UI;
+
+[DisallowMultipleComponent]
+public class GtaKeralaGameManager : MonoBehaviour
+{
+    public static GtaKeralaGameManager Instance { get; private set; }
+
+    [SerializeField] GtaKeralaPlayerController player;
+    [SerializeField] GtaKeralaMissionManager missions;
+    [SerializeField] GtaKeralaEnvironmentController environment;
+    [SerializeField] int startingCash = 250;
+
+    int cash;
+    Text statusText;
+    Text missionText;
+    string feedback;
+    float feedbackUntil;
+
+    [Serializable]
+    class SaveData
+    {
+        public int version = 1;
+        public float px, py, pz;
+        public float yaw;
+        public int cash;
+        public float timeOfDay;
+        public int weather;
+        public bool missionCompleted;
+    }
+
+    public int Cash => cash;
+    public string SavePath => Path.Combine(Application.persistentDataPath, "gta_kerala_save.json");
+
+    void Awake()
+    {
+        if (Instance && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        player = player ? player : FindObjectOfType<GtaKeralaPlayerController>();
+        missions = missions ? missions : FindObjectOfType<GtaKeralaMissionManager>();
+        environment = environment ? environment : FindObjectOfType<GtaKeralaEnvironmentController>();
+        cash = Mathf.Max(0, startingCash);
+        BuildHud();
+    }
+
+    void Update()
+    {
+        if (statusText)
+        {
+            string status = "MALAVARA   ₹" + cash.ToString("N0") + "   " +
+                (environment ? environment.WeatherName : "CLEAR");
+            if (Time.unscaledTime < feedbackUntil && !string.IsNullOrEmpty(feedback))
+                status += "   •   " + feedback;
+            statusText.text = status;
+        }
+
+        if (missionText)
+            missionText.text = missions ? missions.HudText : "MISSION SYSTEM READY";
+    }
+
+    void BuildHud()
+    {
+        if (GameObject.Find("GTA KERALA Status HUD")) return;
+
+        GameObject canvasObject = new GameObject("GTA KERALA Status HUD");
+        Canvas canvas = canvasObject.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 18;
+        CanvasScaler scaler = canvasObject.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920f, 1080f);
+        scaler.matchWidthOrHeight = 0.5f;
+        canvasObject.AddComponent<GraphicRaycaster>();
+
+        statusText = CreateHudText(canvasObject.transform, "Status", new Vector2(26f, -24f),
+            new Vector2(760f, 48f), 25, TextAnchor.MiddleLeft);
+        missionText = CreateHudText(canvasObject.transform, "Mission", new Vector2(26f, -76f),
+            new Vector2(1000f, 72f), 21, TextAnchor.UpperLeft);
+    }
+
+    Text CreateHudText(Transform parent, string objectName, Vector2 position, Vector2 size,
+        int fontSize, TextAnchor alignment)
+    {
+        GameObject go = new GameObject(objectName);
+        go.transform.SetParent(parent, false);
+        RectTransform rect = go.AddComponent<RectTransform>();
+        rect.anchorMin = new Vector2(0f, 1f);
+        rect.anchorMax = new Vector2(0f, 1f);
+        rect.pivot = new Vector2(0f, 1f);
+        rect.anchoredPosition = position;
+        rect.sizeDelta = size;
+        Text text = go.AddComponent<Text>();
+        text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        text.fontSize = fontSize;
+        text.fontStyle = FontStyle.Bold;
+        text.alignment = alignment;
+        text.color = Color.white;
+        text.raycastTarget = false;
+        text.horizontalOverflow = HorizontalWrapMode.Wrap;
+        text.verticalOverflow = VerticalWrapMode.Overflow;
+        return text;
+    }
+
+    public void AddCash(int amount)
+    {
+        cash = Mathf.Clamp(cash + amount, 0, 99999999);
+        ShowFeedback(amount >= 0 ? "₹" + amount + " COLLECTED" : "CASH UPDATED");
+    }
+
+    public void SaveGame()
+    {
+        if (!player) player = FindObjectOfType<GtaKeralaPlayerController>();
+        if (!player)
+        {
+            ShowFeedback("SAVE FAILED: PLAYER NOT FOUND");
+            return;
+        }
+
+        Vector3 position = player.SavePosition;
+        Quaternion rotation = player.SaveRotation;
+        SaveData data = new SaveData
+        {
+            px = position.x,
+            py = position.y,
+            pz = position.z,
+            yaw = rotation.eulerAngles.y,
+            cash = cash,
+            timeOfDay = environment ? environment.TimeOfDay : 0.35f,
+            weather = environment ? (int)environment.Weather : 0,
+            missionCompleted = missions && missions.IsMissionCompleted
+        };
+
+        try
+        {
+            File.WriteAllText(SavePath, JsonUtility.ToJson(data, true));
+            ShowFeedback("GAME SAVED");
+            Debug.Log("GTA KERALA save written to: " + SavePath);
+        }
+        catch (Exception exception)
+        {
+            Debug.LogError("GTA KERALA save failed: " + exception);
+            ShowFeedback("SAVE FAILED");
+        }
+    }
+
+    public void LoadGame()
+    {
+        if (!File.Exists(SavePath))
+        {
+            ShowFeedback("NO SAVE FILE");
+            return;
+        }
+
+        try
+        {
+            SaveData data = JsonUtility.FromJson<SaveData>(File.ReadAllText(SavePath));
+            if (data == null || data.version != 1)
+            {
+                ShowFeedback("SAVE FILE NOT SUPPORTED");
+                return;
+            }
+
+            if (!player) player = FindObjectOfType<GtaKeralaPlayerController>();
+            if (player)
+                player.TeleportTo(new Vector3(data.px, data.py, data.pz), Quaternion.Euler(0f, data.yaw, 0f));
+
+            cash = Mathf.Max(0, data.cash);
+            if (environment)
+            {
+                environment.SetTimeOfDay(data.timeOfDay);
+                environment.SetWeather(data.weather);
+            }
+            if (missions) missions.RestoreProgress(data.missionCompleted);
+
+            ShowFeedback("GAME LOADED");
+        }
+        catch (Exception exception)
+        {
+            Debug.LogError("GTA KERALA load failed: " + exception);
+            ShowFeedback("LOAD FAILED");
+        }
+    }
+
+    void ShowFeedback(string message)
+    {
+        feedback = message;
+        feedbackUntil = Time.unscaledTime + 2.5f;
+    }
+
+    void OnApplicationPause(bool paused)
+    {
+        if (paused && player) SaveGame();
+    }
+
+    void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+    }
+}

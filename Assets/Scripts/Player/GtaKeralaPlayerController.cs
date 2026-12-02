@@ -18,6 +18,8 @@ public class GtaKeralaPlayerController : MonoBehaviour
     GtaKeralaFollowCamera followCamera;
 
     public bool IsInVehicle => currentVehicle != null;
+    public Vector3 SavePosition => currentVehicle ? currentVehicle.transform.position : transform.position;
+    public Quaternion SaveRotation => currentVehicle ? currentVehicle.transform.rotation : transform.rotation;
 
     void Awake()
     {
@@ -97,8 +99,10 @@ public class GtaKeralaPlayerController : MonoBehaviour
 
         GtaKeralaVehicle nearest = null;
         float nearestDistance = vehicleSearchRadius;
-        foreach (GtaKeralaVehicle vehicle in FindObjectsOfType<GtaKeralaVehicle>())
+        GtaKeralaVehicle[] vehicles = FindObjectsOfType<GtaKeralaVehicle>();
+        foreach (GtaKeralaVehicle vehicle in vehicles)
         {
+            if (!vehicle || !vehicle.isActiveAndEnabled) continue;
             float distance = Vector3.Distance(transform.position, vehicle.transform.position);
             if (distance <= nearestDistance)
             {
@@ -135,5 +139,18 @@ public class GtaKeralaPlayerController : MonoBehaviour
         if (followCamera) followCamera.target = transform;
         moveInput = Vector2.zero;
         oldVehicle.SetDriveInput(Vector2.zero);
+    }
+
+    public void TeleportTo(Vector3 position, Quaternion rotation)
+    {
+        if (currentVehicle) ExitVehicle();
+        bool wasEnabled = controller && controller.enabled;
+        if (controller) controller.enabled = false;
+        transform.SetParent(null, true);
+        transform.SetPositionAndRotation(position, rotation);
+        if (controller) controller.enabled = wasEnabled;
+        verticalVelocity = 0f;
+        moveInput = Vector2.zero;
+        if (followCamera) followCamera.target = transform;
     }
 }

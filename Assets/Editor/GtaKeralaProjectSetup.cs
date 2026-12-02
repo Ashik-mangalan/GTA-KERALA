@@ -30,6 +30,7 @@ public static class GtaKeralaProjectSetup
 
         GameObject player = GameObject.CreatePrimitive(PrimitiveType.Capsule);
         player.name = "Player";
+        player.tag = "Player";
         player.transform.position = new Vector3(0f, 0.9f, -3f);
         Object.DestroyImmediate(player.GetComponent<CapsuleCollider>());
         CharacterController controller = player.AddComponent<CharacterController>();
@@ -41,6 +42,27 @@ public static class GtaKeralaProjectSetup
 
         GtaKeralaFollowCamera follow = camera.gameObject.AddComponent<GtaKeralaFollowCamera>();
         follow.target = player.transform;
+
+        GameObject systems = new GameObject("GTA KERALA Game Systems");
+        GtaKeralaMissionManager missions = systems.AddComponent<GtaKeralaMissionManager>();
+        missions.ConfigureMission("veyrapuram_first_visit", "A NEW START", "Reach the Old Town meeting point.");
+        GtaKeralaEnvironmentController environment = systems.AddComponent<GtaKeralaEnvironmentController>();
+        GtaKeralaGameManager gameManager = systems.AddComponent<GtaKeralaGameManager>();
+
+        Light sun = RenderSettings.sun;
+        if (!sun)
+        {
+            Light[] lights = Object.FindObjectsOfType<Light>();
+            foreach (Light candidate in lights)
+            {
+                if (candidate.type == LightType.Directional)
+                {
+                    sun = candidate;
+                    break;
+                }
+            }
+        }
+        if (sun) RenderSettings.sun = sun;
 
         CreateCar(new Vector3(2f, -0.05f, -1f), "Malavara Starter Car", true);
 
@@ -63,11 +85,32 @@ public static class GtaKeralaProjectSetup
             new Vector3(18f, 0.1f, 24f), new Vector3(-18f, 0.1f, 24f)
         }));
 
+        GameObject missionMarker = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        missionMarker.name = "Old Town Mission Marker";
+        missionMarker.transform.position = new Vector3(24f, 0.12f, 24f);
+        missionMarker.transform.localScale = new Vector3(2.4f, 0.08f, 2.4f);
+        Object.DestroyImmediate(missionMarker.GetComponent<MeshCollider>());
+        SphereCollider missionTrigger = missionMarker.AddComponent<SphereCollider>();
+        missionTrigger.radius = 2.2f;
+        missionTrigger.isTrigger = true;
+        GtaKeralaMissionTrigger missionTriggerScript = missionMarker.AddComponent<GtaKeralaMissionTrigger>();
+        SerializedObject triggerSerialized = new SerializedObject(missionTriggerScript);
+        triggerSerialized.FindProperty("missionManager").objectReferenceValue = missions;
+        triggerSerialized.ApplyModifiedProperties();
+
+        GameObject cashPickup = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        cashPickup.name = "Cash Pickup";
+        cashPickup.transform.position = new Vector3(8f, 0.8f, 8f);
+        cashPickup.transform.localScale = Vector3.one * 0.7f;
+        SphereCollider cashCollider = cashPickup.GetComponent<SphereCollider>();
+        cashCollider.isTrigger = true;
+        cashPickup.AddComponent<GtaKeralaCashPickup>();
+
         const string folder = "Assets/Scenes";
         if (!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder("Assets", "Scenes");
         EditorSceneManager.SaveScene(scene, folder + "/GTAKerala_Prototype.unity");
         AssetDatabase.SaveAssets();
-        EditorUtility.DisplayDialog("GTA KERALA", "Prototype scene created. Press Play to test the greybox. Check the Console for setup issues.", "OK");
+        EditorUtility.DisplayDialog("GTA KERALA", "Prototype scene created. Press Play to test movement, vehicle, NPC, traffic, mission, cash pickup, day/night and weather. Check the Console for setup issues.", "OK");
     }
 
     static GameObject CreateCar(Vector3 position, string objectName, bool drivable)

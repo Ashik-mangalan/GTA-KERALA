@@ -1,19 +1,36 @@
-# GTA KERALA — Unity 6 Starter
-A Unity 6 URP source foundation for the fictional Kerala-inspired state of Malavara.
+# GTA KERALA — Unity 6 URP Prototype
 
-## Create the prototype scene
-1. Install Unity Hub and Unity 6 LTS with Android Build Support.
-2. Create a **3D (URP)** project and ensure the **Unity UI (uGUI)** package is installed.
-3. In **Project Settings → Player → Other Settings → Active Input Handling**, select **Both** (or Input Manager (Old)) so the included uGUI Standalone Input Module receives touch events.
-4. Copy this repository's `Assets` folder into the Unity project.
-5. Wait for Unity to compile, then use **Tools → GTA KERALA → Create Prototype Scene**. This creates and saves `Assets/Scenes/GTAKerala_Prototype.unity` with a player, camera, Veyrapuram greybox, drivable placeholder car, pedestrian route and traffic route.
-6. Press Play. Use WASD/arrow keys in the Editor, E near the car to enter/exit, and the runtime HUD for touch controls. On Android, build with the Android platform selected.
+A mobile-first 3D open-world game prototype set in Malavara, a fictional Kerala-inspired state. This repository contains Unity C# source and an Editor scene generator. It is not a finished game or prebuilt APK.
 
-## Current prototypes
+## Open the project
+1. Install Unity 6.0 LTS with Android Build Support (Android SDK, NDK and OpenJDK).
+2. Create a **Universal 3D / URP** project.
+3. Copy this repository's `Assets` folder and `Packages/manifest.json` into the new project, replacing the generated manifest only after backing it up.
+4. Open **Edit → Project Settings → Player → Other Settings → Configuration** and set **Active Input Handling** to **Input Manager (Old)**. The current runtime HUD uses Unity's legacy uGUI Standalone Input Module. Do not select **Both** for Android.
+5. Wait for package resolution and script compilation.
+6. Run **Tools → GTA KERALA → Create Prototype Scene**.
+7. Open `Assets/Scenes/GTAKerala_Prototype.unity` and press Play.
+
+## Prototype features in source
 - Third-person CharacterController movement and follow camera.
-- Runtime joystick, camera-look area, run/jump and vehicle enter/exit controls.
-- Arcade Rigidbody vehicle with generated placeholder body if no model exists.
-- Grid-based Veyrapuram greybox generator.
-- Waypoint pedestrian and traffic agents.
+- Runtime touch joystick, camera-look zone, run, jump, enter/exit, save and load controls.
+- Arcade Rigidbody vehicle prototype with generated placeholder visuals.
+- Procedural Veyrapuram road grid, building blocks, markings and street lights.
+- Waypoint pedestrian and traffic prototypes.
+- First mission trigger, cash pickup and HUD.
+- JSON save/load for player location, cash, mission completion, time and weather.
+- Day/night cycle and clear/monsoon/mist fog presets.
 
-This is still a prototype source project, not a finished open-world game or APK. The scene-generation script must be run inside Unity Editor. Code and scene have not yet been compiled or device-tested. Validate in Unity and on target Android hardware before treating any feature as complete.
+## Android build baseline
+- Switch Build Profile / Build Settings to Android.
+- Use ARM64 and IL2CPP for a release build.
+- Set a unique package identifier under Player Settings.
+- Start with a conservative render scale, shadows and texture sizes; profile on the actual target phone before increasing quality.
+- Use Development Build for initial device testing and inspect the Unity Console / Android log output.
+
+## Controls
+- Editor: WASD / arrow keys, Left Shift to run, E near a car to enter or exit.
+- Android: left joystick to move, right side drag to rotate camera, RUN / JUMP / ENTER buttons, SAVE / LOAD.
+
+## Important status
+The Editor menu creates the sample scene locally; generated scene files are not committed automatically. Source changes pushed to GitHub have not been compiled in Unity or tested on a physical Android device in this environment. Treat all gameplay systems as prototypes until those checks pass.

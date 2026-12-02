@@ -35,9 +35,8 @@ public class GtaKeralaMobileHud : MonoBehaviour
 
     void BuildHud()
     {
-        if (FindObjectOfType<GtaKeralaMobileHudCanvas>()) return;
+        if (GameObject.Find("GTA KERALA Mobile HUD")) return;
         GameObject canvasObject = new GameObject("GTA KERALA Mobile HUD");
-        canvasObject.AddComponent<GtaKeralaMobileHudCanvas>();
         Canvas canvas = canvasObject.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 20;
@@ -62,6 +61,8 @@ public class GtaKeralaMobileHud : MonoBehaviour
         CreateActionButton(root, "RUN", new Vector2(1f, 0f), new Vector2(-245f, 175f), new Vector2(132f, 132f), false, false);
         CreateActionButton(root, "JUMP", new Vector2(1f, 0f), new Vector2(-105f, 95f), new Vector2(112f, 112f), true, false);
         CreateActionButton(root, "ENTER", new Vector2(1f, 0f), new Vector2(-105f, 245f), new Vector2(112f, 92f), false, true);
+        CreateUtilityButton(root, "SAVE", new Vector2(0f, 1f), new Vector2(170f, -185f), new Vector2(125f, 58f), true);
+        CreateUtilityButton(root, "LOAD", new Vector2(0f, 1f), new Vector2(310f, -185f), new Vector2(125f, 58f), false);
     }
 
     void CreateLookArea(RectTransform root)
@@ -93,8 +94,31 @@ public class GtaKeralaMobileHud : MonoBehaviour
     {
         GameObject go = CreatePanel(label + " Button", root, anchor, position, size,
             new Color(0.04f, 0.12f, 0.17f, 0.72f));
+        Text text = CreateButtonLabel(go.transform, label, jump ? 25 : 23);
+        if (interact) interactLabel = text;
+        go.AddComponent<GtaKeralaHoldButton>().Initialize(player, jump, interact);
+    }
+
+    void CreateUtilityButton(RectTransform root, string label, Vector2 anchor, Vector2 position, Vector2 size, bool save)
+    {
+        GameObject go = CreatePanel(label + " Button", root, anchor, position, size,
+            new Color(0.02f, 0.10f, 0.15f, 0.86f));
+        CreateButtonLabel(go.transform, label, 20);
+        Button button = go.AddComponent<Button>();
+        button.targetGraphic = go.GetComponent<Image>();
+        button.onClick.AddListener(() =>
+        {
+            GtaKeralaGameManager manager = FindObjectOfType<GtaKeralaGameManager>();
+            if (!manager) return;
+            if (save) manager.SaveGame();
+            else manager.LoadGame();
+        });
+    }
+
+    Text CreateButtonLabel(Transform parent, string label, int fontSize)
+    {
         Text text = new GameObject("Label").AddComponent<Text>();
-        text.transform.SetParent(go.transform, false);
+        text.transform.SetParent(parent, false);
         text.rectTransform.anchorMin = Vector2.zero;
         text.rectTransform.anchorMax = Vector2.one;
         text.rectTransform.offsetMin = Vector2.zero;
@@ -102,12 +126,11 @@ public class GtaKeralaMobileHud : MonoBehaviour
         text.text = label;
         text.alignment = TextAnchor.MiddleCenter;
         text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-        text.fontSize = jump ? 25 : 23;
+        text.fontSize = fontSize;
         text.fontStyle = FontStyle.Bold;
         text.color = Color.white;
         text.raycastTarget = false;
-        if (interact) interactLabel = text;
-        go.AddComponent<GtaKeralaHoldButton>().Initialize(player, jump, interact);
+        return text;
     }
 
     GameObject CreatePanel(string name, RectTransform parent, Vector2 anchor, Vector2 position,
@@ -127,5 +150,3 @@ public class GtaKeralaMobileHud : MonoBehaviour
         return go;
     }
 }
-
-public class GtaKeralaMobileHudCanvas : MonoBehaviour { }
