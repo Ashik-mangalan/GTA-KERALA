@@ -12,6 +12,8 @@ public class GtaKeralaPoliceAgent : MonoBehaviour
     Transform target;
     Renderer blueLight;
     Renderer redLight;
+    AudioSource sirenAudio;
+    static AudioClip sharedSirenClip;
 
     void Awake()
     {
@@ -22,6 +24,7 @@ public class GtaKeralaPoliceAgent : MonoBehaviour
         Transform red = transform.Find("Red Emergency Light");
         blueLight = blue ? blue.GetComponent<Renderer>() : null;
         redLight = red ? red.GetComponent<Renderer>() : null;
+        SetupSirenAudio();
     }
 
     public void Initialize(Transform chaseTarget)
@@ -32,6 +35,34 @@ public class GtaKeralaPoliceAgent : MonoBehaviour
     public void SetTarget(Transform chaseTarget)
     {
         target = chaseTarget;
+    }
+
+
+    void SetupSirenAudio()
+    {
+        if (!sharedSirenClip)
+        {
+            const int sampleRate = 22050;
+            float[] samples = new float[sampleRate];
+            for (int i = 0; i < samples.Length; i++)
+            {
+                float time = i / (float)sampleRate;
+                float frequency = Mathf.Repeat(time, 0.8f) < 0.4f ? 660f : 880f;
+                samples[i] = Mathf.Sin(time * Mathf.PI * 2f * frequency) * 0.22f;
+            }
+            sharedSirenClip = AudioClip.Create("Malavara Police Siren", samples.Length, 1, sampleRate, true);
+            sharedSirenClip.SetData(samples, 0);
+        }
+
+        sirenAudio = gameObject.AddComponent<AudioSource>();
+        sirenAudio.clip = sharedSirenClip;
+        sirenAudio.loop = true;
+        sirenAudio.playOnAwake = false;
+        sirenAudio.spatialBlend = 1f;
+        sirenAudio.minDistance = 8f;
+        sirenAudio.maxDistance = 60f;
+        sirenAudio.volume = 0.16f;
+        sirenAudio.Play();
     }
 
     void Update()
