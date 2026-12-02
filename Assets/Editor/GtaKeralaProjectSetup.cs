@@ -241,7 +241,14 @@ public static class GtaKeralaProjectSetup
 
         const string folder = "Assets/Scenes";
         if (!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder("Assets", "Scenes");
-        EditorSceneManager.SaveScene(scene, folder + "/GTAKerala_Prototype.unity");
+        string prototypePath = folder + "/GTAKerala_Prototype.unity";
+        EditorSceneManager.SaveScene(scene, prototypePath);
+        var buildScenes = new System.Collections.Generic.List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
+        if (!buildScenes.Exists(item => item.path == prototypePath))
+        {
+            buildScenes.Insert(0, new EditorBuildSettingsScene(prototypePath, true));
+            EditorBuildSettings.scenes = buildScenes.ToArray();
+        }
         AssetDatabase.SaveAssets();
         EditorUtility.DisplayDialog("GTA KERALA", "Prototype scene created. Press Play to test movement, vehicles, timed traffic signals, pedestrian avoidance, NPCs, market purchases, fuel, repairs, missions, save/load, day/night and weather. Check the Console for setup issues.", "OK");
     }
