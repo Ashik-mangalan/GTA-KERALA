@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class GtaKeralaNavigationHud : MonoBehaviour
 {
     [SerializeField] Transform player;
-    Text navigationText;
+    Text navigationText;\n    GtaKeralaMissionTrigger currentTarget;\n    float nextTargetRefresh;
 
     void Awake()
     {
