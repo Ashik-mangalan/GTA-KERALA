@@ -1,6 +1,7 @@
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 
 /// <summary>
@@ -10,6 +11,8 @@ using UnityEngine.SceneManagement;
 public static class GtaKeralaRegionSceneGenerator
 {
     private const string SceneFolder = "Assets/Scenes/Regions";
+    private const string MaterialFolder = "Assets/Scenes/Regions/Materials";
+    private static readonly Dictionary<string, Material> MaterialCache = new Dictionary<string, Material>();
 
     private struct Region
     {
@@ -55,6 +58,9 @@ public static class GtaKeralaRegionSceneGenerator
             AssetDatabase.CreateFolder("Assets", "Scenes");
         if (!AssetDatabase.IsValidFolder(SceneFolder))
             AssetDatabase.CreateFolder("Assets/Scenes", "Regions");
+        if (!AssetDatabase.IsValidFolder(MaterialFolder))
+            AssetDatabase.CreateFolder(SceneFolder, "Materials");
+        MaterialCache.Clear();
     }
 
     private static void BuildRegion(Region region)
@@ -232,10 +238,26 @@ public static class GtaKeralaRegionSceneGenerator
 
     private static Material MakeMaterial(Color color)
     {
-        Shader shader = Shader.Find("Universal Render Pipeline/Lit");
-        if (shader == null) shader = Shader.Find("Standard");
-        Material material = new Material(shader);
+        string key = ColorUtility.ToHtmlStringRGBA(color);
+        if (MaterialCache.TryGetValue(key, out Material cached) && cached) return cached;
+
+        string path = MaterialFolder + "/RegionMat_" + key + ".mat";
+        Material material = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (!material)
+        {
+            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (shader == null) shader = Shader.Find("Standard");
+            if (shader == null)
+            {
+                Debug.LogError("GTA KERALA: No compatible shader was found for region materials.");
+                return null;
+            }
+            material = new Material(shader);
+            AssetDatabase.CreateAsset(material, path);
+        }
         material.color = color;
+        EditorUtility.SetDirty(material);
+        MaterialCache[key] = material;
         return material;
     }
 
