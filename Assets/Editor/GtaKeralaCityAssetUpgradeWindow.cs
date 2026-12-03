@@ -22,8 +22,8 @@ public class GtaKeralaCityAssetUpgradeWindow : EditorWindow
         new Replacement { label = "Houses", nameHints = new[] { "RESIDENTIAL BUILDING", "OLD TOWN BUILDING", "HOUSE" } },
         new Replacement { label = "Individual shop buildings", nameHints = new[] { "OLD TOWN SHOP UNIT" } },
         new Replacement { label = "Downtown buildings", nameHints = new[] { "DOWNTOWN BUILDING" } },
-        new Replacement { label = "Community clinic", nameHints = new[] { "VEY RAPURAM COMMUNITY CLINIC", "VEY RAPURAM COMMUNITY CLINIC" } },
-        new Replacement { label = "Auto workshop building", nameHints = new[] { "VEY RAPURAM AUTO WORKSHOP" } }
+        new Replacement { label = "Community clinic", nameHints = new[] { "VEYRAPURAM COMMUNITY CLINIC" } },
+        new Replacement { label = "Auto workshop building", nameHints = new[] { "VEYRAPURAM AUTO WORKSHOP" } }
     };
 
     [MenuItem("GTA KERALA/City Upgrade/Prefab Replacement Tool")]
