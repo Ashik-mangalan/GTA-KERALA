@@ -1,13 +1,10 @@
 #if UNITY_EDITOR
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using System;
 using System.Collections.Generic;
 
-/// <summary>
-/// Non-destructive workflow helper for replacing Veyrapuram greybox objects
-/// with imported art prefabs. It only edits the selected city generator's children.
-/// </summary>
 public class GtaKeralaCityAssetUpgradeWindow : EditorWindow
 {
     [Serializable]
@@ -23,57 +20,47 @@ public class GtaKeralaCityAssetUpgradeWindow : EditorWindow
     [SerializeField] Replacement[] replacements =
     {
         new Replacement { label = "Houses", nameHints = new[] { "RESIDENTIAL BUILDING", "OLD TOWN BUILDING", "HOUSE" } },
-        new Replacement { label = "Shops", nameHints = new[] { "OLD TOWN SHOP", "MARKET SHOP", "SHOP UNIT" } },
-        new Replacement { label = "Office / tall buildings", nameHints = new[] { "DOWNTOWN BUILDING", "OFFICE" } },
-        new Replacement { label = "Trees", nameHints = new[] { "TROPICAL TREE", "STREET TREE", "PALM", "COCONUT" } },
-        new Replacement { label = "Street lights", nameHints = new[] { "STREET LIGHT POLE" } },
-        new Replacement { label = "Bus shelters", nameHints = new[] { "BUS SHELTER" } }
+        new Replacement { label = "Individual shop buildings", nameHints = new[] { "OLD TOWN SHOP UNIT" } },
+        new Replacement { label = "Downtown buildings", nameHints = new[] { "DOWNTOWN BUILDING" } },
+        new Replacement { label = "Community clinic", nameHints = new[] { "VEY RAPURAM COMMUNITY CLINIC", "VEY RAPURAM COMMUNITY CLINIC" } },
+        new Replacement { label = "Auto workshop building", nameHints = new[] { "VEY RAPURAM AUTO WORKSHOP" } }
     };
 
     [MenuItem("GTA KERALA/City Upgrade/Prefab Replacement Tool")]
-    static void Open()
-    {
-        GetWindow<GtaKeralaCityAssetUpgradeWindow>("City Asset Upgrade");
-    }
+    static void Open() => GetWindow<GtaKeralaCityAssetUpgradeWindow>("City Asset Upgrade");
 
     void OnGUI()
     {
         EditorGUILayout.HelpBox(
-            "Assign imported 3D prefabs, select the Veyrapuram City Generator in the Hierarchy, " +
-            "then replace matching greybox objects. The tool does not change player, vehicle, mission, or UI scripts.",
+            "Assign imported 3D prefabs, select Veyrapuram City Generator, then replace matching building objects. " +
+            "This tool does not edit player, vehicle, mission, NPC or UI scripts.",
             MessageType.Info);
 
-        cityRoot = (Transform)EditorGUILayout.ObjectField(
-            "City Generator Root", cityRoot, typeof(Transform), true);
-
-        if (GUILayout.Button("Use Selected Hierarchy Object"))
-        {
-            if (Selection.activeTransform) cityRoot = Selection.activeTransform;
-        }
+        cityRoot = (Transform)EditorGUILayout.ObjectField("City Generator Root", cityRoot, typeof(Transform), true);
+        if (GUILayout.Button("Use Selected Hierarchy Object") && Selection.activeTransform)
+            cityRoot = Selection.activeTransform;
 
         EditorGUILayout.Space(8);
-        for (int i = 0; i < replacements.Length; i++)
+        foreach (Replacement item in replacements)
         {
-            Replacement item = replacements[i];
             EditorGUILayout.BeginVertical("box");
             EditorGUILayout.LabelField(item.label, EditorStyles.boldLabel);
-            item.prefab = (GameObject)EditorGUILayout.ObjectField(
-                "Prefab", item.prefab, typeof(GameObject), false);
+            item.prefab = (GameObject)EditorGUILayout.ObjectField("Prefab", item.prefab, typeof(GameObject), false);
             item.scale = EditorGUILayout.Vector3Field("Scale Multiplier", item.scale);
-            EditorGUILayout.LabelField("Matches: " + string.Join(", ", item.nameHints), EditorStyles.wordWrappedMiniLabel);
+            EditorGUILayout.LabelField("Name match: " + string.Join(", ", item.nameHints), EditorStyles.wordWrappedMiniLabel);
             EditorGUILayout.EndVertical();
         }
 
         EditorGUILayout.Space(8);
         using (new EditorGUI.DisabledScope(!cityRoot || !HasAnyPrefab()))
         {
-            if (GUILayout.Button("Replace Matching Greybox Objects", GUILayout.Height(34)))
+            if (GUILayout.Button("Replace Matching Building Objects", GUILayout.Height(34)))
                 ReplaceObjects();
         }
 
         EditorGUILayout.HelpBox(
-            "Tip: start with one category (for example Houses), test the scene, then continue. " +
-            "Undo (Ctrl+Z) can revert the last replacement operation.",
+            "Only whole building objects are included. Road markings, kerbs, traffic systems, tree parts and gameplay objects are deliberately excluded. " +
+            "Test one category first. Use Ctrl+Z to undo.",
             MessageType.Warning);
     }
 
@@ -87,25 +74,24 @@ public class GtaKeralaCityAssetUpgradeWindow : EditorWindow
     void ReplaceObjects()
     {
         if (!cityRoot) return;
-
-        int replaced = 0;
         var targets = new List<Transform>();
         CollectChildren(cityRoot, targets);
+        int replaced = 0;
 
         Undo.IncrementCurrentGroup();
-        int undoGroup = Undo.GetCurrentGroup();
-        Undo.SetCurrentGroupName("Upgrade Veyrapuram City Assets");
+        int group = Undo.GetCurrentGroup();
+        Undo.SetCurrentGroupName("Upgrade Veyrapuram Buildings");
 
         foreach (Transform target in targets)
         {
-            if (!target || !target.gameObject) continue;
+            if (!target) continue;
             Replacement rule = FindRule(target.name);
             if (rule == null || !rule.prefab) continue;
 
             GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(rule.prefab, target.parent);
             if (!instance) continue;
 
-            Undo.RegisterCreatedObjectUndo(instance, "Create upgraded city prefab");
+            Undo.RegisterCreatedObjectUndo(instance, "Create upgraded building");
             instance.name = target.name + " [Upgraded]";
             instance.transform.localPosition = target.localPosition;
             instance.transform.localRotation = target.localRotation;
@@ -115,10 +101,9 @@ public class GtaKeralaCityAssetUpgradeWindow : EditorWindow
             replaced++;
         }
 
-        Undo.CollapseUndoOperations(undoGroup);
+        Undo.CollapseUndoOperations(group);
         EditorSceneManager.MarkSceneDirty(cityRoot.gameObject.scene);
-        Debug.Log("GTA KERALA City Upgrade: replaced " + replaced +
-                  " greybox object(s). Check the scene before saving.");
+        Debug.Log("GTA KERALA: replaced " + replaced + " building object(s). Inspect the scene before saving.");
     }
 
     Replacement FindRule(string objectName)
